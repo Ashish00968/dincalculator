@@ -38,10 +38,11 @@ const canonicalUrl = Astro.props.canonicalUrl || `${siteUrl}${normalizedPath}`;
 const navLinks = [
   { href: getRouteFromUrl(new URL('/', siteUrl), lang), label: t('nav.calculator'), base: '/' },
   { href: getRouteFromUrl(new URL('/din-chart/', siteUrl), lang), label: t('nav.matrix'), base: '/din-chart/' },
+  { href: '/guides/', label: t('nav.guides'), base: '/guides/' },
+  { href: '/blog/', label: t('nav.blog'), base: '/blog/' },
   { href: getRouteFromUrl(new URL('/bsl-guide/', siteUrl), lang), label: t('nav.bsl'), base: '/bsl-guide/' },
   { href: getRouteFromUrl(new URL('/skier-types/', siteUrl), lang), label: t('nav.skierTypes'), base: '/skier-types/' },
   { href: '/india-ski-trip-calculator/', label: t('nav.indiaPlanner'), base: '/india-ski-trip-calculator/' },
-  { href: getRouteFromUrl(new URL('/about/', siteUrl), lang), label: t('nav.about'), base: '/about/' },
 ];
 
 const structuredData = getStructuredData(Astro.url.pathname, lang, title, description);
@@ -389,6 +390,8 @@ const f = footerContent[lang] || footerContent.en;
           <div>
             <h3 class="caption-mono text-mute mb-3">{f.colGuides}</h3>
             <ul class="space-y-2 text-xs text-mute">
+              <li><a href="/guides/" class="hover:text-primary transition-colors text-primary font-medium">All Guides Hub →</a></li>
+              <li><a href="/blog/" class="hover:text-primary transition-colors text-primary font-medium">Editorial Blog →</a></li>
               <li><a href="/gulmarg-vs-auli-vs-solang-ski-comparison/" class="hover:text-primary transition-colors">{f.resortCompare}</a></li>
               <li><a href="/snowboarding-in-india-guide-costs/" class="hover:text-primary transition-colors">{f.snowboardIndia}</a></li>
               <li><a href={getRouteFromUrl(new URL('/bsl-guide/', siteUrl), lang)} class="hover:text-primary transition-colors">{t('nav.bsl')}</a></li>

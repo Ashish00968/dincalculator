@@ -22,6 +22,14 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
       title: 'Ski DIN Calculator (2026/27 ISO 11088) | Instant Binding',
       description: 'Calculate your ski binding DIN release setting accurately using ISO 11088:2023. Free, instant, and private with step-by-step skier code breakdown.'
     },
+    '/guides/': {
+      title: 'Ski Binding & Boot Guides (ISO 11088) | Technical Hub',
+      description: 'Comprehensive technical ski binding and boot sole guides. Learn BSL measurement, skier classification, GripWalk compatibility, and torque safety standards.'
+    },
+    '/blog/': {
+      title: 'Ski Equipment & Industry Insights | DIN Pro Blog',
+      description: 'Technical insights, workshop testing teardowns, winter gear standards updates, and ski destination planning reports from the DIN Calculator Pro team.'
+    },
     '/india-ski-trip-calculator/': {
       title: 'India Ski Trip Cost Calculator 2026/27 | Gulmarg & Auli',
       description: 'Calculate your exact 2026-2027 ski trip cost for Gulmarg, Auli, Solang & Narkanda. Includes official Gondola passes, gear rental rates, hotels, and 4x4 cabs.'
@@ -426,14 +434,23 @@ export function getStructuredData(pathname: string, lang: string, title: string,
     });
   }
 
-  // Article schema for guides
+  // Article schema for guides and educational pillars
   if ([
     '/din-chart/',
     '/bsl-guide/',
     '/skier-types/',
     '/methodology/',
+    '/guides/',
+    '/blog/',
     '/gulmarg-vs-auli-vs-solang-ski-comparison/',
-    '/snowboarding-in-india-guide-costs/'
+    '/snowboarding-in-india-guide-costs/',
+    '/gripwalk-vs-alpine-vs-wtr/',
+    '/din-vs-z-value/',
+    '/how-to-adjust-ski-bindings/',
+    '/din-too-high-or-too-low/',
+    '/din-setting-by-weight/',
+    '/kids-din-chart/',
+    '/iso-11088-2023-changes/'
   ].includes(baseRoute)) {
     schemas.push({
       "@type": "Article",

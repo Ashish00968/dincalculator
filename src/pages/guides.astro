@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSeoMetadata } from '../utils/seo';
+
+const seo = getSeoMetadata('/guides/', 'en');
+
+const guideCategories = [
+  {
+    title: 'Bindings & DIN Settings',
+    desc: 'Understanding ski release settings, torque mechanics, and safety guidelines.',
+    guides: [
+      {
+        href: '/din-chart/',
+        title: 'Ski Binding DIN Setting Chart (ISO 11088:2023)',
+        desc: 'Interactive standard lookup matrix mapping Skier Codes A through P across boot sole length brackets.',
+        badge: 'Interactive Tool'
+      },
+      {
+        href: '/din-setting-by-weight/',
+        title: 'Ski DIN Setting by Weight: Complete Guide',
+        desc: 'Quick weight-first reference matrix explaining why weight alone is insufficient without BSL, height, and age.',
+        badge: 'Lookup Chart'
+      },
+      {
+        href: '/kids-din-chart/',
+        title: 'Kids Ski DIN Chart & Junior Settings Guide',
+        desc: 'Junior Skier Codes A through H with youth boot sole dimensions and rental safety standards.',
+        badge: 'Junior Guide'
+      },
+      {
+        href: '/din-vs-z-value/',
+        title: 'DIN vs. Z-Value: What Is the Difference?',
+        desc: 'Clarifying torque physics (Nm vs daNm), European workshop terminology, and historical origins.',
+        badge: 'Physics & Terminology'
+      },
+      {
+        href: '/din-too-high-or-too-low/',
+        title: 'Ski DIN Too High or Too Low? Risks & Biomechanics',
+        desc: 'Clinical breakdown of inadvertent pre-release ejections vs non-release tibial spiral fractures.',
+        badge: 'Safety Analysis'
+      }
+    ]
+  },
+  {
+    title: 'Ski Boots & Boot Sole Length (BSL)',
+    desc: 'Boot sole dimensions, Mondopoint conversions, and lug wear inspections.',
+    guides: [
+      {
+        href: '/bsl-guide/',
+        title: 'How to Find Boot Sole Length (BSL) in mm',
+        desc: 'Learn where to locate the 3-digit millimeter stamp on your boot heel and why it differs from Mondopoint.',
+        badge: 'Step-by-Step Guide'
+      },
+      {
+        href: '/gripwalk-vs-alpine-vs-wtr/',
+        title: 'GripWalk vs Alpine vs WTR: Boot Compatibility',
+        desc: 'Comprehensive sole standard comparison: ISO 23223, ISO 5355, ISO 9523, and binding AFD clearance rules.',
+        badge: 'Compatibility Matrix'
+      }
+    ]
+  },
+  {
+    title: 'Skier Profile & Workshop Calibration',
+    desc: 'Skier classification, forward pressure adjustments, and certified technician bench tests.',
+    guides: [
+      {
+        href: '/skier-types/',
+        title: 'Skier Type 1, 2, 3 & 3+: Classification Guide',
+        desc: 'Find your precise skier ability category according to ISO 11088 to avoid dangerous under-retention or over-retention.',
+        badge: 'Standard Classification'
+      },
+      {
+        href: '/skier-type-quiz/',
+        title: 'Skier Type Quiz: Determine Your Profile in 60s',
+        desc: 'Interactive 5-question questionnaire matching terrain preference and aggressiveness to Skier Codes.',
+        badge: 'Interactive Quiz'
+      },
+      {
+        href: '/how-to-adjust-ski-bindings/',
+        title: 'How Ski Bindings Work: Screws & Shop Calibration',
+        desc: 'Detailed breakdown of forward pressure preload, toe-height AFD clearance, and computerized torque bench testing.',
+        badge: 'Workshop Protocol'
+      },
+      {
+        href: '/iso-11088-2023-changes/',
+        title: 'ISO 11088:2023 Changes (7th Edition Guide)',
+        desc: 'Technical breakdown of revisions between Edition 6 and Edition 7, including GripWalk formalization.',
+        badge: 'Standards Reference'
+      }
+    ]
+  },
+  {
+    title: 'Ski Travel & Mountain Logistics',
+    desc: 'Winter resort planning, lift pass calculators, and equipment logistics.',
+    guides: [
+      {
+        href: '/india-ski-trip-calculator/',
+        title: 'India Ski Trip Cost Calculator 2026/27',
+        desc: 'Ground-audited winter cost planner for Gulmarg, Auli, Solang, and Narkanda including passes and rentals.',
+        badge: 'Budget Tool'
+      },
+      {
+        href: '/gulmarg-vs-auli-vs-solang-ski-comparison/',
+        title: 'Gulmarg vs Auli vs Solang: Resort Comparison',
+        desc: 'Side-by-side analysis of vertical drop, snow quality, backcountry access, and infrastructure.',
+        badge: 'Resort Matrix'
+      },
+      {
+        href: '/gulmarg-gondola-ski-pass-calculator/',
+        title: 'Gulmarg Gondola Pass vs Sightseeing Ticket',
+        desc: 'Break-even calculator comparing skier day passes against tourist single-ride gondola tickets.',
+        badge: 'Pricing Calculator'
+      },
+      {
+        href: '/snowboarding-in-india-guide-costs/',
+        title: 'Snowboarding in India: 2026/27 Slope & Cost Guide',
+        desc: 'Detailed guide covering board rentals, terrain suitability, and certified instructor hiring.',
+        badge: 'Destination Guide'
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumbs">
+      <a href="/" class="hover:text-primary transition-colors">Home</a>
+      <span>/</span>
+      <span class="text-ink">Guides</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="space-y-4 mb-14 text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment border border-hairline text-ink text-xs font-semibold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span>Evergreen Technical Knowledge Hub</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink">
+        Ski Binding & Boot Guides
+      </h1>
+      <p class="text-base sm:text-lg text-mute leading-relaxed">
+        Peer-reviewed technical references, boot dimension guides, and standard ISO 11088 release calculation resources designed for skiers and workshop technicians.
+      </p>
+    </header>
+
+    <!-- Guides Directory Grid -->
+    <div class="space-y-16">
+      {guideCategories.map((category) => (
+        <section class="space-y-6">
+          <div class="border-b border-hairline pb-3">
+            <h2 class="text-2xl font-bold text-ink">{category.title}</h2>
+            <p class="text-sm text-mute mt-1">{category.desc}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {category.guides.map((guide) => (
+              <a
+                href={guide.href}
+                class="group p-6 rounded-2xl bg-parchment border border-hairline hover:border-primary/40 hover:shadow-md transition-all flex flex-col justify-between"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-[11px] font-mono text-mute group-hover:text-primary group-hover:border-primary/30 transition-colors">
+                      {guide.badge}
+                    </span>
+                    <span class="text-primary text-xs font-mono font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                      Read Guide →
+                    </span>
+                  </div>
+                  <h3 class="text-lg font-bold text-ink group-hover:text-primary transition-colors">
+                    {guide.title}
+                  </h3>
+                  <p class="text-xs text-mute leading-relaxed">
+                    {guide.desc}
+                  </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-hairline/60 flex items-center justify-between text-[11px] font-mono text-mute">
+                  <span>ISO 11088:2023</span>
+                  <span class="underline group-hover:text-primary">Open Reference</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <!-- Bottom CTA Bar -->
+    <div class="mt-20 p-8 rounded-2xl bg-parchment border border-hairline flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+      <div class="space-y-1">
+        <h3 class="text-lg font-bold text-ink">Ready to calculate your exact release setting?</h3>
+        <p class="text-xs text-mute">Enter your physical dimensions and boot sole length in our interactive client-side calculator.</p>
+      </div>
+      <a
+        href="/"
+        class="px-6 py-3 rounded-full bg-primary hover:bg-accent-hover text-white font-semibold text-xs transition-all shadow-md shrink-0"
+      >
+        Open Calculator →
+      </a>
+    </div>
+  </article>
+</BaseLayout>

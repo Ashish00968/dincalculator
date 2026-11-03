@@ -17,6 +17,8 @@ export const defaultLang = 'en';
 
 export const ui = {
   "en": {
+    "nav.guides": "Guides",
+    "nav.blog": "Blog",
     "nav.calculator": "Calculator",
     "nav.matrix": "ISO 11088 Matrix",
     "nav.bsl": "BSL Guide",
@@ -191,6 +193,8 @@ export const ui = {
     "privacy.sec5.desc": "Because we do not process, store, or sell personal identifying data, DIN Calculator Pro is designed from the ground up to comply with global privacy standards, including the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and UK Data Protection Act.",
   },
   "de": {
+    "nav.guides": "Ratgeber",
+    "nav.blog": "Blog",
     "nav.calculator": "Rechner",
     "nav.matrix": "ISO 11088 Matrix",
     "nav.bsl": "BSL-Guide",
@@ -365,6 +369,8 @@ export const ui = {
     "privacy.sec5.desc": "Da wir keinerlei personenbezogene Daten verarbeiten, speichern oder verkaufen, entspricht DIN Calculator Pro vollständig den Vorgaben der europäischen Datenschutz-Grundverordnung (DSGVO) und internationalen Datenschutzstandards.",
   },
   "fr": {
+    "nav.guides": "Guides",
+    "nav.blog": "Blog",
     "nav.calculator": "Calculateur",
     "nav.matrix": "Matrice ISO 11088",
     "nav.bsl": "Guide BSL",
@@ -539,6 +545,8 @@ export const ui = {
     "privacy.sec5.desc": "Puisque nous ne traitons, ne stockons et ne vendons aucune donnée personnelle, DIN Calculator Pro respecte pleinement les exigences du Règlement Général sur la Protection des Données (RGPD) et des normes internationales.",
   },
   "it": {
+    "nav.guides": "Guide",
+    "nav.blog": "Blog",
     "nav.calculator": "Calcolatore",
     "nav.matrix": "Matrice ISO 11088",
     "nav.bsl": "Guida BSL",
@@ -713,6 +721,8 @@ export const ui = {
     "privacy.sec5.desc": "Poiché non trattiamo, archiviamo né vendiamo dati personali identificabili, DIN Calculator Pro è conforme al Regolamento Generale sulla Protezione dei Dati (GDPR) dell'Unione Europea e alle normative internazionali.",
   },
   "es": {
+    "nav.guides": "Guías",
+    "nav.blog": "Blog",
     "nav.calculator": "Calculadora",
     "nav.matrix": "Matriz ISO 11088",
     "nav.bsl": "Guía BSL",
@@ -868,6 +878,8 @@ export const ui = {
     "privacy.sec5.desc": "Dado que no procesamos, almacenamos ni comercializamos datos personales, DIN Calculator Pro cumple íntegramente con el Reglamento General de Protección de Datos (RGPD) de la UE y estándares internacionales.",
   },
   "ja": {
+    "nav.guides": "ガイド",
+    "nav.blog": "ブログ",
     "nav.calculator": "計算機",
     "nav.matrix": "ISO 11088 マトリックス",
     "nav.bsl": "BSLガイド",
@@ -1023,6 +1035,8 @@ export const ui = {
     "privacy.sec5.desc": "Because we do not process, store, or sell personal identifying data, DIN Calculator Pro is designed from the ground up to comply with global privacy standards, including the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and UK Data Protection Act.",
   },
   "sv": {
+    "nav.guides": "Guider",
+    "nav.blog": "Blogg",
     "nav.calculator": "Kalkylator",
     "nav.matrix": "ISO 11088 Matris",
     "nav.bsl": "BSL-guide",
@@ -1178,6 +1192,8 @@ export const ui = {
     "privacy.sec5.desc": "Because we do not process, store, or sell personal identifying data, DIN Calculator Pro is designed from the ground up to comply with global privacy standards, including the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and UK Data Protection Act.",
   },
   "no": {
+    "nav.guides": "Guider",
+    "nav.blog": "Blogg",
     "nav.calculator": "Kalkulator",
     "nav.matrix": "ISO 11088 Matrise",
     "nav.bsl": "BSL-guide",
@@ -1333,6 +1349,8 @@ export const ui = {
     "privacy.sec5.desc": "Because we do not process, store, or sell personal identifying data, DIN Calculator Pro is designed from the ground up to comply with global privacy standards, including the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and UK Data Protection Act.",
   },
   "nl": {
+    "nav.guides": "Gidsen",
+    "nav.blog": "Blog",
     "nav.calculator": "Rekenmachine",
     "nav.matrix": "ISO 11088 Matrix",
     "nav.bsl": "BSL Gids",
@@ -1488,6 +1506,8 @@ export const ui = {
     "privacy.sec5.desc": "Because we do not process, store, or sell personal identifying data, DIN Calculator Pro is designed from the ground up to comply with global privacy standards, including the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and UK Data Protection Act.",
   },
   "pl": {
+    "nav.guides": "Poradniki",
+    "nav.blog": "Blog",
     "nav.calculator": "Kalkulator",
     "nav.matrix": "Matryca ISO 11088",
     "nav.bsl": "Przewodnik BSL",
@@ -1643,6 +1663,8 @@ export const ui = {
     "privacy.sec5.desc": "Ponieważ nie przetwarzamy, nie przechowujemy ani nie sprzedajemy żadnych danych osobowych, DIN Calculator Pro spełnia wymogi unijnego Ogólnego Rozporządzenia o Ochronie Danych (RODO/GDPR) oraz innych międzynarodowych standardów prywatności.",
   },
   "cs": {
+    "nav.guides": "Průvodci",
+    "nav.blog": "Blog",
     "nav.calculator": "Kalkulačka",
     "nav.matrix": "ISO 11088 Matice",
     "nav.bsl": "Průvodce BSL",
@@ -1798,6 +1820,8 @@ export const ui = {
     "privacy.sec5.desc": "Because we do not process, store, or sell personal identifying data, DIN Calculator Pro is designed from the ground up to comply with global privacy standards, including the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and UK Data Protection Act.",
   },
   "fi": {
+    "nav.guides": "Oppaat",
+    "nav.blog": "Blogi",
     "nav.calculator": "Laskin",
     "nav.matrix": "ISO 11088 Matriisi",
     "nav.bsl": "BSL-opas",
