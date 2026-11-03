@@ -45,8 +45,8 @@ const bslContent = {
     method1Desc: 'Bei den meisten Standard-Alpinskischuhen (z. B. Salomon, Atomic, Head, Lange, Rossignol, Tecnica) ist die dreistellige Millimeterzahl seitlich oder unter der Ferse eingeprägt.',
     method2Title: 'Von Spitze bis Ferse messen',
     method2Desc: 'Ist die Prägung durch Asphalt unleserlich, messen Sie mit einem Maßband exakt von der hinteren Fersenkante bis zur vorderen Spitze der Sohle.',
-    method3Title: 'Mondopoint-Tabelle nutzen',
-    method3Desc: 'Nutzen Sie die untenstehende Richtwerttabelle zur Schätzung. Hinweis: Schalenformen variieren je nach Hersteller um ±3–8 mm.',
+    method3Title: 'Fersenprägung ablesen oder messen',
+    method3Desc: 'Nutzen Sie die untenstehende Richtwerttabelle nur zur Orientierung. Da Schalenformen je nach Hersteller und Modelljahr um mehrere Millimeter abweichen können, prüfen Sie stets die Fersenprägung vor der Bindungseinstellung.',
     tableH2: 'Umrechnungstabelle Mondopoint zu typischer Sohlenlänge (BSL)',
     tableThMondo: 'Mondo (cm)',
     tableThUsMen: 'US Herren',
@@ -72,8 +72,8 @@ const bslContent = {
     method1Desc: 'Sur la majorité des chaussures alpines standard (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), le nombre à 3 chiffres en mm est moulé sur le côté ou sous le talon.',
     method2Title: 'Mesurer de bout en bout',
     method2Desc: 'Si l\'empreinte est effacée par l\'usure, mesurez au mètre ruban du bord extrême de la talonnière jusqu\'à la pointe de la butée avant.',
-    method3Title: 'Consulter la grille de conversion',
-    method3Desc: 'Utilisez la grille ci-dessous pour estimer votre BSL. Attention : les moules de coque varient de ±3 à 8 mm selon les fabricants.',
+    method3Title: 'Consulter la grille indicative',
+    method3Desc: 'Utilisez la grille ci-dessous à titre indicatif uniquement. Les moules de coque variant selon la marque et le modèle, vérifiez toujours l\'empreinte physique sur le talon avant tout réglage.',
     tableH2: 'Tableau de conversion Mondopoint vers Longueur de Semelle typique',
     tableThMondo: 'Mondo (cm)',
     tableThUsMen: 'US Homme',
@@ -99,8 +99,8 @@ const bslContent = {
     method1Desc: 'Nella maggior parte degli scarponi da sci alpino (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), il valore a 3 cifre in millimetri è inciso sul lato o sotto il tallone.',
     method2Title: 'Misura da punta a coda',
     method2Desc: 'Se la scritta è abrasa dalla camminata su asfalto, rileva la misura esatta con un metro millimetrico dall\'estremità posteriore del tacco alla punta anteriore.',
-    method3Title: 'Consulta la tabella Mondopoint',
-    method3Desc: 'Usa la tabella sottostante per risalire alla BSL tipica. Attenzione: le plastiche degli scarponi variano di ±3–8 mm a seconda della marca.',
+    method3Title: 'Verifica la marcatura sul tallone',
+    method3Desc: 'La tabella sottostante fornisce solo valori orientativi. Poiché i gusci variano tra i produttori, controlla sempre il numero inciso sul tacco prima della regolazione.',
     tableH2: 'Tabella di conversione taglia Mondopoint e BSL tipica',
     tableThMondo: 'Mondo (cm)',
     tableThUsMen: 'US Uomo',
@@ -126,8 +126,8 @@ const bslContent = {
     method1Desc: 'On most standard alpine ski boots (such as Salomon, Atomic, Head, Lange, Rossignol, Tecnica), the 3-digit millimeter number is molded directly on the side or bottom of the heel lug.',
     method2Title: 'Measure Tip-to-Tail',
     method2Desc: 'If the stamp has worn away from walking on parking lot asphalt, measure with a metric millimeter tape from the back of the heel lug to the tip of the toe lug.',
-    method3Title: 'Lookup Mondo Conversion',
-    method3Desc: 'Use the chart below to estimate typical BSL from your Mondo or US shoe size. Note: boot shell molds vary by brand by ±3–8mm.',
+    method3Title: 'Check Heel Stamp Directly',
+    method3Desc: 'Use the chart below only as a general starting point. Because shell molds differ across manufacturers and model years, always verify the 3-digit number stamped on your boot heel before adjusting bindings.',
     tableH2: 'Mondo Size to Typical BSL Conversion Table',
     tableThMondo: 'Mondo (cm)',
     tableThUsMen: 'US Men',
@@ -269,7 +269,7 @@ const c = (bslContent as any)[lang] || bslContent.en;
       </div>
       <div class="mt-3 p-4 rounded-xl border border-hairline bg-canvas text-xs text-mute leading-relaxed">
         <p>
-          <strong class="text-ink">Important Note on Sizing Tables:</strong> This table provides approximate shell length brackets for initial reference only. Ski boot shell molds vary between manufacturers (such as Dalbello, Nordica, Atomic, Salomon) and model generations by up to ±8 mm. Never use an estimated conversion for binding mounting or release testing — always inspect the exact 3-digit number molded into your physical boot heel or measure physically tip-to-tail.
+          <strong class="text-ink">Important Note on Sizing Tables:</strong> This table provides approximate shell length brackets for general orientation. Ski boot shell lengths vary between boot manufacturers and specific shell designs for the same Mondo Point size. Never use an estimated conversion for binding adjustment or release testing — always inspect the exact 3-digit number molded into your physical boot heel or measure tip-to-tail with a metric tape.
         </p>
       </div>
     </div>
