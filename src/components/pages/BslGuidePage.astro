@@ -36,15 +36,18 @@ const bslContent = {
     distinctionH2: 'Mondopoint vs. Sohlenlänge (BSL)',
     distinctionP: 'Der häufigste Fehler beim Berechnen des Z-Werts ist die Eingabe der Mondopoint-Größe (z. B. 27,5) statt der tatsächlichen Sohlenlänge (z. B. 315 mm).',
     mondoTitle: 'Mondopoint-Größe:',
-    mondoDesc: 'Die Innenfuß- bzw. Innenschuhlänge in Zentimetern (z. B. 26,5 cm).',
+    mondoDesc: 'Die Innenfuß- bzw. Innenschuhlänge in Zentimetern (z. B. 26,5 cm gemäß ISO 9407).',
     bslTitle: 'Sohlenlänge (BSL):',
-    bslDesc: 'Die gesamte äußere Schalenlänge in Millimetern (z. B. 305 mm).',
+    bslDesc: 'Die gesamte äußere Schalenlänge in Millimetern (z. B. 305 mm nach ISO 5355 / ISO 23223).',
     diagramCaption: 'Fersenprägung: "305 mm" (BSL)',
     methodsH2: '3 Wege zur Ermittlung Ihrer Sohlenlänge',
+    methodBadge1: 'Methode 01',
     method1Title: 'Fersenbacke überprüfen',
-    method1Desc: 'Bei den meisten Standard-Alpinskischuhen (z. B. Salomon, Atomic, Head, Lange, Rossignol, Tecnica) ist die dreistellige Millimeterzahl seitlich oder unter der Ferse eingeprägt.',
+    method1Desc: 'Bei den meisten Standard-Alpinskischuhen (z. B. Salomon, Atomic, Head, Lange, Rossignol, Tecnica) ist die dreistellige Millimeterzahl gemäß ISO 5355 / ISO 23223 seitlich oder unter der Ferse eingeprägt.',
+    methodBadge2: 'Methode 02',
     method2Title: 'Von Spitze bis Ferse messen',
     method2Desc: 'Ist die Prägung durch Asphalt unleserlich, messen Sie mit einem Maßband exakt von der hinteren Fersenkante bis zur vorderen Spitze der Sohle.',
+    methodBadge3: 'Methode 03',
     method3Title: 'Fersenprägung ablesen oder messen',
     method3Desc: 'Nutzen Sie die untenstehende Richtwerttabelle nur zur Orientierung. Da Schalenformen je nach Hersteller und Modelljahr um mehrere Millimeter abweichen können, prüfen Sie stets die Fersenprägung vor der Bindungseinstellung.',
     tableH2: 'Umrechnungstabelle Mondopoint zu typischer Sohlenlänge (BSL)',
@@ -53,6 +56,8 @@ const bslContent = {
     tableThUsWomen: 'US Damen',
     tableThEu: 'EU-Größe',
     tableThBsl: 'Typische BSL',
+    importantNoteTitle: 'Normenbezug & herstellerbedingte Schalenabweichungen:',
+    importantNoteDesc: 'Diese Tabelle dient ausschließlich der allgemeinen Orientierung. Die äußere Sohlenlänge (BSL) von Skischuhen wird durch die Normen ISO 5355 (Alpin-Skischuhe) und ISO 23223 (GripWalk) geregelt, während Mondopoint die Innenschuhlänge nach ISO 9407 definiert. Die tatsächliche Schalenlänge variiert zwischen den Skischuhherstellern (wie Salomon, Atomic, Head, Lange, Tecnica, Dalbello) für dieselbe Mondopoint-Größe typischerweise um 5 bis 10 mm, bedingt durch unterschiedliche Schalenwandstärken, Vorlagewinkel und Leistenformen. Da die Z-Wert-Berechnung nach ISO 11088 auf exakt definierten Sohlenlängenbereichen in Millimetern basiert (≤250 mm, 251–270 mm, 271–290 mm, 291–310 mm, 311–330 mm, 331–350 mm, >350 mm), kann bereits eine Abweichung von 1–2 mm an einer Bereichsgrenze zu einem anderen Z-Wert führen. Schätzen Sie die Sohlenlänge niemals für eine Bindungseinstellung — lesen Sie stets die dreistellige Millimeterprägung an der Fersensohle ab oder messen Sie exakt nach.',
     ctaH3: 'Sohlenlänge parat?',
     ctaP: 'Berechnen Sie jetzt Ihren präzisen Z-Wert nach ISO 11088 in Millisekunden.'
   },
@@ -63,15 +68,18 @@ const bslContent = {
     distinctionH2: 'Mondopoint vs. Longueur de Semelle (BSL)',
     distinctionP: 'L\'erreur la plus fréquente des skieurs consiste à renseigner leur taille Mondopoint (ex. 27.5) au lieu de la longueur de semelle extérieure (ex. 315 mm).',
     mondoTitle: 'Pointure Mondopoint :',
-    mondoDesc: 'La dimension du chausson interne en centimètres (ex. 26,5 cm).',
+    mondoDesc: 'La dimension du chausson interne en centimètres (ex. 26,5 cm selon ISO 9407).',
     bslTitle: 'Longueur de Semelle (BSL) :',
-    bslDesc: 'La longueur extérieure totale de la coque en millimètres (ex. 305 mm).',
+    bslDesc: 'La longueur extérieure totale de la coque en millimètres (ex. 305 mm selon ISO 5355 / ISO 23223).',
     diagramCaption: 'Marquage talon : "305 mm" (BSL)',
     methodsH2: '3 méthodes pour trouver votre BSL',
+    methodBadge1: 'Méthode 01',
     method1Title: 'Examiner le talon de la chaussure',
-    method1Desc: 'Sur la majorité des chaussures alpines standard (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), le nombre à 3 chiffres en mm est moulé sur le côté ou sous le talon.',
+    method1Desc: 'Sur la majorité des chaussures alpines standard (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), le nombre à 3 chiffres en mm est moulé sur le côté ou sous le talon conformément aux normes ISO 5355 et ISO 23223.',
+    methodBadge2: 'Méthode 02',
     method2Title: 'Mesurer de bout en bout',
     method2Desc: 'Si l\'empreinte est effacée par l\'usure, mesurez au mètre ruban du bord extrême de la talonnière jusqu\'à la pointe de la butée avant.',
+    methodBadge3: 'Méthode 03',
     method3Title: 'Consulter la grille indicative',
     method3Desc: 'Utilisez la grille ci-dessous à titre indicatif uniquement. Les moules de coque variant selon la marque et le modèle, vérifiez toujours l\'empreinte physique sur le talon avant tout réglage.',
     tableH2: 'Tableau de conversion Mondopoint vers Longueur de Semelle typique',
@@ -80,6 +88,8 @@ const bslContent = {
     tableThUsWomen: 'US Femme',
     tableThEu: 'Taille EU',
     tableThBsl: 'BSL Moyenne',
+    importantNoteTitle: 'Normes techniques & variations de moulage de coque :',
+    importantNoteDesc: 'Ce tableau fournit des fourchettes moyennes de longueur de semelle à titre purement indicatif. La longueur de semelle extérieure (BSL) est régie par les normes ISO 5355 (chaussures alpines) et ISO 23223 (GripWalk), tandis que la pointure Mondopoint mesure la longueur interne du pied selon l\'ISO 9407. Les dimensions extérieures réelles de la coque varient d\'un fabricant à l\'autre (Salomon, Atomic, Head, Lange, Tecnica, Dalbello) pour une même pointure Mondopoint (souvent de 5 à 10 mm selon l\'épaisseur du plastique, l\'angle d\'inclinaison et la largeur du chaussant). Comme les plages de calcul de déclenchement selon l\'ISO 11088 reposent sur des intervalles stricts en millimètres (≤250 mm, 251–270 mm, 271–290 mm, 291–310 mm, 311–330 mm, 331–350 mm, >350 mm), un écart de 1 ou 2 mm près d\'un seuil modifie la valeur DIN de référence. N\'estimez jamais votre semelle pour le réglage d\'une fixation : vérifiez toujours le nombre à trois chiffres gravé sur le talon ou mesurez la semelle au mètre ruban.',
     ctaH3: 'Prêt avec votre semelle ?',
     ctaP: 'Calculez instantanément votre valeur de déclenchement ISO 11088.'
   },
@@ -90,15 +100,18 @@ const bslContent = {
     distinctionH2: 'Mondo Point vs. Lunghezza Scafo (BSL)',
     distinctionP: 'L\'errore più comune commesso dagli sciatori è inserire la taglia Mondopoint (es. 27.5) anziché la lunghezza scafo esterna (es. 315 mm).',
     mondoTitle: 'Taglia Mondopoint:',
-    mondoDesc: 'La lunghezza interna del piede o della scarpetta in centimetri (es. 26,5 cm).',
+    mondoDesc: 'La lunghezza interna del piede o della scarpetta in centimetri (es. 26,5 cm secondo ISO 9407).',
     bslTitle: 'Lunghezza Scafo (BSL):',
-    bslDesc: 'La misura esterna fisica totale della suola in millimetri (es. 305 mm).',
+    bslDesc: 'La misura esterna fisica totale della suola in millimetri (es. 305 mm secondo ISO 5355 / ISO 23223).',
     diagramCaption: 'Marcatura sul tallone: "305 mm" (BSL)',
     methodsH2: '3 metodi per individuare la misura BSL',
+    methodBadge1: 'Metodo 01',
     method1Title: 'Esamina il tacco dello scarpone',
-    method1Desc: 'Nella maggior parte degli scarponi da sci alpino (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), il valore a 3 cifre in millimetri è inciso sul lato o sotto il tallone.',
+    method1Desc: 'Nella maggior parte degli scarponi da sci alpino (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), il valore a 3 cifre in millimetri è inciso sul lato o sotto il tallone in conformità alle norme ISO 5355 e ISO 23223.',
+    methodBadge2: 'Metodo 02',
     method2Title: 'Misura da punta a coda',
     method2Desc: 'Se la scritta è abrasa dalla camminata su asfalto, rileva la misura esatta con un metro millimetrico dall\'estremità posteriore del tacco alla punta anteriore.',
+    methodBadge3: 'Metodo 03',
     method3Title: 'Verifica la marcatura sul tallone',
     method3Desc: 'La tabella sottostante fornisce solo valori orientativi. Poiché i gusci variano tra i produttori, controlla sempre il numero inciso sul tacco prima della regolazione.',
     tableH2: 'Tabella di conversione taglia Mondopoint e BSL tipica',
@@ -107,6 +120,8 @@ const bslContent = {
     tableThUsWomen: 'US Donna',
     tableThEu: 'Taglia EU',
     tableThBsl: 'BSL Tipica',
+    importantNoteTitle: 'Riferimenti normativi e variazione degli scafi:',
+    importantNoteDesc: 'Questa tabella fornisce valori mediani orientativi della lunghezza scafo. La misura esterna della suola (BSL) è definita dagli standard ISO 5355 (scarponi alpini) e ISO 23223 (GripWalk), mentre la taglia Mondopoint identifica la lunghezza interna del piede secondo la norma ISO 9407. La dimensione fisica esterna dello scafo varia tra i produttori (Salomon, Atomic, Head, Lange, Tecnica, Dalbello) a parità di taglia Mondopoint (in genere da 5 a 10 mm a causa di spessori della plastica, angoli di inclinazione e forme differenti). Poiché il calcolo della taratura ISO 11088 si basa su precisi intervalli millimetrici della suola (≤250 mm, 251–270 mm, 271–290 mm, 291–310 mm, 311–330 mm, 331–350 mm, >350 mm), una variazione di 1 o 2 mm in prossimità del limite modifica il valore DIN calcolato. Non utilizzare mai una stima per regolare gli attacchi: verifica sempre il numero a tre cifre impresso sul tacco dello scarpone o misura la suola da punta a coda con un metro millimetrico.',
     ctaH3: 'Hai la misura della suola?',
     ctaP: 'Calcola subito la taratura corretta ISO 11088 in pochi millisecondi.'
   },
@@ -117,15 +132,18 @@ const bslContent = {
     distinctionH2: 'Mondo Point vs. Boot Sole Length',
     distinctionP: 'The most common mistake skiers make is inputting their Mondo size (e.g., 27.5) into a DIN calculator instead of their Boot Sole Length (e.g., 315mm).',
     mondoTitle: 'Mondo Size:',
-    mondoDesc: 'The inner foot/liner size in centimeters (e.g., 26.5 cm).',
+    mondoDesc: 'The inner foot/liner size in centimeters (e.g., 26.5 cm per ISO 9407).',
     bslTitle: 'Boot Sole Length (BSL):',
-    bslDesc: 'Total physical exterior shell length in millimeters (e.g., 305 mm).',
+    bslDesc: 'Total physical exterior shell length in millimeters (e.g., 305 mm per ISO 5355 / ISO 23223).',
     diagramCaption: 'Heel Stamp: "305 mm" (BSL)',
     methodsH2: '3 ways to find your BSL.',
+    methodBadge1: 'Method 01',
     method1Title: 'Examine the Heel Lug',
-    method1Desc: 'On most standard alpine ski boots (such as Salomon, Atomic, Head, Lange, Rossignol, Tecnica), the 3-digit millimeter number is molded directly on the side or bottom of the heel lug.',
+    method1Desc: 'On most standard alpine ski boots (such as Salomon, Atomic, Head, Lange, Rossignol, Tecnica), the 3-digit millimeter number is molded directly on the side or bottom of the heel lug per ISO 5355 and ISO 23223 marking specifications.',
+    methodBadge2: 'Method 02',
     method2Title: 'Measure Tip-to-Tail',
     method2Desc: 'If the stamp has worn away from walking on parking lot asphalt, measure with a metric millimeter tape from the back of the heel lug to the tip of the toe lug.',
+    methodBadge3: 'Method 03',
     method3Title: 'Check Heel Stamp Directly',
     method3Desc: 'Use the chart below only as a general starting point. Because shell molds differ across manufacturers and model years, always verify the 3-digit number stamped on your boot heel before adjusting bindings.',
     tableH2: 'Mondo Size to Typical BSL Conversion Table',
@@ -134,6 +152,8 @@ const bslContent = {
     tableThUsWomen: 'US Women',
     tableThEu: 'EU Size',
     tableThBsl: 'Typical BSL',
+    importantNoteTitle: 'Technical Standards & Shell Sizing Variance:',
+    importantNoteDesc: 'This table provides approximate median shell length brackets for general orientation. Ski boot shell exterior lengths (BSL) are governed by ISO 5355 (Alpine) and ISO 23223 (GripWalk), whereas Mondopoint inner foot length is defined by ISO 9407. Shell exterior dimensions vary between boot manufacturers (such as Salomon, Atomic, Head, Lange, Tecnica, Dalbello) and individual shell mold designs for the exact same Mondopoint size (typically spanning 5–10 mm across brands due to varying wall thicknesses, internal volume lasts, and forward lean angles). Because ISO 11088 Table 1 binding release calculations depend on exact millimeter bracket intervals (≤250 mm, 251–270 mm, 271–290 mm, 291–310 mm, 311–330 mm, 331–350 mm, >350 mm), a difference of even 1–2 mm near a bracket boundary alters the calculated reference DIN. Never use an estimated conversion for binding adjustment or release torque testing — always inspect the exact 3-digit millimeter number molded into your physical boot heel or measure tip-to-tail with a metric tape.',
     ctaH3: 'Ready with your BSL?',
     ctaP: 'Compute your exact ISO 11088 binding release setting in milliseconds.'
   }
@@ -210,7 +230,7 @@ const c = (bslContent as any)[lang] || bslContent.en;
       <h2 class="text-xl font-semibold text-ink mb-6 text-center">{c.methodsH2}</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-6 rounded-2xl bg-parchment border border-hairline space-y-3 shadow-sm">
-          <span class="caption-mono text-mute">Method 01</span>
+          <span class="caption-mono text-mute">{c.methodBadge1}</span>
           <h3 class="text-sm font-semibold text-ink">{c.method1Title}</h3>
           <p class="text-xs text-mute leading-relaxed">
             {c.method1Desc}
@@ -218,7 +238,7 @@ const c = (bslContent as any)[lang] || bslContent.en;
         </div>
 
         <div class="p-6 rounded-2xl bg-parchment border border-hairline space-y-3 shadow-sm">
-          <span class="caption-mono text-mute">Method 02</span>
+          <span class="caption-mono text-mute">{c.methodBadge2}</span>
           <h3 class="text-sm font-semibold text-ink">{c.method2Title}</h3>
           <p class="text-xs text-mute leading-relaxed">
             {c.method2Desc}
@@ -226,7 +246,7 @@ const c = (bslContent as any)[lang] || bslContent.en;
         </div>
 
         <div class="p-6 rounded-2xl bg-parchment border border-hairline space-y-3 shadow-sm">
-          <span class="caption-mono text-mute">Method 03</span>
+          <span class="caption-mono text-mute">{c.methodBadge3}</span>
           <h3 class="text-sm font-semibold text-ink">{c.method3Title}</h3>
           <p class="text-xs text-mute leading-relaxed">
             {c.method3Desc}
@@ -269,7 +289,7 @@ const c = (bslContent as any)[lang] || bslContent.en;
       </div>
       <div class="mt-3 p-4 rounded-xl border border-hairline bg-canvas text-xs text-mute leading-relaxed">
         <p>
-          <strong class="text-ink">Important Note on Sizing Tables:</strong> This table provides approximate shell length brackets for general orientation. Ski boot shell lengths vary between boot manufacturers and specific shell designs for the same Mondo Point size. Never use an estimated conversion for binding adjustment or release testing — always inspect the exact 3-digit number molded into your physical boot heel or measure tip-to-tail with a metric tape.
+          <strong class="text-ink">{c.importantNoteTitle}</strong> {c.importantNoteDesc}
         </p>
       </div>
     </div>

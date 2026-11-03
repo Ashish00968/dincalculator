@@ -12,13 +12,13 @@ const EN_WORDS = new Set([
 // Locale-specific stopword dictionaries
 const STOPWORDS = {
   de: new Set([
-    'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einer', 'eines', 'einem', 'einen', 'und', 'in', 'von', 'zu', 'mit', 'sich', 'auf', 'für', 'ist', 'im', 'nicht', 'als', 'auch', 'es', 'an', 'werden', 'aus', 'er', 'hat', 'dass', 'sie', 'nach', 'wird', 'bei', 'um', 'am', 'sind', 'noch', 'wie', 'über', 'so', 'war', 'haben', 'nur', 'oder', 'aber', 'vor', 'zur', 'bis', 'mehr', 'durch', 'man', 'sein', 'wurde', 'sei', 'skifahrer', 'bindung', 'skibindung', 'sohlenlänge', 'körpergewicht', 'körpergröße', 'auslösewert', 'z-wert', 'tabelle', 'norm', 'hinweis', 'sicherheit', 'über', 'kontakt', 'datenschutz', 'bedingungen'
+    'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einer', 'eines', 'einem', 'einen', 'und', 'in', 'von', 'zu', 'mit', 'sich', 'auf', 'für', 'ist', 'im', 'nicht', 'als', 'auch', 'es', 'an', 'werden', 'aus', 'er', 'hat', 'dass', 'sie', 'nach', 'wird', 'bei', 'um', 'am', 'sind', 'noch', 'wie', 'über', 'so', 'war', 'haben', 'nur', 'oder', 'aber', 'vor', 'zur', 'bis', 'mehr', 'durch', 'man', 'sein', 'wurde', 'sei', 'skifahrer', 'bindung', 'skibindung', 'sohlenlänge', 'körpergewicht', 'körpergröße', 'auslösewert', 'z-wert', 'tabelle', 'norm', 'standard', 'hinweis', 'sicherheit', 'über', 'kontakt', 'datenschutz', 'bedingungen'
   ]),
   fr: new Set([
-    'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', 'd', 'et', 'en', 'à', 'dans', 'pour', 'par', 'sur', 'avec', 'est', 'sont', 'qui', 'que', 'ne', 'pas', 'plus', 'ce', 'cette', 'ces', 'son', 'sa', 'ses', 'leur', 'leurs', 'nous', 'vous', 'ils', 'elles', 'ou', 'où', 'mais', 'donc', 'or', 'ni', 'car', 'skieur', 'fixation', 'fixations', 'semelle', 'longueur', 'poids', 'taille', 'âge', 'réglage', 'déclenchement', 'norme', 'tableau', 'sécurité', 'propos', 'contact', 'conditions', 'confidentialité'
+    'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', 'd', 'et', 'en', 'à', 'dans', 'pour', 'par', 'sur', 'avec', 'est', 'sont', 'qui', 'que', 'ne', 'pas', 'plus', 'ce', 'cette', 'ces', 'son', 'sa', 'ses', 'leur', 'leurs', 'nous', 'vous', 'ils', 'elles', 'ou', 'où', 'mais', 'donc', 'or', 'ni', 'car', 'skieur', 'fixation', 'fixations', 'semelle', 'longueur', 'poids', 'taille', 'âge', 'réglage', 'déclenchement', 'norme', 'tableau', 'guide', 'guides', 'sécurité', 'propos', 'contact', 'conditions', 'confidentialité'
   ]),
   it: new Set([
-    'il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'uno', 'una', 'di', 'del', 'della', 'dello', 'dei', 'degli', 'delle', 'a', 'al', 'allo', 'alla', 'ai', 'agli', 'alle', 'da', 'dal', 'dallo', 'dalla', 'dai', 'dagli', 'dalle', 'in', 'nel', 'nello', 'nella', 'nei', 'negli', 'nelle', 'su', 'sul', 'sullo', 'sulla', 'sui', 'sugli', 'sulle', 'con', 'per', 'tra', 'fra', 'e', 'ed', 'o', 'od', 'se', 'ma', 'che', 'chi', 'cui', 'quale', 'quali', 'come', 'dove', 'quando', 'perché', 'è', 'sono', 'ha', 'hanno', 'era', 'erano', 'sarà', 'saranno', 'stato', 'stata', 'stati', 'state', 'questo', 'questa', 'questi', 'queste', 'quello', 'quella', 'quelli', 'quelle', 'mio', 'tuo', 'suo', 'nostro', 'vostro', 'loro', 'più', 'meno', 'molto', 'poco', 'tutto', 'tutti', 'tutte', 'anche', 'non', 'già', 'ancora', 'solo', 'prima', 'dopo', 'sopra', 'sotto', 'sciatore', 'sciatori', 'attacco', 'attacchi', 'suola', 'lunghezza', 'peso', 'altezza', 'età', 'taratura', 'valore', 'valori', 'regolazione', 'sicurezza', 'norma', 'tabella', 'scarponi', 'scarpone', 'contatto', 'termini', 'privacy'
+    'il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'uno', 'una', 'di', 'del', 'della', 'dello', 'dei', 'degli', 'delle', 'a', 'al', 'allo', 'alla', 'ai', 'agli', 'alle', 'da', 'dal', 'dallo', 'dalla', 'dai', 'dagli', 'dalle', 'in', 'nel', 'nello', 'nella', 'nei', 'negli', 'nelle', 'su', 'sul', 'sullo', 'sulla', 'sui', 'sugli', 'sulle', 'con', 'per', 'tra', 'fra', 'e', 'ed', 'o', 'od', 'se', 'ma', 'che', 'chi', 'cui', 'quale', 'quali', 'come', 'dove', 'quando', 'perché', 'è', 'sono', 'ha', 'hanno', 'era', 'erano', 'sarà', 'saranno', 'stato', 'stata', 'stati', 'state', 'questo', 'questa', 'questi', 'queste', 'quello', 'quella', 'quelli', 'quelle', 'mio', 'tuo', 'suo', 'nostro', 'vostro', 'loro', 'più', 'meno', 'molto', 'poco', 'tutto', 'tutti', 'tutte', 'anche', 'non', 'già', 'ancora', 'solo', 'prima', 'dopo', 'sopra', 'sotto', 'sciatore', 'sciatori', 'attacco', 'attacchi', 'suola', 'lunghezza', 'peso', 'altezza', 'età', 'taratura', 'valore', 'valori', 'regolazione', 'sicurezza', 'norma', 'tabella', 'scarponi', 'scarpone', 'guida', 'guide', 'contatto', 'termini', 'privacy'
   ]),
   es: new Set([
     'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'a', 'al', 'en', 'para', 'por', 'con', 'sin', 'sobre', 'y', 'e', 'o', 'u', 'que', 'es', 'son', 'se', 'su', 'sus', 'como', 'más', 'pero', 'esquiador', 'fijación', 'fijaciones', 'suela', 'peso', 'altura', 'longitud', 'tabla', 'ajuste'
@@ -104,9 +104,9 @@ export function auditHtmlFile(filePath, distDir = DIST_DIR) {
 
   // Prepositions / common words shared between English and target language
   const sharedExclusions = new Set();
-  if (locale === 'de') ['in', 'an'].forEach(w => sharedExclusions.add(w));
-  if (locale === 'it') ['in', 'a'].forEach(w => sharedExclusions.add(w));
-  if (locale === 'fr') ['a', 'en'].forEach(w => sharedExclusions.add(w));
+  if (locale === 'de') ['in', 'an', 'standard'].forEach(w => sharedExclusions.add(w));
+  if (locale === 'it') ['in', 'a', 'privacy', 'guide'].forEach(w => sharedExclusions.add(w));
+  if (locale === 'fr') ['a', 'en', 'contact', 'guide'].forEach(w => sharedExclusions.add(w));
   if (locale === 'es') ['a', 'en'].forEach(w => sharedExclusions.add(w));
   if (locale === 'nl') ['in', 'van', 'is'].forEach(w => sharedExclusions.add(w));
   if (locale === 'sv') ['i', 'på'].forEach(w => sharedExclusions.add(w));
@@ -114,8 +114,8 @@ export function auditHtmlFile(filePath, distDir = DIST_DIR) {
   if (locale === 'pl') ['w', 'z'].forEach(w => sharedExclusions.add(w));
   if (locale === 'cs') ['v', 'z'].forEach(w => sharedExclusions.add(w));
 
-  const strictEn = new Set([...EN_WORDS].filter(w => !sharedExclusions.has(w)));
   const targetStopwords = STOPWORDS[locale] || new Set();
+  const strictEn = new Set([...EN_WORDS].filter(w => !sharedExclusions.has(w) && !targetStopwords.has(w)));
 
   let targetMatches = 0;
   let enMatches = 0;

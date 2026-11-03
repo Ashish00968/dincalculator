@@ -305,7 +305,7 @@ const c = contactContent[lang] || contactContent['en'];
           <div>
             <h3 class="text-xl font-bold text-ink mb-1">{c.successTitle}</h3>
             <p class="text-mute text-sm max-w-md mx-auto leading-relaxed" id="success-desc">
-              {c.successDesc1} <strong class="text-ink font-semibold" id="success-email-display">your email</strong> {c.successDesc2}
+              {c.successDesc1} <strong class="text-ink font-semibold" id="success-email-display">{c.emailPlaceholder}</strong> {c.successDesc2}
             </p>
           </div>
           <button

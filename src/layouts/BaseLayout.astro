@@ -58,6 +58,8 @@ interface FooterContent {
   indiaPlanner: string;
   gondolaCalc: string;
   colGuides: string;
+  allGuidesHub: string;
+  editorialBlogHub: string;
   gripwalk: string;
   dinVsZ: string;
   bindingAdj: string;
@@ -89,6 +91,8 @@ const footerContent: Record<string, FooterContent> = {
     indiaPlanner: 'India Ski Trip Planner',
     gondolaCalc: 'Gulmarg Gondola Pass Calc',
     colGuides: 'Guides & Safety',
+    allGuidesHub: 'All Guides Hub →',
+    editorialBlogHub: 'Editorial Blog →',
     gripwalk: 'GripWalk vs Alpine',
     dinVsZ: 'DIN vs Z-Value',
     bindingAdj: 'Binding Adjustment',
@@ -118,6 +122,8 @@ const footerContent: Record<string, FooterContent> = {
     indiaPlanner: 'Indien Ski-Reiseplaner',
     gondolaCalc: 'Gulmarg Gondel-Rechner',
     colGuides: 'Anleitungen & Sicherheit',
+    allGuidesHub: 'Alle Ratgeber →',
+    editorialBlogHub: 'Redaktionsblog →',
     gripwalk: 'GripWalk vs. Alpin',
     dinVsZ: 'DIN vs. Z-Wert',
     bindingAdj: 'Bindungseinstellung',
@@ -147,6 +153,8 @@ const footerContent: Record<string, FooterContent> = {
     indiaPlanner: 'Planificateur Ski en Inde',
     gondolaCalc: 'Calculateur Forfait Gulmarg',
     colGuides: 'Guides & Sécurité',
+    allGuidesHub: 'Tous les guides →',
+    editorialBlogHub: 'Blog éditorial →',
     gripwalk: 'GripWalk vs Alpin',
     dinVsZ: 'DIN vs Valeur Z',
     bindingAdj: 'Réglage des fixations',
@@ -176,6 +184,8 @@ const footerContent: Record<string, FooterContent> = {
     indiaPlanner: 'Pianificatore Sci in India',
     gondolaCalc: 'Calcolatore Skipass Gulmarg',
     colGuides: 'Guide & Sicurezza',
+    allGuidesHub: 'Tutte le guide →',
+    editorialBlogHub: 'Blog editoriale →',
     gripwalk: 'GripWalk vs Alpino',
     dinVsZ: 'DIN vs Valore Z',
     bindingAdj: 'Regolazione attacchi',
@@ -390,8 +400,8 @@ const f = footerContent[lang] || footerContent.en;
           <div>
             <h3 class="caption-mono text-mute mb-3">{f.colGuides}</h3>
             <ul class="space-y-2 text-xs text-mute">
-              <li><a href="/guides/" class="hover:text-primary transition-colors text-primary font-medium">All Guides Hub →</a></li>
-              <li><a href="/blog/" class="hover:text-primary transition-colors text-primary font-medium">Editorial Blog →</a></li>
+              <li><a href="/guides/" class="hover:text-primary transition-colors text-primary font-medium">{f.allGuidesHub}</a></li>
+              <li><a href="/blog/" class="hover:text-primary transition-colors text-primary font-medium">{f.editorialBlogHub}</a></li>
               <li><a href="/gulmarg-vs-auli-vs-solang-ski-comparison/" class="hover:text-primary transition-colors">{f.resortCompare}</a></li>
               <li><a href="/snowboarding-in-india-guide-costs/" class="hover:text-primary transition-colors">{f.snowboardIndia}</a></li>
               <li><a href={getRouteFromUrl(new URL('/bsl-guide/', siteUrl), lang)} class="hover:text-primary transition-colors">{t('nav.bsl')}</a></li>
