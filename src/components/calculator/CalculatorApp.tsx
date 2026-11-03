@@ -128,7 +128,7 @@ export default function CalculatorApp({ lang = 'en' }: { lang?: keyof typeof ui 
         <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-canvas/95 backdrop-blur-md border-t border-hairline px-4 py-3 shadow-xl">
           <div className="max-w-md mx-auto flex items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] font-mono uppercase text-mute block">Recommended DIN</span>
+              <span className="text-[10px] font-mono uppercase text-mute block">Reference DIN</span>
               <div className="flex items-baseline gap-2">
                 <span className="text-xl font-bold font-mono text-primary">{result.din.toFixed(2)}</span>
                 <span className="text-xs text-mute font-mono">Code {result.adjustedCode}</span>

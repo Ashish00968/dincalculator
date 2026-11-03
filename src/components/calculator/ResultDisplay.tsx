@@ -64,7 +64,7 @@ export function ResultDisplay({ result, isExample = false, lang = 'en' }: Result
 
   const handleCopy = async () => {
     const summary = `=== DIN Calculator Pro Settings Card ===
-Recommended DIN: ${din.toFixed(2)}
+Estimated Reference DIN: ${din.toFixed(2)}
 Baseline Skier Code: Code ${baselineCode}
 Skier Type Modifier: ${skierTypeModifier > 0 ? '+' : ''}${skierTypeModifier}
 Age Modifier: ${ageModifier < 0 ? ageModifier : '0'}
@@ -98,7 +98,7 @@ Calculated at: https://dincalculatorpro.com`;
       try {
         await navigator.share({
           title: 'My DIN Setting (ISO 11088)',
-          text: `My recommended DIN setting is ${din.toFixed(2)} (Code ${adjustedCode}) for boot sole length ${bslRangeLabel}.`,
+          text: `My estimated DIN setting is ${din.toFixed(2)} (Code ${adjustedCode}) for boot sole length ${bslRangeLabel}.`,
           url: shareUrl,
         });
         setToastMessage(t('result.toastLinkCopied') || 'Shared successfully!');
@@ -128,7 +128,7 @@ Calculated at: https://dincalculatorpro.com`;
     <div id="calculator-result" className="space-y-6">
       {/* Screen Reader Live Region */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
-        Recommended DIN setting is {din.toFixed(2)}, Final Skier Code {adjustedCode}, Boot Sole Length bracket {bslRangeLabel}.
+        Estimated DIN reference setting is {din.toFixed(2)}, Final Skier Code {adjustedCode}, Boot Sole Length bracket {bslRangeLabel}.
       </div>
 
       {/* Featured Primary Result Card */}

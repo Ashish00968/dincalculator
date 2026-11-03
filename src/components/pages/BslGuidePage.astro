@@ -42,7 +42,7 @@ const bslContent = {
     diagramCaption: 'Fersenprägung: "305 mm" (BSL)',
     methodsH2: '3 Wege zur Ermittlung Ihrer Sohlenlänge',
     method1Title: 'Fersenbacke überprüfen',
-    method1Desc: 'Bei 95 % aller Skischuhe (Salomon, Atomic, Head, Lange, Rossignol, Tecnica) ist die dreistellige Millimeterzahl seitlich oder unter der Ferse eingeprägt.',
+    method1Desc: 'Bei den meisten Standard-Alpinskischuhen (z. B. Salomon, Atomic, Head, Lange, Rossignol, Tecnica) ist die dreistellige Millimeterzahl seitlich oder unter der Ferse eingeprägt.',
     method2Title: 'Von Spitze bis Ferse messen',
     method2Desc: 'Ist die Prägung durch Asphalt unleserlich, messen Sie mit einem Maßband exakt von der hinteren Fersenkante bis zur vorderen Spitze der Sohle.',
     method3Title: 'Mondopoint-Tabelle nutzen',
@@ -69,7 +69,7 @@ const bslContent = {
     diagramCaption: 'Marquage talon : "305 mm" (BSL)',
     methodsH2: '3 méthodes pour trouver votre BSL',
     method1Title: 'Examiner le talon de la chaussure',
-    method1Desc: 'Sur 95 % des chaussures (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), le nombre à 3 chiffres en mm est moulé sur le côté ou sous le talon.',
+    method1Desc: 'Sur la majorité des chaussures alpines standard (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), le nombre à 3 chiffres en mm est moulé sur le côté ou sous le talon.',
     method2Title: 'Mesurer de bout en bout',
     method2Desc: 'Si l\'empreinte est effacée par l\'usure, mesurez au mètre ruban du bord extrême de la talonnière jusqu\'à la pointe de la butée avant.',
     method3Title: 'Consulter la grille de conversion',
@@ -96,7 +96,7 @@ const bslContent = {
     diagramCaption: 'Marcatura sul tallone: "305 mm" (BSL)',
     methodsH2: '3 metodi per individuare la misura BSL',
     method1Title: 'Esamina il tacco dello scarpone',
-    method1Desc: 'Nel 95% degli scarponi da sci (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), il valore a 3 cifre in millimetri è inciso sul lato o sotto il tallone.',
+    method1Desc: 'Nella maggior parte degli scarponi da sci alpino (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), il valore a 3 cifre in millimetri è inciso sul lato o sotto il tallone.',
     method2Title: 'Misura da punta a coda',
     method2Desc: 'Se la scritta è abrasa dalla camminata su asfalto, rileva la misura esatta con un metro millimetrico dall\'estremità posteriore del tacco alla punta anteriore.',
     method3Title: 'Consulta la tabella Mondopoint',
@@ -123,7 +123,7 @@ const bslContent = {
     diagramCaption: 'Heel Stamp: "305 mm" (BSL)',
     methodsH2: '3 ways to find your BSL.',
     method1Title: 'Examine the Heel Lug',
-    method1Desc: 'In 95% of ski boots (Salomon, Atomic, Head, Lange, Rossignol, Tecnica), the 3-digit millimeter number is molded directly on the side or bottom of the heel.',
+    method1Desc: 'On most standard alpine ski boots (such as Salomon, Atomic, Head, Lange, Rossignol, Tecnica), the 3-digit millimeter number is molded directly on the side or bottom of the heel lug.',
     method2Title: 'Measure Tip-to-Tail',
     method2Desc: 'If the stamp has worn away from walking on parking lot asphalt, measure with a metric millimeter tape from the back of the heel lug to the tip of the toe lug.',
     method3Title: 'Lookup Mondo Conversion',
@@ -266,6 +266,11 @@ const c = (bslContent as any)[lang] || bslContent.en;
             ))}
           </tbody>
         </table>
+      </div>
+      <div class="mt-3 p-4 rounded-xl border border-hairline bg-canvas text-xs text-mute leading-relaxed">
+        <p>
+          <strong class="text-ink">Important Note on Sizing Tables:</strong> This table provides approximate shell length brackets for initial reference only. Ski boot shell molds vary between manufacturers (such as Dalbello, Nordica, Atomic, Salomon) and model generations by up to ±8 mm. Never use an estimated conversion for binding mounting or release testing — always inspect the exact 3-digit number molded into your physical boot heel or measure physically tip-to-tail.
+        </p>
       </div>
     </div>
 
