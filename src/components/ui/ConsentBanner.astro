@@ -1,0 +1,277 @@
+---
+/**
+ * ConsentBanner.astro
+ *
+ * Accessible privacy consent banner implementing Basic Consent Mode.
+ * Analytics scripts (Google Analytics G-610T05C00Z) are ONLY loaded
+ * after explicit affirmative consent is granted by the visitor.
+ */
+
+interface Props {
+  lang?: string;
+  privacyUrl?: string;
+}
+
+const { lang = 'en', privacyUrl = '/privacy/' } = Astro.props;
+
+interface ConsentStrings {
+  title: string;
+  desc: string;
+  accept: string;
+  reject: string;
+  privacy: string;
+  statusGranted: string;
+  statusDenied: string;
+  close: string;
+}
+
+const consentStrings: Record<string, ConsentStrings> = {
+  en: {
+    title: 'Privacy & Analytics Preferences',
+    desc: 'We use anonymized Google Analytics (G-610T05C00Z) to measure website traffic and improve calculator tools. All ski calculations remain 100% client-side in RAM. Advertising personalization and remarketing are permanently disabled.',
+    accept: 'Accept Analytics',
+    reject: 'Reject Non-Essential',
+    privacy: 'Privacy Policy',
+    statusGranted: 'Status: Analytics consent is currently granted.',
+    statusDenied: 'Status: Analytics consent is currently rejected (no cookies).',
+    close: 'Close preferences',
+  },
+  de: {
+    title: 'Datenschutz & Analyseeinstellungen',
+    desc: 'Wir nutzen anonymisiertes Google Analytics (G-610T05C00Z) zur Reichweitenmessung. Skiberechnungen erfolgen zu 100% lokal im Browser-RAM. Werbe- und Profilingfunktionen sind dauerhaft deaktiviert.',
+    accept: 'Analysen akzeptieren',
+    reject: 'Nur essenzielle ablehnen',
+    privacy: 'Datenschutzerklärung',
+    statusGranted: 'Status: Zustimmung zur Analyse ist derzeit erteilt.',
+    statusDenied: 'Status: Zustimmung zur Analyse ist abgelehnt (keine Cookies).',
+    close: 'Einstellungen schließen',
+  },
+  fr: {
+    title: 'Confidentialité & Statistiques',
+    desc: "Nous utilisons Google Analytics anonymisé (G-610T05C00Z) pour mesurer l'audience et perfectionner nos outils. Les calculs s'exécutent à 100% en local. La personnalisation publicitaire et le ciblage sont désactivés.",
+    accept: 'Accepter les statistiques',
+    reject: 'Refuser le non-essentiel',
+    privacy: 'Politique de confidentialité',
+    statusGranted: 'Statut : Consentement aux analyses actuellement accordé.',
+    statusDenied: 'Statut : Consentement refusé (aucun cookie ni suivi).',
+    close: 'Fermer les préférences',
+  },
+  it: {
+    title: 'Privacy & Preferenze statistiche',
+    desc: 'Utilizziamo Google Analytics anonimizzato (G-610T05C00Z) per misurare il traffico e migliorare gli strumenti di calcolo. I calcoli rimangono al 100% nella memoria locale. Pubblicità e profilazione sono disabilitate.',
+    accept: 'Accetta statistiche',
+    reject: 'Rifiuta non essenziali',
+    privacy: 'Informativa sulla privacy',
+    statusGranted: 'Stato: Consenso alle statistiche attualmente concesso.',
+    statusDenied: 'Stato: Consenso rifiutato (nessun cookie né tracciamento).',
+    close: 'Chiudi preferenze',
+  },
+};
+
+const s = consentStrings[lang] || consentStrings.en;
+---
+
+<div
+  id="din-consent-banner"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="consent-title"
+  aria-describedby="consent-desc"
+  class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-canvas/95 backdrop-blur-md border border-hairline rounded-2xl p-5 shadow-2xl transition-all duration-300"
+>
+  <div class="flex items-start justify-between gap-3 mb-2.5">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <h2 id="consent-title" class="text-sm font-semibold text-ink tracking-tight">
+        {s.title}
+      </h2>
+    </div>
+    <button
+      type="button"
+      id="consent-close-btn"
+      aria-label={s.close}
+      class="text-mute hover:text-ink transition-colors p-1 -mr-1 -mt-1 rounded-lg hover:bg-parchment"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <p id="consent-desc" class="text-xs text-mute leading-relaxed mb-3">
+    {s.desc}
+  </p>
+
+  <p id="consent-status-badge" class="hidden text-[11px] font-mono text-emerald-600 dark:text-emerald-400 mb-3 bg-emerald-500/10 px-2 py-1 rounded border border-emerald-500/20">
+    <span id="consent-status-text"></span>
+  </p>
+
+  <div class="flex items-center justify-between text-xs text-mute mb-4 pt-1 border-t border-hairline/60">
+    <a href={privacyUrl} class="hover:text-primary underline transition-colors">
+      {s.privacy}
+    </a>
+    <span class="text-[11px] font-mono text-mute/80">Basic Consent Mode</span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5">
+    <button
+      type="button"
+      id="consent-reject-btn"
+      class="w-full px-3 py-2 text-xs font-medium text-mute hover:text-ink bg-parchment hover:bg-input border border-hairline rounded-xl transition-all active:scale-[0.98] cursor-pointer"
+    >
+      {s.reject}
+    </button>
+    <button
+      type="button"
+      id="consent-accept-btn"
+      class="w-full px-3 py-2 text-xs font-semibold text-white bg-primary hover:opacity-95 rounded-xl shadow-sm transition-all active:scale-[0.98] cursor-pointer"
+    >
+      {s.accept}
+    </button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ statusGranted: s.statusGranted, statusDenied: s.statusDenied }}>
+  (function() {
+    var STORAGE_KEY = 'din_consent';
+    var GA_ID = 'G-610T05C00Z';
+
+    var banner = document.getElementById('din-consent-banner');
+    var acceptBtn = document.getElementById('consent-accept-btn');
+    var rejectBtn = document.getElementById('consent-reject-btn');
+    var closeBtn = document.getElementById('consent-close-btn');
+    var statusBadge = document.getElementById('consent-status-badge');
+    var statusText = document.getElementById('consent-status-text');
+
+    function deleteGaCookies() {
+      try {
+        var cookies = document.cookie.split(';');
+        var host = window.location.hostname;
+        var parts = host.split('.');
+        var rootDomain = parts.length >= 2 ? parts.slice(-2).join('.') : host;
+
+        for (var i = 0; i < cookies.length; i++) {
+          var cookie = cookies[i];
+          var eqPos = cookie.indexOf('=');
+          var name = (eqPos > -1 ? cookie.substring(0, eqPos) : cookie).trim();
+          if (name.indexOf('_ga') === 0 || name.indexOf('_gid') === 0) {
+            document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+            document.cookie = name + '=; Path=/; Domain=.' + host + '; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+            document.cookie = name + '=; Path=/; Domain=.' + rootDomain + '; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+          }
+        }
+      } catch (e) {}
+    }
+
+    function loadGoogleAnalytics() {
+      if (window._gaLoaded) return;
+      window._gaLoaded = true;
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          'analytics_storage': 'granted'
+        });
+      }
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('config', GA_ID, {
+          anonymize_ip: true,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          restricted_data_processing: true
+        });
+      }
+    }
+
+    function showBanner(showStatus) {
+      if (!banner) return;
+      if (showStatus && statusBadge && statusText) {
+        var current = localStorage.getItem(STORAGE_KEY);
+        if (current === 'granted') {
+          statusText.textContent = statusGranted;
+          statusBadge.classList.remove('hidden');
+        } else if (current === 'rejected') {
+          statusText.textContent = statusDenied;
+          statusBadge.classList.remove('hidden');
+        } else {
+          statusBadge.classList.add('hidden');
+        }
+      } else if (statusBadge) {
+        statusBadge.classList.add('hidden');
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      if (!banner) return;
+      banner.classList.add('hidden');
+    }
+
+    function handleAccept() {
+      try {
+        localStorage.setItem(STORAGE_KEY, 'granted');
+      } catch (e) {}
+      loadGoogleAnalytics();
+      hideBanner();
+    }
+
+    function handleReject() {
+      try {
+        localStorage.setItem(STORAGE_KEY, 'rejected');
+      } catch (e) {}
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          'analytics_storage': 'denied'
+        });
+      }
+      deleteGaCookies();
+      hideBanner();
+    }
+
+    // Bind banner buttons
+    if (acceptBtn) acceptBtn.addEventListener('click', handleAccept);
+    if (rejectBtn) rejectBtn.addEventListener('click', handleReject);
+    if (closeBtn) closeBtn.addEventListener('click', hideBanner);
+
+    // Initial check
+    try {
+      var savedConsent = localStorage.getItem(STORAGE_KEY);
+      if (savedConsent === 'granted') {
+        loadGoogleAnalytics();
+      } else if (savedConsent === 'rejected') {
+        // Explicitly rejected; keep banner closed
+      } else {
+        // First-time visitor: display banner
+        showBanner(false);
+      }
+    } catch (e) {
+      // Storage unavailable; show banner
+      showBanner(false);
+    }
+
+    // Expose open function and bind footer button
+    window.openConsentPreferences = function() {
+      showBanner(true);
+    };
+
+    var footerTrigger = document.getElementById('open-cookie-settings');
+    if (footerTrigger) {
+      footerTrigger.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.openConsentPreferences();
+      });
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && banner && !banner.classList.contains('hidden')) {
+        hideBanner();
+      }
+    });
+  })();
+</script>

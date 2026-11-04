@@ -6,6 +6,7 @@ import { languages } from '../i18n/ui';
 import { isIndexablePath, INDEXABLE_LOCALES } from '../i18n/config';
 import { getSeoMetadata, getStructuredData } from '../utils/seo';
 import LanguageSelector from '../components/ui/LanguageSelector.astro';
+import ConsentBanner from '../components/ui/ConsentBanner.astro';
 
 interface Props {
   title?: string;
@@ -75,6 +76,7 @@ interface FooterContent {
   colCompany: string;
   methodology: string;
   changelog: string;
+  cookieSettings: string;
   noCookies: string;
   copyright: string;
   footerBadge: string;
@@ -108,7 +110,8 @@ const footerContent: Record<string, FooterContent> = {
     colCompany: 'Company & Trust',
     methodology: 'Methodology',
     changelog: 'Changelog',
-    noCookies: 'No cookies. Privacy-friendly, aggregated analytics.',
+    cookieSettings: 'Cookie & Analytics Settings',
+    noCookies: 'Opt-in analytics (no advertising cookies).',
     copyright: 'Independent project, not affiliated with ISO or binding manufacturers. Methodology based on ISO 11088:2023.',
     footerBadge: 'Client-Side Only • Device Storage Only • MIT License',
   },
@@ -139,7 +142,8 @@ const footerContent: Record<string, FooterContent> = {
     colCompany: 'Über uns & Vertrauen',
     methodology: 'Berechnungsmethodik',
     changelog: 'Änderungsprotokoll',
-    noCookies: 'Keine Cookies. Datenschutzfreundliche, aggregierte Analyse.',
+    cookieSettings: 'Cookie- & Analyseeinstellungen',
+    noCookies: 'Opt-in-Analyse (keine Werbe-Cookies).',
     copyright: 'Unabhängiges Projekt, nicht mit ISO oder Bindungsherstellern verbunden. Methodik gemäß ISO 11088:2023.',
     footerBadge: 'Reine Client-Anwendung • Lokaler Speicher • MIT-Lizenz',
   },
@@ -170,7 +174,8 @@ const footerContent: Record<string, FooterContent> = {
     colCompany: 'À propos & Confiance',
     methodology: 'Méthodologie',
     changelog: 'Journal des versions',
-    noCookies: "Aucun cookie. Mesure d'audience respectueuse et anonymisée.",
+    cookieSettings: 'Paramètres des cookies et analyses',
+    noCookies: 'Analyses avec consentement (aucun cookie publicitaire).',
     copyright: "Projet indépendant, non affilié à l'ISO ni aux fabricants. Méthodologie basée sur l'ISO 11088:2023.",
     footerBadge: '100% côté client • Stockage local uniquement • Licence MIT',
   },
@@ -201,7 +206,8 @@ const footerContent: Record<string, FooterContent> = {
     colCompany: 'Progetto & Trasparenza',
     methodology: 'Metodologia',
     changelog: 'Registro modifiche',
-    noCookies: 'Nessun cookie. Statistiche aggregate nel rispetto della privacy.',
+    cookieSettings: 'Impostazioni cookie e analisi',
+    noCookies: 'Analisi previo consenso (nessun cookie pubblicitario).',
     copyright: "Projetto indipendente, non affiliato all'ISO né ai produttori di attacchi. Metodologia conforme a ISO 11088:2023.",
     footerBadge: 'Solo lato client • Solo memoria dispositivo • Licenza MIT',
   },
@@ -214,7 +220,38 @@ const f = footerContent[lang] || footerContent.en;
 <html lang={lang} class="scroll-smooth dark">
   <head>
     <!-- Self-hosted Fonts via @fontsource (Zero external font blocking) -->
-    <!-- Privacy-first cookieless analytics: Cloudflare Web Analytics / No GA4 / No tracking cookies -->
+    <!-- Google Tag & Basic Consent Mode (Default Denied) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+      gtag('js', new Date());
+
+      // If user previously granted analytics consent, load GA4 immediately
+      (function() {
+        try {
+          if (typeof localStorage !== 'undefined' && localStorage.getItem('din_consent') === 'granted') {
+            window._gaLoaded = true;
+            gtag('consent', 'update', { 'analytics_storage': 'granted' });
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-610T05C00Z';
+            document.head.appendChild(s);
+            gtag('config', 'G-610T05C00Z', {
+              anonymize_ip: true,
+              allow_google_signals: false,
+              allow_ad_personalization_signals: false,
+              restricted_data_processing: true
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
     {cfAnalyticsToken && (
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })} />
     )}
@@ -434,6 +471,11 @@ const f = footerContent[lang] || footerContent.en;
               <li><a href={getRouteFromUrl(new URL('/contact/', siteUrl), lang)} class="hover:text-primary transition-colors">{t('nav.contact')}</a></li>
               <li><a href={getRouteFromUrl(new URL('/terms/', siteUrl), lang)} class="hover:text-primary transition-colors">{t('nav.terms')}</a></li>
               <li><a href={getRouteFromUrl(new URL('/privacy/', siteUrl), lang)} class="hover:text-primary transition-colors">{t('nav.privacy')}</a></li>
+              <li>
+                <button type="button" id="open-cookie-settings" class="hover:text-primary transition-colors text-left cursor-pointer">
+                  {f.cookieSettings}
+                </button>
+              </li>
               <li class="text-emerald-700 dark:text-emerald-400 pt-1 flex items-center gap-1.5">
                 <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
                 <span>{f.noCookies}</span>
@@ -460,5 +502,7 @@ const f = footerContent[lang] || footerContent.en;
         });
       }
     </script>
+
+    <ConsentBanner lang={lang} privacyUrl={getRouteFromUrl(new URL('/privacy/', siteUrl), lang)} />
   </body>
 </html>
