@@ -28,7 +28,7 @@
     },
     "upload": {
       "target": "filesystem",
-      "outputDir": "./info/06-execution/baseline/lhci"
+      "outputDir": ".lighthouseci/reports"
     }
   }
 }
