@@ -66,6 +66,86 @@ const consentStrings: Record<string, ConsentStrings> = {
     statusDenied: 'Stato: Consenso rifiutato (nessun cookie né tracciamento).',
     close: 'Chiudi preferenze',
   },
+  es: {
+    title: 'Privacidad y Preferencias de Análisis',
+    desc: 'Utilizamos Google Analytics anonimizado (G-610T05C00Z) para medir el tráfico y mejorar las herramientas. Todos los cálculos se realizan al 100% en su navegador. La publicidad personalizada está desactivada.',
+    accept: 'Aceptar analítica',
+    reject: 'Rechazar no esenciales',
+    privacy: 'Política de privacidad',
+    statusGranted: 'Estado: Consentimiento de análisis concedido.',
+    statusDenied: 'Estado: Consentimiento de análisis rechazado (sin cookies).',
+    close: 'Cerrar preferencias',
+  },
+  ja: {
+    title: 'プライバシーと分析設定',
+    desc: 'ウェブサイトの利用状況測定およびツールの改善のため、匿名化されたGoogle Analytics (G-610T05C00Z) を使用します。計算は端末のメモリ内でローカルに実行されます。広告や追跡機能は無効です。',
+    accept: '分析を許可する',
+    reject: '必須以外を拒否する',
+    privacy: 'プライバシーポリシー',
+    statusGranted: '状態：分析の同意は現在有効です。',
+    statusDenied: '状態：分析の同意は拒否されています（Cookieなし）。',
+    close: '設定を閉じる',
+  },
+  sv: {
+    title: 'Sekretess- och analysinställningar',
+    desc: 'Vi använder anonymiserad Google Analytics (G-610T05C00Z) för att mäta webbplatstrafik och förbättra verktygen. Alla beräkningar sker 100% lokalt i enhetens minne. Anpassad annonsering är permanent inaktiverad.',
+    accept: 'Godkänn analys',
+    reject: 'Avvisa icke-nödvändiga',
+    privacy: 'Integritetspolicy',
+    statusGranted: 'Status: Analyssamtycke är beviljat.',
+    statusDenied: 'Status: Analyssamtycke är avvisat (inga kakor).',
+    close: 'Stäng inställningar',
+  },
+  no: {
+    title: 'Personvern og analyseinnstillinger',
+    desc: 'Vi bruker anonymisert Google Analytics (G-610T05C00Z) for å måle nettstedtrafikk og forbedre verktøyene. Alle beregninger skjer 100% lokalt på enheten. Tilpasset annonsering er permanent deaktivert.',
+    accept: 'Godta analyse',
+    reject: 'Avvis ikke-nødvendige',
+    privacy: 'Personvernerklæring',
+    statusGranted: 'Status: Analysesamtykke er gitt.',
+    statusDenied: 'Status: Analysesamtykke er avvist (ingen informasjonskapsler).',
+    close: 'Lukk innstillinger',
+  },
+  nl: {
+    title: 'Privacy- en analysevoorkeuren',
+    desc: 'Wij gebruiken geanonimiseerd Google Analytics (G-610T05C00Z) om het websiteverkeer te meten en hulpmiddelen te verbeteren. Alle berekeningen blijven 100% lokaal in het geheugen. Gepersonaliseerde advertenties zijn uitgeschakeld.',
+    accept: 'Analyses accepteren',
+    reject: 'Niet-essentieel weigeren',
+    privacy: 'Privacybeleid',
+    statusGranted: 'Status: Toestemming voor analyse is verleend.',
+    statusDenied: 'Status: Toestemming voor analyse is geweigerd (geen cookies).',
+    close: 'Voorkeuren sluiten',
+  },
+  pl: {
+    title: 'Preferencje prywatności i analityki',
+    desc: 'Używamy zanonimizowanego Google Analytics (G-610T05C00Z) do pomiaru ruchu i ulepszania kalkulatora. Wszystkie obliczenia odbywają się w 100% lokalnie w pamięci RAM. Personalizacja reklam i profilowanie są trwale wyłączone.',
+    accept: 'Zaakceptuj analitykę',
+    reject: 'Odrzuć opcjonalne',
+    privacy: 'Polityka prywatności',
+    statusGranted: 'Status: Zgoda na analitykę jest udzielona.',
+    statusDenied: 'Status: Zgoda na analitykę jest odrzucona (brak ciasteczek).',
+    close: 'Zamknij preferencje',
+  },
+  cs: {
+    title: 'Předvolby soukromí a analytiky',
+    desc: 'Používáme anonymizované Google Analytics (G-610T05C00Z) k měření návštěvnosti a vylepšování nástrojů. Veškeré výpočty probíhají 100% lokálně v paměti RAM. Personalizovaná reklama a profilování jsou trvale vypnuty.',
+    accept: 'Přijmout analytiku',
+    reject: 'Odmítnout volitelné',
+    privacy: 'Zásady ochrany soukromí',
+    statusGranted: 'Stav: Souhlas s analytikou je udělen.',
+    statusDenied: 'Stav: Souhlas s analytikou je odmítnut (žádné cookies).',
+    close: 'Zavřít předvolby',
+  },
+  fi: {
+    title: 'Yksityisyys- ja analyysiasetukset',
+    desc: 'Käytämme anonymisoitua Google Analyticsia (G-610T05C00Z) sivuston liikenteen mittaamiseen ja laskimien kehittämiseen. Kaikki laskelmat tehdään 100% paikallisesti laitteen muistissa. Mainonnan kohdistaminen on pysyvästi poistettu.',
+    accept: 'Hyväksy analytiikka',
+    reject: 'Hylkää ei-välttämättömät',
+    privacy: 'Tietosuojakäytäntö',
+    statusGranted: 'Tila: Analyysilupa on myönnetty.',
+    statusDenied: 'Tila: Analyysilupa on evätty (ei evästeitä).',
+    close: 'Sulje asetukset',
+  },
 };
 
 const s = consentStrings[lang] || consentStrings.en;
@@ -90,7 +170,7 @@ const s = consentStrings[lang] || consentStrings.en;
       type="button"
       id="consent-close-btn"
       aria-label={s.close}
-      class="text-mute hover:text-ink transition-colors p-1 -mr-1 -mt-1 rounded-lg hover:bg-parchment"
+      class="text-mute hover:text-ink transition-colors p-1 -mr-1 -mt-1 rounded-lg hover:bg-parchment cursor-pointer"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -102,7 +182,7 @@ const s = consentStrings[lang] || consentStrings.en;
     {s.desc}
   </p>
 
-  <p id="consent-status-badge" class="hidden text-[11px] font-mono text-emerald-600 dark:text-emerald-400 mb-3 bg-emerald-500/10 px-2 py-1 rounded border border-emerald-500/20">
+  <p id="consent-status-badge" class="hidden text-[11px] font-mono text-emerald-600 dark:text-emerald-400 mb-3 bg-emerald-500/10 px-2.5 py-1.5 rounded-lg border border-emerald-500/20">
     <span id="consent-status-text"></span>
   </p>
 
@@ -148,16 +228,26 @@ const s = consentStrings[lang] || consentStrings.en;
         var cookies = document.cookie.split(';');
         var host = window.location.hostname;
         var parts = host.split('.');
-        var rootDomain = parts.length >= 2 ? parts.slice(-2).join('.') : host;
+        var domains = ['', host, '.' + host];
+        if (parts.length >= 2) {
+          var rootDomain = parts.slice(-2).join('.');
+          domains.push(rootDomain);
+          domains.push('.' + rootDomain);
+        }
+        var paths = ['/', ''];
 
         for (var i = 0; i < cookies.length; i++) {
           var cookie = cookies[i];
           var eqPos = cookie.indexOf('=');
           var name = (eqPos > -1 ? cookie.substring(0, eqPos) : cookie).trim();
           if (name.indexOf('_ga') === 0 || name.indexOf('_gid') === 0) {
-            document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-            document.cookie = name + '=; Path=/; Domain=.' + host + '; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-            document.cookie = name + '=; Path=/; Domain=.' + rootDomain + '; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+            for (var d = 0; d < domains.length; d++) {
+              for (var p = 0; p < paths.length; p++) {
+                var domainStr = domains[d] ? '; Domain=' + domains[d] : '';
+                var pathStr = paths[p] ? '; Path=' + paths[p] : '';
+                document.cookie = name + '=; Expires=Thu, 01 Jan 1970 00:00:01 GMT' + pathStr + domainStr;
+              }
+            }
           }
         }
       } catch (e) {}
