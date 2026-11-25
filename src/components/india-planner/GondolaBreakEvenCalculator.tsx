@@ -86,7 +86,7 @@ export default function GondolaBreakEvenCalculator() {
               type="button"
               onClick={() => setPhase('phase1')}
               class={`py-1.5 px-2 rounded-lg text-xs font-semibold transition-all ${
-                phase === 'phase1' ? 'bg-primary text-white shadow-sm' : 'text-mute hover:text-ink'
+                phase === 'phase1' ? 'bg-primary text-canvas shadow-sm' : 'text-mute hover:text-ink'
               }`}
             >
               Phase 1 (Mid)
@@ -95,7 +95,7 @@ export default function GondolaBreakEvenCalculator() {
               type="button"
               onClick={() => setPhase('phase2')}
               class={`py-1.5 px-2 rounded-lg text-xs font-semibold transition-all ${
-                phase === 'phase2' ? 'bg-primary text-white shadow-sm' : 'text-mute hover:text-ink'
+                phase === 'phase2' ? 'bg-primary text-canvas shadow-sm' : 'text-mute hover:text-ink'
               }`}
             >
               Phase 2 (Top)

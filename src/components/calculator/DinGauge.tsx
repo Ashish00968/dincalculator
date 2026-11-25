@@ -1,9 +1,11 @@
 
 
 import { useState, useEffect, useRef } from 'react';
+import { getCalcUi } from '../../i18n/client-ui';
 
 interface DinGaugeProps {
   din: number;
+  lang?: string;
 }
 
 // Helper to convert polar coordinates to Cartesian
@@ -26,7 +28,8 @@ function describeArc(x: number, y: number, radius: number, startAngle: number, e
   ].join(" ");
 }
 
-export function DinGauge({ din }: DinGaugeProps) {
+export function DinGauge({ din, lang = 'en' }: DinGaugeProps) {
+  const t = getCalcUi(lang);
   const MAX_DIN = 15;
   const clampedDin = Math.min(Math.max(din, 0), MAX_DIN);
   
@@ -95,7 +98,7 @@ export function DinGauge({ din }: DinGaugeProps) {
         {/* Background Track */}
         <path
           d={describeArc(cx, cy, r, 0, 180)}
-          stroke="#262626"
+          stroke="var(--theme-hairline)"
           strokeWidth="10"
           strokeLinecap="round"
         />
@@ -115,8 +118,8 @@ export function DinGauge({ din }: DinGaugeProps) {
         {/* Precision Calibration Ticks */}
         {ticks.map(tick => {
           const angle = dinToAngle(tick);
-          const inner = polarToCartesian(cx, cy, r - 10, angle);
-          const outer = polarToCartesian(cx, cy, r + 2, angle);
+          const inner = polarToCartesian(cx, cy, r - 5, angle);
+          const outer = polarToCartesian(cx, cy, r + 5, angle);
           const isMajor = tick % 3 === 0;
           return (
             <g key={tick}>
@@ -125,9 +128,9 @@ export function DinGauge({ din }: DinGaugeProps) {
                 y1={inner.y}
                 x2={outer.x}
                 y2={outer.y}
-                stroke="#ffffff"
+                stroke="var(--theme-canvas)"
                 strokeWidth={isMajor ? "2" : "1"}
-                className={isMajor ? "opacity-75" : "opacity-35"}
+                className={isMajor ? "opacity-90" : "opacity-60"}
               />
             </g>
           );
@@ -141,11 +144,11 @@ export function DinGauge({ din }: DinGaugeProps) {
           {/* Needle Center Body */}
           <polygon
             points="98,95 102,95 100,18"
-            fill="#1d1d1f"
+            fill="var(--theme-ink)"
           />
           {/* Central Pivot Hub */}
-          <circle cx={cx} cy={cy} r="6" fill="#1d1d1f" />
-          <circle cx={cx} cy={cy} r="2" fill="#ffffff" />
+          <circle cx={cx} cy={cy} r="6" fill="var(--theme-ink)" />
+          <circle cx={cx} cy={cy} r="2" fill="var(--theme-canvas)" />
         </g>
       </svg>
 
@@ -155,9 +158,9 @@ export function DinGauge({ din }: DinGaugeProps) {
           <span className="text-4xl sm:text-5xl font-mono font-bold text-ink tracking-tight numeric-readout">
             {animatedDin.toFixed(2)}
           </span>
-          <span className="text-sm font-mono text-mute font-medium">DIN</span>
+          <span className="text-sm font-mono text-mute font-medium">{t.common.din}</span>
         </div>
-        <span className="text-[11px] text-mute mt-1 uppercase tracking-widest font-mono">ISO 11088 Torque</span>
+        <span className="text-[11px] text-mute mt-1 uppercase tracking-widest font-mono">{t.gauge.torqueLabel}</span>
       </div>
     </div>
   );

@@ -3,6 +3,37 @@ import { ALGORITHM_STEPS, SKIER_TYPE_DESCRIPTIONS } from './rules';
 
 export const SKIER_CODES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P'] as const;
 
+export interface SkierCodeBracket {
+  code: (typeof SKIER_CODES)[number];
+  weightKg: string;
+  weightLbs: string;
+  heightCm: string;
+  heightFt: string;
+}
+
+export const SKIER_CODE_BRACKETS: readonly SkierCodeBracket[] = [
+  { code: 'A', weightKg: '10–13', weightLbs: '22–29', heightCm: '—', heightFt: '—' },
+  { code: 'B', weightKg: '14–17', weightLbs: '30–38', heightCm: '—', heightFt: '—' },
+  { code: 'C', weightKg: '18–21', weightLbs: '39–47', heightCm: '—', heightFt: '—' },
+  { code: 'D', weightKg: '22–25', weightLbs: '48–56', heightCm: '—', heightFt: '—' },
+  { code: 'E', weightKg: '26–30', weightLbs: '57–66', heightCm: '—', heightFt: '—' },
+  { code: 'F', weightKg: '31–35', weightLbs: '67–78', heightCm: '—', heightFt: '—' },
+  { code: 'G', weightKg: '36–41', weightLbs: '79–91', heightCm: '—', heightFt: '—' },
+  { code: 'H', weightKg: '42–48', weightLbs: '92–107', heightCm: '≤ 148', heightFt: '≤ 4\'10"' },
+  { code: 'I', weightKg: '49–57', weightLbs: '108–125', heightCm: '149–157', heightFt: '4\'11"–5\'1"' },
+  { code: 'J', weightKg: '58–66', weightLbs: '126–147', heightCm: '158–166', heightFt: '5\'2"–5\'5"' },
+  { code: 'K', weightKg: '67–78', weightLbs: '148–174', heightCm: '167–178', heightFt: '5\'6"–5\'10"' },
+  { code: 'L', weightKg: '79–94', weightLbs: '175–209', heightCm: '179–194', heightFt: '5\'11"–6\'4"' },
+  { code: 'M', weightKg: '≥ 95', weightLbs: '≥ 210', heightCm: '≥ 195', heightFt: '≥ 6\'5"' },
+  { code: 'N', weightKg: '—', weightLbs: '—', heightCm: '—', heightFt: '—' },
+  { code: 'O', weightKg: '—', weightLbs: '—', heightCm: '—', heightFt: '—' },
+  { code: 'P', weightKg: '—', weightLbs: '—', heightCm: '—', heightFt: '—' },
+];
+
+export function formatDinCell(val: number | null): string {
+  return val === null ? '—' : val.toFixed(2);
+}
+
 export const BSL_RANGES: BslRange[] = [
   { min: 0, max: 230, label: '≤ 230 mm', index: 0 },
   { min: 231, max: 250, label: '231–250 mm', index: 1 },

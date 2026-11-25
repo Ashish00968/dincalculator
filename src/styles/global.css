@@ -1,16 +1,17 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource/jetbrains-mono";
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* Action Sports Light Mode */
   --theme-canvas: #f8fafc; /* Slate 50 */
   --theme-parchment: #ffffff; /* White */
   --theme-ink: #0f172a; /* Slate 900 */
-  --theme-primary: #c2410c; /* High-vis Deep Orange (>= 4.89:1 WCAG AA compliant against white/canvas) */
+  --theme-primary: #b4390a; /* High-vis Deep Orange (>= 5.5:1 WCAG AA compliant against white/tinted surfaces) */
   --theme-mute: #334155; /* Slate 700 (ensures >= 7.0:1 contrast against canvas/parchment) */
   --theme-hairline: #e2e8f0; /* Slate 200 */
-  --theme-accent: #c2410c; /* High-vis Orange (passes 4.5:1) */
+  --theme-accent: #9a3412; /* High-vis Orange (passes 4.5:1 across all light surfaces) */
   --theme-accent-hover: #9a3412;
   --theme-input-bg: #ffffff;
   --theme-input-border: #64748b; /* Slate 500 */
@@ -104,7 +105,7 @@ h1 {
   border: 1px solid var(--theme-hairline);
   border-radius: var(--radius-lg);
   padding: 24px;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition: border-color 0.15s ease;
 }
 
 @utility product-shadow {
@@ -162,7 +163,7 @@ input[type=range]::-moz-range-track {
   border: none;
 }
 
-/* Print Stylesheet for Technician Card */
+/* Print Stylesheet for Technician Card & Family Roster */
 @media print {
   header, footer, nav, #mobile-menu-btn, .theme-toggle, button, details, .no-print {
     display: none !important;
@@ -170,6 +171,13 @@ input[type=range]::-moz-range-track {
   body, main {
     background: #ffffff !important;
     color: #000000 !important;
+  }
+  .print-clean-area {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
   }
   #calculator-result {
     display: block !important;

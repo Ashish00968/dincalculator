@@ -6,37 +6,48 @@ const seo = getSeoMetadata('/blog/', 'en');
 
 const blogPosts = [
   {
-    title: 'What a Ski Binding Release Test Actually Checks (And What a DIN Chart Cannot Tell You)',
-    slug: 'what-a-binding-release-test-checks',
-    href: '/how-to-adjust-ski-bindings/',
-    date: '2026-11-04',
-    readingTime: '6 min read',
-    category: 'Workshop & Safety',
-    summary: 'Why dialing in your DIN numbers on the toe and heel screws is only half the battle: exploring calibrated torque wrenches, friction strip telemetry, and bench-test inspection tolerances.',
+    title: 'ISO 11088 Technician Exam & Conflict-Resolution Guide',
+    slug: 'iso-11088-technician-exam-guide',
+    href: '/blog/iso-11088-technician-exam-guide/',
+    date: '2026-11-25',
+    readingTime: '7 min read',
+    category: 'Workshop Certification',
+    summary: 'Practice ISO 11088:2023 binding certification scenarios: weight vs. height conflict resolution, Type I/II/III shifts, age 9 & 50+ discounts, and blank-cell tie-breaks.',
     author: 'DIN Calculator Pro Engineering Desk',
-    badge: 'Technical Teardown'
+    badge: 'Exam Reference'
   },
   {
-    title: 'Ski Boot Sole Standards Explained: Alpine ISO 5355 vs GripWalk ISO 23223 vs Touring',
-    slug: 'ski-boot-sole-standards-alpine-gripwalk-touring',
-    href: '/gripwalk-vs-alpine-vs-wtr/',
-    date: '2026-10-28',
+    title: 'Pre-Season Ski Binding & Boot Safety Teardown',
+    slug: 'pre-season-binding-boot-teardown',
+    href: '/blog/pre-season-binding-boot-teardown/',
+    date: '2026-11-18',
     readingTime: '5 min read',
-    category: 'Equipment Standards',
-    summary: 'A deep dive into rocker profiles, walking grip pads, and Anti-Friction Device (AFD) clearance mechanics to avoid dangerous release hang-ups.',
-    author: 'DIN Calculator Pro Engineering Desk',
-    badge: 'Standards Matrix'
-  },
-  {
-    title: 'Pre-Season Ski Binding & Boot Checklist: Essential Checks Before Opening Day',
-    slug: 'pre-season-ski-binding-boot-checklist',
-    href: '/din-too-high-or-too-low/',
-    date: '2026-10-15',
-    readingTime: '4 min read',
     category: 'Gear Maintenance',
-    summary: 'Visual lug wear evaluation, forward pressure spring inspection, AFD glide tests, and when to send your gear to a certified winter sports workshop.',
+    summary: 'Inspecting toe/heel lug wear, Anti-Friction Device (AFD) glide plates, forward pressure springs, and GripWalk sole compatibility before opening day.',
     author: 'DIN Calculator Pro Engineering Desk',
     badge: 'Pre-Season Prep'
+  },
+  {
+    title: 'Kids (≤13 kg & Type C) vs. Senior 50+ DIN Rules Explained',
+    slug: 'kids-junior-vs-senior-din-rules',
+    href: '/blog/kids-junior-vs-senior-din-rules/',
+    date: '2026-11-12',
+    readingTime: '5 min read',
+    category: 'Biomechanics & Age',
+    summary: 'Why ISO 11088 clamps ≤13 kg skiers to Code A, applies −1 row shifts for age ≤9 and ≥50, and forbids mixing Type C junior boots with adult bindings.',
+    author: 'DIN Calculator Pro Engineering Desk',
+    badge: 'Safety Rules'
+  },
+  {
+    title: 'How to Verify Your Rental Shop DIN Slip Before Skiing',
+    slug: 'rental-counter-din-slip-verification',
+    href: '/blog/rental-counter-din-slip-verification/',
+    date: '2026-11-04',
+    readingTime: '4 min read',
+    category: 'Rental Safety',
+    summary: 'A 30-second checklist to verify your stamped Boot Sole Length (BSL), Skier Type I/II/III, and forward pressure on your rental ticket.',
+    author: 'DIN Calculator Pro Engineering Desk',
+    badge: 'Skier Checklist'
   }
 ];
 ---
@@ -82,10 +93,10 @@ const blogPosts = [
         </p>
         <div class="pt-2 flex items-center gap-4">
           <a
-            href="/how-to-adjust-ski-bindings/"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-xs font-semibold hover:opacity-90 transition-all shadow-sm"
+            href={blogPosts[0].href}
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-canvas text-xs font-semibold hover:opacity-90 transition-all shadow-sm"
           >
-            Read Workshop Guide →
+            Read Full Article →
           </a>
           <a
             href="/methodology/"

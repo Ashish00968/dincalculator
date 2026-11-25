@@ -4,30 +4,32 @@ import { getSeoMetadata } from '../utils/seo';
 
 const { title, description } = getSeoMetadata('/embed-guide/', 'en');
 
-const iframeCode = `<iframe
-  src="https://dincalculatorpro.com/embed/"
+const initialSrc = 'https://dincalculatorpro.com/embed/?compact=1';
+
+const initialIframeCode = `<iframe
+  src="${initialSrc}"
   title="Ski Binding DIN Calculator"
-  height="780"
+  height="650"
   frameborder="0"
-  style="width: min(100vw, 860px); border: 1px solid #3f3f46; border-radius: 16px;"
+  style="width: 100%; max-width: 860px; border: 1px solid #3f3f46; border-radius: 16px;"
   loading="lazy"
 ></iframe>`;
 
-const autoResizeCode = `<iframe
+const initialAutoResizeCode = `<iframe
   id="din-calc-iframe"
-  src="https://dincalculatorpro.com/embed/"
+  src="${initialSrc}"
   title="Ski Binding DIN Calculator"
-  height="780"
+  height="650"
   frameborder="0"
-  style="width: min(100vw, 860px); border: 1px solid #3f3f46; border-radius: 16px;"
+  style="width: 100%; max-width: 860px; border: 1px solid #3f3f46; border-radius: 16px;"
   loading="lazy"
 ></iframe>
 
 <script>
   window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'din-calculator-resize') {
+    if (event.data && event.data.type === 'din-calc-resize') {
       var iframe = document.getElementById('din-calc-iframe');
-      if (iframe) {
+      if (iframe && typeof event.data.height === 'number') {
         iframe.style.height = (event.data.height + 20) + 'px';
       }
     }
@@ -54,12 +56,12 @@ const autoResizeCode = `<iframe
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
       <div class="p-5 rounded-2xl bg-parchment border border-hairline space-y-2">
         <span class="text-lg">🔒</span>
-        <h3 class="font-semibold text-sm text-ink">Zero Tracking & Cookies</h3>
+        <h3 class="font-semibold text-sm text-ink">Zero Tracking &amp; Cookies</h3>
         <p class="text-xs text-mute leading-relaxed">GDPR-compliant with zero third-party tracking scripts or cookies injected into your site.</p>
       </div>
       <div class="p-5 rounded-2xl bg-parchment border border-hairline space-y-2">
         <span class="text-lg">⚡</span>
-        <h3 class="font-semibold text-sm text-ink">Instant & Responsive</h3>
+        <h3 class="font-semibold text-sm text-ink">Instant &amp; Responsive</h3>
         <p class="text-xs text-mute leading-relaxed">Runs client-side in &lt;1ms. Scales smoothly on phones, tablets, and desktop workstations.</p>
       </div>
       <div class="p-5 rounded-2xl bg-parchment border border-hairline space-y-2">
@@ -69,43 +71,239 @@ const autoResizeCode = `<iframe
       </div>
     </div>
 
-    <!-- Code Snippet Standard -->
+    <!-- Interactive Widget Configurator -->
+    <section class="p-6 rounded-2xl bg-parchment border border-hairline mb-8 space-y-5" aria-labelledby="embed-config-title">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-3">
+        <div>
+          <h2 id="embed-config-title" class="text-base font-semibold text-ink">Configure Your Embed Widget</h2>
+          <p class="text-xs text-mute mt-0.5">Customize theme, default units, language, and compact/full layout — snippets and live preview update automatically.</p>
+        </div>
+        <span id="embed-url-badge" class="text-[11px] font-mono text-primary bg-canvas px-2.5 py-1 rounded-lg border border-hairline self-start sm:self-auto">/embed/?compact=1</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <label class="space-y-1.5 block">
+          <span class="text-xs font-semibold text-ink block">Theme</span>
+          <select id="cfg-theme" class="w-full h-10 px-3 rounded-xl bg-input border border-hairline text-xs font-mono text-ink focus:outline-none focus:border-primary">
+            <option value="auto">Auto (Visitor / Browser)</option>
+            <option value="dark">Dark Mode</option>
+            <option value="light">Light Mode</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5 block">
+          <span class="text-xs font-semibold text-ink block">Default Units</span>
+          <select id="cfg-units" class="w-full h-10 px-3 rounded-xl bg-input border border-hairline text-xs font-mono text-ink focus:outline-none focus:border-primary">
+            <option value="auto">Auto (Visitor Locale)</option>
+            <option value="metric">Metric (kg / cm)</option>
+            <option value="imperial">Imperial (lbs / ft)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5 block">
+          <span class="text-xs font-semibold text-ink block">Language</span>
+          <select id="cfg-lang" class="w-full h-10 px-3 rounded-xl bg-input border border-hairline text-xs font-mono text-ink focus:outline-none focus:border-primary">
+            <option value="en">English (en)</option>
+            <option value="de">Deutsch (de)</option>
+            <option value="fr">Français (fr)</option>
+            <option value="it">Italiano (it)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5 block">
+          <span class="text-xs font-semibold text-ink block">Layout Mode</span>
+          <select id="cfg-layout" class="w-full h-10 px-3 rounded-xl bg-input border border-hairline text-xs font-mono text-ink focus:outline-none focus:border-primary">
+            <option value="compact">Compact Widget (Recommended)</option>
+            <option value="full">Full Suite (+ Matrix &amp; Family)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Code Snippets -->
     <div class="space-y-8">
+      <!-- Code Snippet Standard -->
       <div class="p-6 rounded-2xl bg-canvas border border-hairline space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-semibold text-ink">1. Standard Iframe Embed</h2>
-          <span class="text-xs font-mono text-mute">Simple HTML</span>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-ink">1. Standard Iframe Embed</h2>
+            <span class="text-xs font-mono text-mute">Simple HTML</span>
+          </div>
+          <button
+            type="button"
+            id="copy-standard-btn"
+            class="px-4 py-2 rounded-full bg-primary text-canvas text-xs font-semibold hover:opacity-90 transition-all cursor-pointer"
+          >
+            Copy Embed Code
+          </button>
         </div>
         <p class="text-xs text-mute leading-relaxed">
           Copy and paste this snippet anywhere in your CMS (WordPress, Shopify, Webflow, Squarespace):
         </p>
-        <pre class="p-4 rounded-xl bg-input border border-hairline overflow-x-auto text-xs font-mono text-primary leading-relaxed">{iframeCode}</pre>
+        <pre class="p-4 rounded-xl bg-input border border-hairline overflow-x-auto text-xs font-mono text-primary leading-relaxed"><code id="snippet-standard">{initialIframeCode}</code></pre>
       </div>
 
       <!-- Auto-resize Snippet -->
       <div class="p-6 rounded-2xl bg-canvas border border-hairline space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-semibold text-ink">2. Responsive Auto-Resizing Embed</h2>
-          <span class="text-xs font-mono text-accent">Recommended</span>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-ink">2. Responsive Auto-Resizing Embed</h2>
+            <span class="text-xs font-mono text-accent">Recommended</span>
+          </div>
+          <button
+            type="button"
+            id="copy-autoresize-btn"
+            class="px-4 py-2 rounded-full bg-primary text-canvas text-xs font-semibold hover:opacity-90 transition-all cursor-pointer"
+          >
+            Copy Embed Code
+          </button>
         </div>
         <p class="text-xs text-mute leading-relaxed">
-          This script listens to postMessage events from the calculator to automatically adjust the iframe's height as steps expand, preventing scrollbars:
+          This script listens to <code class="font-mono text-ink">din-calc-resize</code> postMessage events from the widget to automatically adjust the iframe's height without scrollbars:
         </p>
-        <pre class="p-4 rounded-xl bg-input border border-hairline overflow-x-auto text-xs font-mono text-primary leading-relaxed">{autoResizeCode}</pre>
+        <pre class="p-4 rounded-xl bg-input border border-hairline overflow-x-auto text-xs font-mono text-primary leading-relaxed"><code id="snippet-autoresize">{initialAutoResizeCode}</code></pre>
       </div>
     </div>
 
     <!-- Live Preview -->
     <div class="mt-14 space-y-4">
-      <h2 class="text-lg font-bold text-ink">Live Preview</h2>
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-ink">Live Preview</h2>
+        <span id="preview-height-readout" class="text-xs font-mono text-mute">Auto-resizing</span>
+      </div>
       <div class="rounded-2xl border border-hairline p-4 bg-parchment">
         <iframe
-          src="/embed/"
+          id="embed-preview-iframe"
+          src="/embed/?compact=1"
           title="Preview of DIN Calculator Widget"
           height="650"
-          class="w-full rounded-xl border border-hairline"
+          class="w-full rounded-xl border border-hairline transition-[height] duration-200"
         ></iframe>
       </div>
     </div>
   </div>
+
+  <script is:inline>
+    (function () {
+      const themeEl = document.getElementById('cfg-theme');
+      const unitsEl = document.getElementById('cfg-units');
+      const langEl = document.getElementById('cfg-lang');
+      const layoutEl = document.getElementById('cfg-layout');
+      const badgeEl = document.getElementById('embed-url-badge');
+      const standardCodeEl = document.getElementById('snippet-standard');
+      const autoResizeCodeEl = document.getElementById('snippet-autoresize');
+      const previewIframe = document.getElementById('embed-preview-iframe');
+      const heightReadout = document.getElementById('preview-height-readout');
+      const copyStandardBtn = document.getElementById('copy-standard-btn');
+      const copyAutoResizeBtn = document.getElementById('copy-autoresize-btn');
+
+      function buildQueryString() {
+        const params = new URLSearchParams();
+        const layout = layoutEl ? layoutEl.value : 'compact';
+        if (layout === 'full') {
+          params.set('full', '1');
+        } else {
+          params.set('compact', '1');
+        }
+        const theme = themeEl ? themeEl.value : 'auto';
+        if (theme !== 'auto') params.set('theme', theme);
+        const units = unitsEl ? unitsEl.value : 'auto';
+        if (units !== 'auto') params.set('units', units);
+        const lang = langEl ? langEl.value : 'en';
+        if (lang !== 'en') params.set('lang', lang);
+        return params.toString();
+      }
+
+      function updateConfigurator() {
+        const qs = buildQueryString();
+        const localUrl = '/embed/?' + qs;
+        const prodUrl = 'https://dincalculatorpro.com' + localUrl;
+        const isFull = layoutEl && layoutEl.value === 'full';
+        const defaultHeight = isFull ? '980' : '650';
+
+        if (badgeEl) badgeEl.textContent = localUrl;
+
+        const standardSnippet =
+          '<iframe\n' +
+          '  src="' + prodUrl + '"\n' +
+          '  title="Ski Binding DIN Calculator"\n' +
+          '  height="' + defaultHeight + '"\n' +
+          '  frameborder="0"\n' +
+          '  style="width: 100%; max-width: 860px; border: 1px solid #3f3f46; border-radius: 16px;"\n' +
+          '  loading="lazy"\n' +
+          '></iframe>';
+
+        const autoResizeSnippet =
+          '<iframe\n' +
+          '  id="din-calc-iframe"\n' +
+          '  src="' + prodUrl + '"\n' +
+          '  title="Ski Binding DIN Calculator"\n' +
+          '  height="' + defaultHeight + '"\n' +
+          '  frameborder="0"\n' +
+          '  style="width: 100%; max-width: 860px; border: 1px solid #3f3f46; border-radius: 16px;"\n' +
+          '  loading="lazy"\n' +
+          '></iframe>\n\n' +
+          '<script>\n' +
+          "  window.addEventListener('message', function(event) {\n" +
+          "    if (event.data && event.data.type === 'din-calc-resize') {\n" +
+          "      var iframe = document.getElementById('din-calc-iframe');\n" +
+          "      if (iframe && typeof event.data.height === 'number') {\n" +
+          "        iframe.style.height = (event.data.height + 20) + 'px';\n" +
+          '      }\n' +
+          '    }\n' +
+          '  });\n' +
+          '<\/script>';
+
+        if (standardCodeEl) standardCodeEl.textContent = standardSnippet;
+        if (autoResizeCodeEl) autoResizeCodeEl.textContent = autoResizeSnippet;
+        if (previewIframe && previewIframe.getAttribute('src') !== localUrl) {
+          previewIframe.setAttribute('src', localUrl);
+          previewIframe.style.height = defaultHeight + 'px';
+        }
+      }
+
+      function wireCopyButton(btn, codeEl) {
+        if (!btn || !codeEl) return;
+        btn.addEventListener('click', async function () {
+          const text = codeEl.textContent || '';
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          const original = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () {
+            btn.textContent = original || 'Copy Embed Code';
+          }, 2000);
+        });
+      }
+
+      [themeEl, unitsEl, langEl, layoutEl].forEach(function (el) {
+        if (el) el.addEventListener('change', updateConfigurator);
+      });
+
+      wireCopyButton(copyStandardBtn, standardCodeEl);
+      wireCopyButton(copyAutoResizeBtn, autoResizeCodeEl);
+
+      window.addEventListener('message', function (event) {
+        if (event.data && event.data.type === 'din-calc-resize' && typeof event.data.height === 'number') {
+          if (previewIframe) {
+            const targetHeight = Math.max(480, event.data.height + 16);
+            previewIframe.style.height = targetHeight + 'px';
+            if (heightReadout) {
+              heightReadout.textContent = targetHeight + ' px';
+            }
+          }
+        }
+      });
+
+      updateConfigurator();
+    })();
+  </script>
 </BaseLayout>

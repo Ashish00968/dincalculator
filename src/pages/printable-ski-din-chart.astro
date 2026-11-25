@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSeoMetadata } from '../utils/seo';
+import { ISO_11088_MATRIX, BSL_RANGES, SKIER_CODE_BRACKETS, formatDinCell } from '../engine/din-engine';
+
+const seo = getSeoMetadata('/printable-ski-din-chart/', 'en');
+
+const matrixRows = SKIER_CODE_BRACKETS.map((bracket, idx) => ({
+  ...bracket,
+  bsl: ISO_11088_MATRIX[idx].map(formatDinCell),
+}));
+const currentYear = new Date().getFullYear();
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonicalUrl={seo.canonicalUrl}
+  ogType="article"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 text-ink">
+    {/* Breadcrumbs & Screen Header (Hidden on Print) */}
+    <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-6 print:hidden" aria-label="Breadcrumbs">
+      <a href="/" class="hover:text-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/din-chart/" class="hover:text-primary transition-colors">DIN Charts</a>
+      <span>/</span>
+      <span class="text-ink">Printable Chart</span>
+    </nav>
+
+    {/* Header & Print Action Button */}
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-hairline mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment border border-hairline text-ink text-xs font-semibold uppercase tracking-wider mb-2">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span>Workshop Reference Sheet · ISO 11088:2023 (Ed. 7)</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-ink">
+          Printable Ski Binding DIN Chart
+        </h1>
+        <p class="text-sm sm:text-base text-mute mt-1.5 max-w-2xl">
+          Standard 1-page workshop reference matrix. Designed to print on standard US Letter or A4 paper for ski benches, rental counters, and ski bags.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 print:hidden">
+        <button
+          type="button"
+          id="print-btn"
+          class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-canvas font-semibold text-sm rounded-xl shadow-md hover:opacity-95 active:scale-95 transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Print / Save PDF
+        </button>
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-parchment hover:bg-input border border-hairline text-ink font-medium text-sm rounded-xl transition-all"
+        >
+          Live Calculator ↗
+        </a>
+      </div>
+    </div>
+
+    {/* Printable Document Sheet Container */}
+    <div id="printable-sheet" class="bg-parchment rounded-2xl border border-hairline p-4 sm:p-8 shadow-sm space-y-8 print:p-0 print:border-none print:shadow-none print:bg-white print:text-black">
+      
+      {/* Print-Only Title Header */}
+      <div class="hidden print:flex items-center justify-between pb-3 border-b-2 border-black mb-4">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight text-black">DIN Calculator Pro — ISO 11088:2023 Release Matrix</h2>
+          <p class="text-xs text-gray-700">Standard-Derived Workshop Quick Reference · ISO 11088:2023 · Skier Codes A–P · BSL ≤ 230 mm to ≥ 351 mm</p>
+        </div>
+        <div class="text-right text-[11px] font-mono text-gray-600">
+          dincalculatorpro.com
+        </div>
+      </div>
+
+      {/* 4-Step How to Read Visual Bar */}
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 print:grid-cols-4 print:gap-2">
+        <div class="p-3 bg-canvas/60 rounded-xl border border-hairline print:bg-gray-50 print:border-gray-300">
+          <div class="text-[10px] font-mono uppercase text-accent font-bold mb-1">Step 1: Baseline</div>
+          <p class="text-xs font-semibold text-ink print:text-black">Weight & Height Code</p>
+          <p class="text-[11px] text-mute print:text-gray-600 mt-0.5">If codes differ, pick row closer to chart top.</p>
+        </div>
+        <div class="p-3 bg-canvas/60 rounded-xl border border-hairline print:bg-gray-50 print:border-gray-300">
+          <div class="text-[10px] font-mono uppercase text-accent font-bold mb-1">Step 2: Ability</div>
+          <p class="text-xs font-semibold text-ink print:text-black">Skier Type Shift</p>
+          <p class="text-[11px] text-mute print:text-gray-600 mt-0.5">Type -I: -1 row | Type II: +1 | Type III: +2 | Type III+: +3</p>
+        </div>
+        <div class="p-3 bg-canvas/60 rounded-xl border border-hairline print:bg-gray-50 print:border-gray-300">
+          <div class="text-[10px] font-mono uppercase text-accent font-bold mb-1">Step 3: Age</div>
+          <p class="text-xs font-semibold text-ink print:text-black">Age Adjustment</p>
+          <p class="text-[11px] text-mute print:text-gray-600 mt-0.5">Under 10 or 50+: move up 1 row (-1 modifier).</p>
+        </div>
+        <div class="p-3 bg-canvas/60 rounded-xl border border-hairline print:bg-gray-50 print:border-gray-300">
+          <div class="text-[10px] font-mono uppercase text-accent font-bold mb-1">Step 4: BSL</div>
+          <p class="text-xs font-semibold text-ink print:text-black">Boot Sole Intersection</p>
+          <p class="text-[11px] text-mute print:text-gray-600 mt-0.5">Find column matching sole length in mm.</p>
+        </div>
+      </div>
+
+      {/* ISO 11088 Table 2 Matrix */}
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b-2 border-hairline print:border-black bg-input/50 print:bg-gray-100">
+              <th class="p-2 font-mono font-bold text-ink print:text-black">Code</th>
+              <th class="p-2 font-semibold text-mute print:text-gray-800">Weight (kg)</th>
+              <th class="p-2 font-semibold text-mute print:text-gray-800">Weight (lbs)</th>
+              <th class="p-2 font-semibold text-mute print:text-gray-800">Height (cm / ft)</th>
+              {BSL_RANGES.map(range => (
+                <th class="p-2 font-mono font-bold text-center text-primary print:text-black whitespace-nowrap">
+                  {range.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline print:divide-gray-300 font-mono">
+            {matrixRows.map((row, idx) => (
+              <tr class={`hover:bg-input/40 print:hover:bg-transparent ${idx % 2 === 0 ? 'bg-canvas/30 print:bg-white' : 'bg-canvas/10 print:bg-gray-50'}`}>
+                <td class="p-2 font-bold text-accent print:text-black">{row.code}</td>
+                <td class="p-2 text-ink print:text-black">{row.weightKg}</td>
+                <td class="p-2 text-mute print:text-gray-700">{row.weightLbs}</td>
+                <td class="p-2 text-mute print:text-gray-700 whitespace-nowrap">
+                  {row.heightCm === '—' ? '—' : `${row.heightCm} cm (${row.heightFt})`}
+                </td>
+                {row.bsl.map(val => (
+                  <td class={`p-2 text-center font-semibold ${val === '—' ? 'text-mute/30 print:text-gray-300' : 'text-ink print:text-black'}`}>
+                    {val}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Workshop Safety & Torque Verification Slip */}
+      <div class="p-5 rounded-xl border border-hairline bg-canvas/40 print:bg-white print:border-black space-y-3">
+        <div class="flex items-center justify-between border-b border-hairline print:border-gray-400 pb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-ink print:text-black">Workshop Mechanical Verification Checklist</span>
+          <span class="text-[10px] font-mono text-mute print:text-gray-600">ASTM F1063 · ISO 11110</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs text-mute print:text-gray-800">
+          <div class="flex items-start gap-2">
+            <span class="font-bold text-primary print:text-black font-mono">[1]</span>
+            <span><strong>Forward Pressure:</strong> Indicator scribe line centered in rear binding track.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="font-bold text-primary print:text-black font-mono">[2]</span>
+            <span><strong>Toe Height / AFD:</strong> 0.5 mm business card gauge slides with slight drag under lug.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="font-bold text-primary print:text-black font-mono">[3]</span>
+            <span><strong>Sole Standard:</strong> Verify GripWalk (ISO 23223) vs Alpine (ISO 5355) toe interface.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="font-bold text-primary print:text-black font-mono">[4]</span>
+            <span><strong>Calibration:</strong> Pre-season workshop torque test on calibrated tester.</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Mandatory Safety Footer Disclaimer */}
+      <div class="pt-4 border-t border-hairline print:border-black text-[11px] text-mute print:text-gray-600 flex flex-col sm:flex-row justify-between gap-2">
+        <p>
+          <strong>Notice:</strong> This printable reference provides mathematical baseline values derived from ISO 11088:2023. Visual indicator values must always be mechanically verified on certified workshop calibration equipment prior to skiing.
+        </p>
+        <p class="shrink-0 font-mono">© {currentYear} DIN Calculator Pro</p>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    const printBtn = document.getElementById('print-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+    }
+  </script>
+</BaseLayout>

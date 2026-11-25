@@ -33,4 +33,6 @@ info/
 apple/
 .playwright-mcp/
 .lighthouseci/
+test-results/
+tests/e2e/.pw-results/
 

@@ -20,7 +20,7 @@ export default function ResortComparisonTable() {
               type="button"
               onClick={() => setSelectedDiscipline('all')}
               class={`px-2.5 py-1 rounded-md text-xs transition-all ${
-                selectedDiscipline === 'all' ? 'bg-primary text-white font-bold' : 'text-mute hover:text-ink'
+                selectedDiscipline === 'all' ? 'bg-primary text-canvas font-bold' : 'text-mute hover:text-ink'
               }`}
             >
               All Sports
@@ -29,7 +29,7 @@ export default function ResortComparisonTable() {
               type="button"
               onClick={() => setSelectedDiscipline('ski')}
               class={`px-2.5 py-1 rounded-md text-xs transition-all ${
-                selectedDiscipline === 'ski' ? 'bg-primary text-white font-bold' : 'text-mute hover:text-ink'
+                selectedDiscipline === 'ski' ? 'bg-primary text-canvas font-bold' : 'text-mute hover:text-ink'
               }`}
             >
               ⛷️ Skiing
@@ -38,7 +38,7 @@ export default function ResortComparisonTable() {
               type="button"
               onClick={() => setSelectedDiscipline('snowboard')}
               class={`px-2.5 py-1 rounded-md text-xs transition-all ${
-                selectedDiscipline === 'snowboard' ? 'bg-primary text-white font-bold' : 'text-mute hover:text-ink'
+                selectedDiscipline === 'snowboard' ? 'bg-primary text-canvas font-bold' : 'text-mute hover:text-ink'
               }`}
             >
               🏂 Snowboard
@@ -51,7 +51,7 @@ export default function ResortComparisonTable() {
               type="button"
               onClick={() => setSelectedSkill('all')}
               class={`px-2.5 py-1 rounded-md text-xs transition-all ${
-                selectedSkill === 'all' ? 'bg-primary text-white font-bold' : 'text-mute hover:text-ink'
+                selectedSkill === 'all' ? 'bg-primary text-canvas font-bold' : 'text-mute hover:text-ink'
               }`}
             >
               All Levels
@@ -60,7 +60,7 @@ export default function ResortComparisonTable() {
               type="button"
               onClick={() => setSelectedSkill('beginner')}
               class={`px-2.5 py-1 rounded-md text-xs transition-all ${
-                selectedSkill === 'beginner' ? 'bg-primary text-white font-bold' : 'text-mute hover:text-ink'
+                selectedSkill === 'beginner' ? 'bg-primary text-canvas font-bold' : 'text-mute hover:text-ink'
               }`}
             >
               Beginners
@@ -69,7 +69,7 @@ export default function ResortComparisonTable() {
               type="button"
               onClick={() => setSelectedSkill('advanced')}
               class={`px-2.5 py-1 rounded-md text-xs transition-all ${
-                selectedSkill === 'advanced' ? 'bg-primary text-white font-bold' : 'text-mute hover:text-ink'
+                selectedSkill === 'advanced' ? 'bg-primary text-canvas font-bold' : 'text-mute hover:text-ink'
               }`}
             >
               Advanced / Powder

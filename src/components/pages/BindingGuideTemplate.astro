@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { BindingGuideSpec } from '../../data/binding-guides';
+
+interface Props {
+  guide: BindingGuideSpec;
+}
+
+const { guide } = Astro.props;
+const siteUrl = 'https://dincalculatorpro.com';
+const canonicalUrl = `${siteUrl}${guide.url}`;
+
+const extraSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guide.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: `How to Check Forward Pressure on ${guide.brand} Bindings`,
+    description: guide.forwardPressureSummary,
+    step: guide.forwardPressureSteps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      text: step,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.subtitle}
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+  extraSchemas={extraSchemas}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-ink">
+    {/* Breadcrumbs */}
+    <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8 flex-wrap" aria-label="Breadcrumbs">
+      <a href="/" class="hover:text-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/binding-adjustment-guides/" class="hover:text-primary transition-colors">Binding Guides</a>
+      <span>/</span>
+      <span class="text-ink">{guide.brand}</span>
+    </nav>
+
+    {/* Header */}
+    <header class="space-y-4 mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment border border-hairline text-ink text-xs font-semibold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span>{guide.brand} Workshop Reference · ISO 11088:2023</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-tight">
+        {guide.h1}
+      </h1>
+      <p class="text-base sm:text-lg text-mute leading-relaxed max-w-3xl">
+        {guide.subtitle}
+      </p>
+    </header>
+
+    {/* AEO Direct Answer Box */}
+    <div class="p-6 rounded-2xl bg-parchment border border-hairline space-y-3 mb-10 shadow-sm">
+      <div class="text-xs font-bold font-mono text-primary uppercase tracking-wider">
+        Direct Answer — Forward Pressure Check
+      </div>
+      <p class="text-sm text-ink leading-relaxed">
+        {guide.forwardPressureSummary}
+      </p>
+    </div>
+
+    {/* Quick Spec Grid */}
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+      <div class="p-5 rounded-2xl bg-canvas border border-hairline space-y-1.5">
+        <span class="caption-mono text-mute">Models Covered</span>
+        <p class="text-sm font-semibold text-ink">{guide.modelsCovered.join(' · ')}</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-canvas border border-hairline space-y-1.5">
+        <span class="caption-mono text-mute">DIN Scale Ranges</span>
+        <p class="text-sm font-semibold text-ink font-mono">{guide.dinRange}</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-canvas border border-hairline space-y-1.5">
+        <span class="caption-mono text-mute">Required Screwdriver</span>
+        <p class="text-sm font-semibold text-ink">{guide.driverSpec}</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-canvas border border-hairline space-y-1.5">
+        <span class="caption-mono text-mute">AFD & Sole Standards</span>
+        <p class="text-sm font-semibold text-ink">{guide.afdMechanism}</p>
+        <p class="text-xs text-mute">{guide.soleStandards.join(', ')}</p>
+      </div>
+    </section>
+
+    {/* Forward Pressure Steps */}
+    <section class="space-y-4 mb-12">
+      <h2 class="text-2xl font-bold text-ink">1. Step-by-Step Forward Pressure Inspection</h2>
+      <ol class="space-y-3">
+        {guide.forwardPressureSteps.map((step, i) => (
+          <li class="p-4 rounded-xl bg-parchment border border-hairline flex items-start gap-3 text-sm text-ink">
+            <span class="w-6 h-6 rounded-full bg-primary text-canvas font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              {i + 1}
+            </span>
+            <span class="leading-relaxed">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {/* AFD & Toe Height */}
+    <section class="space-y-4 mb-12">
+      <h2 class="text-2xl font-bold text-ink">2. Boot Sole & AFD Toe Height Rules</h2>
+      <ul class="space-y-2.5">
+        {guide.afdSteps.map((step) => (
+          <li class="p-4 rounded-xl bg-canvas border border-hairline text-sm text-mute leading-relaxed flex items-start gap-2.5">
+            <span class="text-primary font-bold">•</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {/* Common Mistakes */}
+    <section class="space-y-4 mb-12">
+      <h2 class="text-2xl font-bold text-ink">3. Common Setup Mistakes to Avoid</h2>
+      <div class="p-6 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-2.5">
+        {guide.commonMistakes.map((mistake) => (
+          <p class="text-sm text-ink leading-relaxed flex items-start gap-2">
+            <span class="text-amber-600 dark:text-amber-400 font-bold">!</span>
+            <span>{mistake}</span>
+          </p>
+        ))}
+      </div>
+    </section>
+
+    {/* FAQ Section */}
+    <section class="space-y-4 mb-12">
+      <h2 class="text-2xl font-bold text-ink">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        {guide.faqs.map((faq) => (
+          <details class="group p-4 rounded-xl bg-parchment border border-hairline">
+            <summary class="font-semibold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>{faq.question}</span>
+              <span class="text-primary font-mono text-xs group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-mute leading-relaxed">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {/* Safety Disclaimer & CTA */}
+    <div class="p-6 rounded-2xl bg-parchment border border-hairline flex flex-col sm:flex-row items-center justify-between gap-5">
+      <div class="space-y-1">
+        <h3 class="text-base font-bold text-ink">Calculate Your ISO 11088:2023 DIN First</h3>
+        <p class="text-xs text-mute">
+          Verify your skier code and bring a printed setup slip to a certified ski workshop for mechanical ASTM F1063 torque testing.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          href="/"
+          class="px-5 py-2.5 rounded-full bg-primary text-canvas font-semibold text-xs hover:opacity-90 transition-all shadow-sm"
+        >
+          Open DIN Calculator
+        </a>
+        <a
+          href="/gripwalk-vs-alpine-vs-wtr/"
+          class="px-4 py-2.5 rounded-full bg-input border border-hairline text-ink font-semibold text-xs hover:border-primary/40 transition-all"
+        >
+          Sole Checker
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

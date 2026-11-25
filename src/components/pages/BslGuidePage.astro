@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { useTranslations, getRouteFromUrl } from '../../i18n/utils';
 import type { ui } from '../../i18n/ui';
+import { BslLookupTool } from '../calculator/BslLookupTool';
 
 interface Props {
   lang?: keyof typeof ui;
@@ -255,6 +256,11 @@ const c = (bslContent as any)[lang] || bslContent.en;
       </div>
     </div>
 
+    {/* Interactive Brand × Mondo BSL Lookup */}
+    <div class="mb-12 p-5 sm:p-6 rounded-2xl bg-canvas border border-hairline shadow-sm">
+      <BslLookupTool lang={lang} client:load />
+    </div>
+
     {/* Sizing Chart */}
     <div class="mb-16">
       <div class="mb-4">
@@ -302,7 +308,7 @@ const c = (bslContent as any)[lang] || bslContent.en;
       </div>
       <a
         href={getRouteFromUrl(new URL('/', siteUrl), lang)}
-        class="px-6 py-2.5 rounded-full bg-primary hover:bg-accent-hover text-white font-semibold text-xs transition-all shadow-md shrink-0"
+        class="px-6 py-2.5 rounded-full bg-primary hover:bg-accent-hover text-canvas font-semibold text-xs transition-all shadow-md shrink-0"
       >
         {t('cta.openCalc')}
       </a>

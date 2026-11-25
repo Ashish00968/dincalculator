@@ -1,46 +1,41 @@
-import { useState } from 'react';
-import { XIcon as X, FootprintsIcon as Footprints, RulerIcon as Ruler, CheckIcon as Check, SearchIcon as Search } from '../ui/Icons';
-import { useTranslations } from '../../i18n/utils';
-import type { ui } from '../../i18n/ui';
+import { useEffect } from 'react';
+import { XIcon as X, FootprintsIcon as Footprints } from '../ui/Icons';
+import { getToolsUi } from '../../i18n/tools-ui';
+import { BslLookupTool } from './BslLookupTool';
 
 interface BslModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectBsl?: (bsl: number) => void;
-  lang?: keyof typeof ui;
+  lang?: string;
 }
 
-const MONDO_BSL_MAP = [
-  { mondo: '22.0 / 22.5', usMen: '4.5 / 5', usWomen: '5.5 / 6', typicalBsl: 265 },
-  { mondo: '23.0 / 23.5', usMen: '5.5 / 6', usWomen: '6.5 / 7', typicalBsl: 275 },
-  { mondo: '24.0 / 24.5', usMen: '6.5 / 7', usWomen: '7.5 / 8', typicalBsl: 285 },
-  { mondo: '25.0 / 25.5', usMen: '7.5 / 8', usWomen: '8.5 / 9', typicalBsl: 295 },
-  { mondo: '26.0 / 26.5', usMen: '8.5 / 9', usWomen: '9.5 / 10', typicalBsl: 305 },
-  { mondo: '27.0 / 27.5', usMen: '9.5 / 10', usWomen: '10.5 / 11', typicalBsl: 315 },
-  { mondo: '28.0 / 28.5', usMen: '10.5 / 11', usWomen: '11.5 / 12', typicalBsl: 325 },
-  { mondo: '29.0 / 29.5', usMen: '11.5 / 12', usWomen: '12.5 / 13', typicalBsl: 335 },
-  { mondo: '30.0 / 30.5', usMen: '12.5 / 13', usWomen: '—', typicalBsl: 345 },
-  { mondo: '31.0 / 31.5', usMen: '13.5 / 14', usWomen: '—', typicalBsl: 355 },
-];
-
 export function BslModal({ isOpen, onClose, onSelectBsl, lang = 'en' }: BslModalProps) {
-  const t = useTranslations(lang);
-  const [searchTerm, setSearchTerm] = useState('');
+  const t = getToolsUi(lang).bsl;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
-  const filteredMondo = MONDO_BSL_MAP.filter(
-    (item) =>
-      item.mondo.includes(searchTerm) ||
-      item.usMen.includes(searchTerm) ||
-      item.usWomen.includes(searchTerm) ||
-      item.typicalBsl.toString().includes(searchTerm)
-  );
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+      onClick={onClose}
+    >
       <div
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-ink border border-hairline rounded-2xl shadow-2xl p-6 sm:p-8 text-primary"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bsl-modal-title"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-canvas border border-hairline rounded-2xl shadow-2xl p-6 sm:p-8 text-ink"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -50,17 +45,17 @@ export function BslModal({ isOpen, onClose, onSelectBsl, lang = 'en' }: BslModal
               <Footprints className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold tracking-tight text-primary">
-                {t('bsl.title')}
+              <h3 id="bsl-modal-title" className="text-lg font-semibold tracking-tight text-ink">
+                {t.title}
               </h3>
               <p className="text-xs text-mute">
-                {t('bsl.subtitle')}
+                {t.subtitle}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-mute hover:text-primary hover:bg-input rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-mute hover:text-ink hover:bg-input rounded-lg transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -68,12 +63,12 @@ export function BslModal({ isOpen, onClose, onSelectBsl, lang = 'en' }: BslModal
         </div>
 
         {/* Visual Boot Diagram */}
-        <div className="my-6 p-5 rounded-xl bg-input/60 border border-hairline flex flex-col md:flex-row items-center gap-6">
+        <div className="my-5 p-4 rounded-xl bg-parchment border border-hairline flex flex-col md:flex-row items-center gap-5">
           <div className="w-full md:w-1/2 flex flex-col items-center">
-            <div className="relative w-full h-32 flex items-center justify-center">
+            <div className="relative w-full h-28 flex items-center justify-center">
               <svg
                 viewBox="0 0 240 100"
-                className="w-full h-full drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+                className="w-full h-full drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
@@ -89,91 +84,47 @@ export function BslModal({ isOpen, onClose, onSelectBsl, lang = 'en' }: BslModal
               </svg>
             </div>
             <div className="text-center mt-2">
-              <span className="caption-mono text-cyan-500 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 rounded-full">
-                {t('bsl.lookForNumber')}
+              <span className="caption-mono text-sky-600 dark:text-cyan-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-full">
+                {t.lookForNumber}
               </span>
             </div>
           </div>
 
-          <div className="w-full md:w-1/2 space-y-2.5 text-xs text-primary/80">
+          <div className="w-full md:w-1/2 space-y-2 text-xs text-mute">
             <div className="flex items-start gap-2">
-              <span className="w-4 h-4 rounded-full bg-input border border-hairline text-primary flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
-              <p><strong className="text-primary">{t('bsl.mondoNotBsl')}</strong> {t('bsl.mondoDesc')}</p>
+              <span className="w-4 h-4 rounded-full bg-input border border-hairline text-ink flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
+              <p><strong className="text-ink">{t.mondoNotBsl}</strong> {t.mondoDesc}</p>
             </div>
             <div className="flex items-start gap-2">
-              <span className="w-4 h-4 rounded-full bg-input border border-hairline text-primary flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
-              <p><strong className="text-primary">{t('bsl.checkHeel')}</strong> {t('bsl.heelDesc')}</p>
+              <span className="w-4 h-4 rounded-full bg-input border border-hairline text-ink flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
+              <p><strong className="text-ink">{t.checkHeel}</strong> {t.heelDesc}</p>
             </div>
             <div className="flex items-start gap-2">
-              <span className="w-4 h-4 rounded-full bg-input border border-hairline text-primary flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">3</span>
-              <p><strong className="text-primary">{t('bsl.measureTip')}</strong> {t('bsl.measureDesc')}</p>
+              <span className="w-4 h-4 rounded-full bg-input border border-hairline text-ink flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">3</span>
+              <p><strong className="text-ink">{t.measureTip}</strong> {t.measureDesc}</p>
             </div>
           </div>
         </div>
 
-        {/* Mondo Point to Typical BSL Quick Reference Table */}
-        <div className="space-y-3">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-primary/90">
-              <Ruler className="w-3.5 h-3.5 text-accent" />
-              <span>{t('bsl.mondoLookup')}</span>
-            </div>
-            <div className="relative w-full sm:w-48">
-              <Search className="w-3.5 h-3.5 text-mute absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                aria-label={t('bsl.searchPlaceholder')}
-                placeholder={t('bsl.searchPlaceholder')}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-input border border-hairline rounded-lg pl-8 pr-2.5 py-1 text-xs text-primary focus:outline-none focus:border-accent font-mono"
-              />
-            </div>
-          </div>
-
-          <div className="overflow-x-auto rounded-xl border border-hairline bg-input/40">
-            <table className="w-full text-xs text-left">
-              <thead className="caption-mono bg-input border-b border-hairline text-mute">
-                <tr>
-                  <th className="px-3.5 py-2.5">{t('bsl.mondoSize')}</th>
-                  <th className="px-3.5 py-2.5">{t('bsl.usMen')}</th>
-                  <th className="px-3.5 py-2.5">{t('bsl.usWomen')}</th>
-                  <th className="px-3.5 py-2.5 text-right">{t('bsl.typicalBsl')}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-hairline font-mono">
-                {filteredMondo.map((row) => (
-                  <tr
-                    key={row.mondo}
-                    onClick={() => {
-                      if (onSelectBsl) {
-                        onSelectBsl(row.typicalBsl);
-                        onClose();
-                      }
-                    }}
-                    className="hover:bg-input/60 cursor-pointer transition-colors group"
-                  >
-                    <td className="px-3.5 py-2.5 font-medium text-primary">{row.mondo}</td>
-                    <td className="px-3.5 py-2.5 text-mute">{row.usMen}</td>
-                    <td className="px-3.5 py-2.5 text-mute">{row.usWomen}</td>
-                    <td className="px-3.5 py-2.5 text-right font-bold text-accent group-hover:text-accent/80 flex items-center justify-end gap-1.5">
-                      <span>{row.typicalBsl} mm</span>
-                      <Check className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-emerald-400 transition-opacity" />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        {/* Searchable Brand × Mondo BSL Lookup */}
+        <BslLookupTool
+          lang={lang}
+          compact={true}
+          onSelectBsl={(bsl) => {
+            if (onSelectBsl) {
+              onSelectBsl(bsl);
+              onClose();
+            }
+          }}
+        />
 
         {/* Footer */}
-        <div className="mt-6 pt-4 border-t border-hairline flex justify-end">
+        <div className="mt-5 pt-4 border-t border-hairline flex justify-end">
           <button
             onClick={onClose}
             className="px-5 py-2 rounded-full bg-primary text-canvas hover:bg-primary/90 text-xs font-semibold transition-colors cursor-pointer"
           >
-            {t('bsl.done')}
+            {t.done}
           </button>
         </div>
       </div>

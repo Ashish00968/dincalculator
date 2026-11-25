@@ -32,19 +32,19 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
     },
     '/india-ski-trip-calculator/': {
       title: 'India Ski Trip Cost Calculator 2026/27 | Gulmarg & Auli',
-      description: 'Calculate your exact 2026-2027 ski trip cost for Gulmarg, Auli, Solang & Narkanda. Includes official Gondola passes, gear rental rates, hotels, and 4x4 cabs.'
+      description: 'Calculate your 2026–2027 ski trip cost for Gulmarg, Auli, Solang & Narkanda. Includes Gondola passes, gear rentals, hotels, and 4x4 snow transfers.'
     },
     '/gulmarg-vs-auli-vs-solang-ski-comparison/': {
       title: 'Gulmarg vs Auli vs Solang Skiing: 2026/27 Comparison',
-      description: "Detailed comparison of India's top ski resorts: Gulmarg, Auli, Solang Valley, and Narkanda. Compare vertical drop, snow reliability, costs, and snowboard access."
+      description: "Compare India's top ski resorts: Gulmarg, Auli, Solang Valley, and Narkanda. Evaluate vertical drop, snow reliability, rental costs, and snowboard access."
     },
     '/gulmarg-gondola-ski-pass-calculator/': {
       title: 'Gulmarg Gondola Ski Pass vs Ticket: 2026/27 Calc',
-      description: 'Official 2026-2027 Gulmarg Gondola fares breakdown: Sightseeing return tickets vs skier day passes vs weekly passes. Calculate break-even days and weather risks.'
+      description: '2026-2027 Gulmarg Gondola fares: Sightseeing tickets vs skier day passes vs weekly passes. Calculate break-even days, Phase 1/2 rates, and weather risks.'
     },
     '/snowboarding-in-india-guide-costs/': {
       title: 'Snowboarding in India 2026/27: Costs & Slope Guide',
-      description: 'Complete guide to snowboarding in India: Gulmarg powder bowls vs Auli groomers, daily rental costs (₹1,200-₹1,500), drag lift challenges, and essential winter gear.'
+      description: 'Guide to snowboarding in India: Gulmarg powder bowls vs Auli groomers, rental costs (₹1,200-₹1,500), drag lift challenges, and essential winter gear.'
     },
     '/din-chart/': {
       title: 'Ski Binding DIN Chart (ISO 11088:2023) by Weight & BSL',
@@ -79,8 +79,8 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
       description: 'Get in touch with the DIN Calculator Pro team. Submit ski shop technician feedback, suggest binding models, or report calculation discrepancies.'
     },
     '/privacy/': {
-      title: 'Privacy Policy & Zero-Data Pledge | DIN Pro',
-      description: 'Our zero-data privacy pledge: calculations run entirely in your browser with zero cookies, zero tracking scripts, and zero personal data stored.'
+      title: 'Privacy Policy & Opt-In Analytics | DIN Calculator Pro',
+      description: 'Local-first privacy policy: DIN calculations run in your browser with opt-in analytics only, zero ad trackers, and zero personal data stored.'
     },
     '/terms/': {
       title: 'Terms of Service & Disclaimer | DIN Pro',
@@ -93,6 +93,10 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
     '/kids-din-chart/': {
       title: 'Kids Ski DIN Chart (ISO 11088:2023) | Junior Settings',
       description: 'Complete kids ski binding DIN chart based on ISO 11088:2023. Look up junior release settings by child weight, boot sole length, age, and rental standards.'
+    },
+    '/printable-ski-din-chart/': {
+      title: 'Printable Ski DIN Chart (PDF & Workshop Matrix)',
+      description: 'Free printable ski binding DIN chart based on ISO 11088:2023. Download or print the 1-page workshop reference card with Skier Codes A-P and BSL brackets.'
     },
     '/iso-11088-2023-changes/': {
       title: 'ISO 11088:2023 Changes | Ski Binding Standard Guide',
@@ -117,6 +121,42 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
     '/din-too-high-or-too-low/': {
       title: 'Ski DIN Too High or Too Low? Risks & Biomechanics',
       description: 'Discover the medical and biomechanical risks of incorrect ski DIN settings: pre-release ejections vs non-release tibial spiral fractures and knee tears.'
+    },
+    '/binding-adjustment-guides/': {
+      title: 'Ski Binding Adjustment Guides | Marker, Salomon & Look',
+      description: 'Model-specific ski binding forward pressure, AFD toe height, and DIN range guides for Marker Squire 11, Salomon Strive/Warden, Look Pivot, and Tyrolia Attack.'
+    },
+    '/bindings/marker-squire-11/': {
+      title: 'Marker Squire 11 & Griffon Forward Pressure & DIN Guide',
+      description: 'Step-by-step Marker Squire 11, Griffon 13, and Jester 16 forward pressure screw alignment, Sole.ID AFD height, and ISO 11088 DIN range guide.'
+    },
+    '/bindings/salomon-strive-warden/': {
+      title: 'Salomon Strive & Warden MNC Adjustment & DIN Guide',
+      description: 'How to verify rear forward pressure windows and MNC AFD toe height on Salomon and Atomic Strive GW and Warden MNC ski bindings.'
+    },
+    '/bindings/look-pivot/': {
+      title: 'Look Pivot 12 / 14 / 15 GW Forward Pressure & DIN Guide',
+      description: 'Read the dual turntable heel windows on Look Pivot 12, 14, and 15 GW bindings, check GripWalk AFD compatibility, and verify DIN ranges.'
+    },
+    '/bindings/tyrolia-attack/': {
+      title: 'Tyrolia Attack 11 / 14 / 17 GW Adjustment & DIN Guide',
+      description: 'Check rear serrated forward pressure tabs and FR PRO3 AFD mechanics on Tyrolia Attack 11, 14, and 17 GW alpine ski bindings.'
+    },
+    '/blog/iso-11088-technician-exam-guide/': {
+      title: 'ISO 11088 Technician Exam & Conflict-Resolution Guide',
+      description: 'Practice ISO 11088:2023 binding technician exam rules: weight vs height conflict resolution, Type I/II/III shifts, age 9 & 50+ discounts, and blank cells.'
+    },
+    '/blog/pre-season-binding-boot-teardown/': {
+      title: 'Pre-Season Ski Binding & Boot Safety Teardown',
+      description: 'Pre-season ski binding and boot inspection checklist: toe/heel lug wear, AFD glide plates, forward pressure springs, and GripWalk sole verification.'
+    },
+    '/blog/kids-junior-vs-senior-din-rules/': {
+      title: 'Kids (≤13 kg & Type C) vs. Senior 50+ DIN Rules',
+      description: 'How ISO 11088:2023 adjusts ski binding DIN for kids (under 13 kg, age under 10, Type C boots) and skiers age 50+ to protect growing bones and knees.'
+    },
+    '/blog/rental-counter-din-slip-verification/': {
+      title: 'How to Verify Your Rental Shop DIN Slip Before Skiing',
+      description: 'Learn how to read a ski rental shop setup slip: verify your stamped Boot Sole Length (BSL), Skier Type I/II/III, age modifier, and forward pressure.'
     }
   },
   de: {
@@ -332,6 +372,86 @@ export function getStructuredData(pathname: string, lang: string, title: string,
     });
   }
 
+  // FAQPage schema for core calculator & key AEO guides
+  if (baseRoute === '/') {
+    schemas.push({
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a ski binding DIN setting under ISO 11088:2023?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A ski binding DIN setting (also called Z-Value in German-speaking countries) is the standardized release force indicator calculated under ISO 11088:2023 from your weight, height, age, skier type (-I to III+), and Boot Sole Length (BSL) in millimeters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find my Boot Sole Length (BSL) in millimeters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for the 3-digit millimeter number (typically 210–370 mm) stamped into the outer heel lug of your ski boot. Do not use your Mondopoint shoe size (such as 26.5) as your BSL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when weight and height give different Skier Codes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under ISO 11088:2023 Table 1, when weight corresponds to Code H (≥42 kg / ≥92 lbs) or higher and weight and height yield different codes, you must select the code closer to the top of the chart (the lower, safer release setting)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I adjust my ski bindings myself using a DIN calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Online calculators provide an estimated reference DIN only. Ski bindings require forward pressure calibration, AFD toe-height clearance, and mechanical release torque testing (ASTM F1063 / ISO 11088) by a certified ski technician."
+          }
+        }
+      ]
+    });
+  }
+
+  if (baseRoute === '/din-chart/' || baseRoute === '/bsl-guide/' || baseRoute === '/skier-types/' || baseRoute === '/kids-din-chart/' || baseRoute === '/gripwalk-vs-alpine-vs-wtr/' || baseRoute === '/how-to-adjust-ski-bindings/' || baseRoute === '/iso-11088-2023-changes/') {
+    const guideFaqMap: Record<string, Array<{ q: string; a: string }>> = {
+      '/din-chart/': [
+        { q: 'How do I read the ISO 11088:2023 DIN chart?', a: 'Find your baseline Skier Code (A–M) from weight and height, apply Skier Type and age row shifts, then follow that row across to your Boot Sole Length (BSL) column in millimeters.' },
+        { q: 'What is the equidistant blank-cell tie-break rule?', a: 'If your final Skier Code and BSL land on a blank cell, slide horizontally to the nearest populated cell; if two cells are equidistant, always pick the lower (safer) DIN.' }
+      ],
+      '/bsl-guide/': [
+        { q: 'Is Mondopoint the same as Boot Sole Length (BSL)?', a: 'No. Mondopoint (e.g. 26.5 cm) is internal foot length under ISO 9407, whereas BSL (e.g. 305 mm) is the external outer shell length stamped on the boot heel.' },
+        { q: 'Do ski boot brands have different BSL for the same Mondo size?', a: 'Yes. Shell molds vary by 4–10 mm across brands like Atomic, Salomon, Lange, and Dalbello for the same Mondopoint size.' }
+      ],
+      '/skier-types/': [
+        { q: 'What is the difference between Skier Type I, II, and III?', a: 'Type I skiers ski cautiously on gentle slopes (0 row shift), Type II skiers are moderate all-mountain intermediates (+1 row), and Type III skiers ski aggressively on steep terrain (+2 rows).' }
+      ],
+      '/kids-din-chart/': [
+        { q: 'How does ISO 11088 handle children weighing 13 kg (29 lbs) or less?', a: 'Skiers weighing ≤13 kg (29 lbs) are clamped to Code A with zero Skier Type or Age shifts permitted.' }
+      ],
+      '/gripwalk-vs-alpine-vs-wtr/': [
+        { q: 'Can GripWalk boots fit in non-GripWalk alpine bindings?', a: 'No. GripWalk (ISO 23223) rockered rubber soles jam in fixed non-GW alpine bindings and prevent lateral release. Use GripWalk-marked or MNC/Sole.ID bindings.' }
+      ],
+      '/how-to-adjust-ski-bindings/': [
+        { q: 'What screwdriver is used on ski bindings?', a: 'Ski bindings use a Pozidriv #3 (PZ3) bit, not a standard Phillips #2 screwdriver.' }
+      ],
+      '/iso-11088-2023-changes/': [
+        { q: 'What is the current active ISO 11088 edition?', a: 'ISO 11088:2023 (Edition 7) is the current active standard, superseding the withdrawn 2018 and 2011 editions.' }
+      ]
+    };
+    const items = guideFaqMap[baseRoute];
+    if (items) {
+      schemas.push({
+        "@type": "FAQPage",
+        "mainEntity": items.map((item) => ({
+          "@type": "Question",
+          "name": item.q,
+          "acceptedAnswer": { "@type": "Answer", "text": item.a }
+        }))
+      });
+    }
+  }
+
   // FAQPage schema for question-rich landing pages
   if (baseRoute === '/india-ski-trip-calculator/') {
     schemas.push({
@@ -437,11 +557,21 @@ export function getStructuredData(pathname: string, lang: string, title: string,
   // Article schema for guides and educational pillars
   if ([
     '/din-chart/',
+    '/printable-ski-din-chart/',
     '/bsl-guide/',
     '/skier-types/',
     '/methodology/',
     '/guides/',
     '/blog/',
+    '/binding-adjustment-guides/',
+    '/bindings/marker-squire-11/',
+    '/bindings/salomon-strive-warden/',
+    '/bindings/look-pivot/',
+    '/bindings/tyrolia-attack/',
+    '/blog/iso-11088-technician-exam-guide/',
+    '/blog/pre-season-binding-boot-teardown/',
+    '/blog/kids-junior-vs-senior-din-rules/',
+    '/blog/rental-counter-din-slip-verification/',
     '/gulmarg-vs-auli-vs-solang-ski-comparison/',
     '/snowboarding-in-india-guide-costs/',
     '/gripwalk-vs-alpine-vs-wtr/',
@@ -458,7 +588,7 @@ export function getStructuredData(pathname: string, lang: string, title: string,
       "description": description,
       "url": currentUrl,
       "datePublished": "2026-10-21T00:00:00Z",
-      "dateModified": "2026-10-21T00:00:00Z",
+      "dateModified": "2026-11-25T00:00:00Z",
       "author": {
         "@type": "Organization",
         "name": "DIN Calculator Pro Technical Team",

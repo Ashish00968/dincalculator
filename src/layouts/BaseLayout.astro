@@ -13,6 +13,8 @@ interface Props {
   description?: string;
   ogType?: string;
   canonicalUrl?: string;
+  noCanonical?: boolean;
+  extraSchemas?: Record<string, any>[];
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -34,7 +36,9 @@ const description = (Astro.props.description && Astro.props.description.length >
   : seoMeta.description;
 
 const ogType = Astro.props.ogType || 'website';
+const noCanonical = Astro.props.noCanonical === true;
 const canonicalUrl = Astro.props.canonicalUrl || `${siteUrl}${normalizedPath}`;
+const extraSchemas = Astro.props.extraSchemas || [];
 
 const navLinks = [
   { href: getRouteFromUrl(new URL('/', siteUrl), lang), label: t('nav.calculator'), base: '/' },
@@ -219,6 +223,8 @@ const f = footerContent[lang] || footerContent.en;
 <!doctype html>
 <html lang={lang} class="scroll-smooth dark">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Self-hosted Fonts via @fontsource (Zero external font blocking) -->
     <!-- Google Tag & Basic Consent Mode (Default Denied) -->
     <script is:inline>
@@ -255,11 +261,9 @@ const f = footerContent[lang] || footerContent.en;
     {cfAnalyticsToken && (
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })} />
     )}
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noCanonical && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Robots / Indexing Control -->
     {!isIndexable && <meta name="robots" content="noindex, follow" />}
@@ -318,6 +322,9 @@ const f = footerContent[lang] || footerContent.en;
 
     <!-- JSON-LD Structured Data -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    {extraSchemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body class="bg-canvas text-primary font-sans antialiased min-h-screen flex flex-col selection:bg-accent/30 selection:text-primary">
     <!-- Sticky Developer-Platform Navigation Bar -->
@@ -326,7 +333,7 @@ const f = footerContent[lang] || footerContent.en;
         <!-- Logo -->
         <a href={getRouteFromUrl(new URL('/', siteUrl), lang)} class="flex items-center gap-2.5 group">
           <div class="w-9 h-9 rounded-xl overflow-hidden shrink-0 shadow-sm group-hover:ring-2 group-hover:ring-orange-500/40 transition-all">
-            <img src="/logo-icon.webp" alt="" aria-hidden="true" width="36" height="36" decoding="async" class="w-full h-full object-cover" />
+            <img src="/logo-icon.webp" alt="DIN Calculator Pro logo" width="36" height="36" decoding="async" class="w-full h-full object-cover" />
           </div>
           <span class="text-sm font-bold tracking-tight text-ink group-hover:text-primary transition-colors">
             DIN Calculator <span class="text-primary">Pro</span>
@@ -336,7 +343,7 @@ const f = footerContent[lang] || footerContent.en;
         <!-- Desktop Navigation Links -->
         <nav class="hidden md:flex items-center gap-1 bg-input/80 p-1 rounded-full border border-hairline shadow-inner">
           {navLinks.map((link) => {
-            const isActive = currentPath === link.href || (link.href !== `/${lang === 'en' ? '' : lang}` && currentPath.startsWith(link.href) && link.base !== '/');
+            const isActive = normalizedPath === link.href || (link.base !== '/' && normalizedPath.startsWith(link.href));
             return (
               <a
                 href={link.href}
@@ -360,8 +367,11 @@ const f = footerContent[lang] || footerContent.en;
           <!-- Mobile Menu Button -->
           <button
             id="mobile-menu-btn"
-            class="md:hidden p-2 rounded-lg bg-input border border-hairline text-mute hover:text-primary"
+            type="button"
+            class="md:hidden p-2 rounded-lg bg-input border border-hairline text-mute hover:text-primary cursor-pointer"
             aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -411,7 +421,7 @@ const f = footerContent[lang] || footerContent.en;
           <div class="space-y-3 lg:col-span-1">
             <div class="flex items-center gap-2.5 text-primary font-bold">
               <div class="w-7 h-7 rounded-lg overflow-hidden shrink-0 shadow-sm">
-                <img src="/logo-icon.webp" alt="" aria-hidden="true" width="28" height="28" decoding="async" class="w-full h-full object-cover" />
+                <img src="/logo-icon.webp" alt="DIN Calculator Pro logo" width="28" height="28" decoding="async" class="w-full h-full object-cover" />
               </div>
               <span class="text-base tracking-tight">DIN Calculator <span class="text-accent">Pro</span></span>
             </div>
@@ -425,6 +435,7 @@ const f = footerContent[lang] || footerContent.en;
             <ul class="space-y-2 text-xs text-mute">
               <li><a href={getRouteFromUrl(new URL('/', siteUrl), lang)} class="hover:text-primary transition-colors">{t('nav.calculator')}</a></li>
               <li><a href={getRouteFromUrl(new URL('/din-chart/', siteUrl), lang)} class="hover:text-primary transition-colors">{t('nav.matrix')}</a></li>
+              <li><a href="/printable-ski-din-chart/" class="hover:text-primary transition-colors text-accent font-medium">Printable DIN Chart</a></li>
               <li><a href="/india-ski-trip-calculator/" class="hover:text-primary transition-colors text-primary font-medium">{f.indiaPlanner}</a></li>
               <li><a href="/gulmarg-gondola-ski-pass-calculator/" class="hover:text-primary transition-colors">{f.gondolaCalc}</a></li>
               <li><a href="/kids-din-chart/" class="hover:text-primary transition-colors">{f.kidsChart}</a></li>
@@ -497,8 +508,19 @@ const f = footerContent[lang] || footerContent.en;
       const btn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
       if (btn && menu) {
+        const setMenuOpen = (open: boolean) => {
+          menu.classList.toggle('hidden', !open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
         btn.addEventListener('click', () => {
-          menu.classList.toggle('hidden');
+          const isOpen = menu.classList.contains('hidden');
+          setMenuOpen(isOpen);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+            setMenuOpen(false);
+            btn.focus();
+          }
         });
       }
     </script>

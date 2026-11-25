@@ -1,8 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSeoMetadata } from '../utils/seo';
+import { ISO_11088_MATRIX, BSL_RANGES, SKIER_CODE_BRACKETS, formatDinCell } from '../engine/din-engine';
 
 const seo = getSeoMetadata('/kids-din-chart/', 'en');
+
+const juniorBrackets = SKIER_CODE_BRACKETS.slice(0, 8);
+const juniorBslRanges = BSL_RANGES.slice(0, 4);
 ---
 
 <BaseLayout
@@ -31,7 +35,7 @@ const seo = getSeoMetadata('/kids-din-chart/', 'en');
         Kids Ski Binding DIN Chart (ISO 11088:2023)
       </h1>
       <p class="text-lg text-mute leading-relaxed max-w-3xl">
-        Official Junior Skier Code reference matrix for children and youth skiers weighing 10 kg to 48 kg (22 lbs to 107 lbs), with age modifiers, growth check intervals, and rental standards.
+        Standard-derived Junior Skier Code reference matrix for children and youth skiers weighing 10 kg to 48 kg (22 lbs to 107 lbs), with age modifiers, growth check intervals, and rental standards per ISO 11088:2023.
       </p>
 
       {/* Meta Bar */}
@@ -66,83 +70,34 @@ const seo = getSeoMetadata('/kids-din-chart/', 'en');
           The table below extracts ISO 11088:2023 Table 2 rows for children up to 48 kg. Trace weight row across to the boot sole length (BSL) stamped in millimeters on the heel of your child's boot.
         </p>
 
-        <div class="overflow-x-auto rounded-xl border border-hairline bg-canvas shadow-sm">
+        <div class="overflow-x-auto rounded-xl border border-hairline bg-canvas shadow-sm" tabindex="0">
           <table class="w-full text-left text-xs font-mono">
             <thead class="bg-parchment border-b border-hairline text-mute uppercase tracking-wider">
               <tr>
                 <th class="p-3">Code</th>
                 <th class="p-3">Child Weight (kg)</th>
                 <th class="p-3">Child Weight (lbs)</th>
-                <th class="p-3">BSL &lt; 250 mm</th>
-                <th class="p-3">BSL 251–270 mm</th>
-                <th class="p-3">BSL 271–290 mm</th>
+                {juniorBslRanges.map(range => (
+                  <th class="p-3 whitespace-nowrap">BSL {range.label}</th>
+                ))}
               </tr>
             </thead>
             <tbody class="divide-y divide-hairline">
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-primary">Code A</td>
-                <td class="p-3">10–13 kg</td>
-                <td class="p-3">22–29 lbs</td>
-                <td class="p-3 font-bold text-ink">0.75</td>
-                <td class="p-3 text-mute">—</td>
-                <td class="p-3 text-mute">—</td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-primary">Code B</td>
-                <td class="p-3">14–17 kg</td>
-                <td class="p-3">30–38 lbs</td>
-                <td class="p-3 font-bold text-ink">1.00</td>
-                <td class="p-3 text-mute">—</td>
-                <td class="p-3 text-mute">—</td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-primary">Code C</td>
-                <td class="p-3">18–21 kg</td>
-                <td class="p-3">39–47 lbs</td>
-                <td class="p-3 font-bold text-ink">1.50</td>
-                <td class="p-3 font-bold text-ink">1.25</td>
-                <td class="p-3 text-mute">—</td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-primary">Code D</td>
-                <td class="p-3">22–25 kg</td>
-                <td class="p-3">48–56 lbs</td>
-                <td class="p-3 font-bold text-ink">2.00</td>
-                <td class="p-3 font-bold text-ink">1.75</td>
-                <td class="p-3 text-mute">—</td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-primary">Code E</td>
-                <td class="p-3">26–30 kg</td>
-                <td class="p-3">57–66 lbs</td>
-                <td class="p-3 font-bold text-ink">2.50</td>
-                <td class="p-3 font-bold text-ink">2.25</td>
-                <td class="p-3 text-mute">—</td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-primary">Code F</td>
-                <td class="p-3">31–35 kg</td>
-                <td class="p-3">67–78 lbs</td>
-                <td class="p-3 font-bold text-ink">3.00</td>
-                <td class="p-3 font-bold text-ink">2.75</td>
-                <td class="p-3 font-bold text-ink">2.25</td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-primary">Code G</td>
-                <td class="p-3">36–41 kg</td>
-                <td class="p-3">79–91 lbs</td>
-                <td class="p-3 font-bold text-ink">3.50</td>
-                <td class="p-3 font-bold text-ink">3.00</td>
-                <td class="p-3 font-bold text-ink">2.75</td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-primary">Code H</td>
-                <td class="p-3">42–48 kg</td>
-                <td class="p-3">92–107 lbs</td>
-                <td class="p-3 font-bold text-ink">4.50</td>
-                <td class="p-3 font-bold text-ink">4.00</td>
-                <td class="p-3 font-bold text-ink">3.50</td>
-              </tr>
+              {juniorBrackets.map((bracket, rowIdx) => (
+                <tr class="hover:bg-parchment/50">
+                  <td class="p-3 font-bold text-primary">Code {bracket.code}</td>
+                  <td class="p-3">{bracket.weightKg} kg</td>
+                  <td class="p-3">{bracket.weightLbs} lbs</td>
+                  {juniorBslRanges.map((_, colIdx) => {
+                    const formatted = formatDinCell(ISO_11088_MATRIX[rowIdx][colIdx]);
+                    return (
+                      <td class={formatted === '—' ? 'p-3 text-mute' : 'p-3 font-bold text-ink'}>
+                        {formatted}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

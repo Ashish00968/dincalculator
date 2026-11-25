@@ -1,0 +1,34 @@
+# DIN Calculator Pro (dincalculatorpro.com)
+
+> Free, privacy-first, deterministic ski binding DIN release setting calculator and technical knowledge base implementing **ISO 11088:2023 (Edition 7)**.
+
+## Core Tools & Interactive Calculators
+- [Ski DIN Calculator (ISO 11088:2023)](https://dincalculatorpro.com/): Instant client-side DIN calculation with Skier Code breakdown, family profiles, and printable technician slip.
+- [Full ISO 11088:2023 DIN Matrix Chart](https://dincalculatorpro.com/din-chart/): Interactive Skier Codes A–P across 8 continuous Boot Sole Length (BSL) brackets.
+- [Printable Ski DIN Chart](https://dincalculatorpro.com/printable-ski-din-chart/): 1-page print-ready workshop reference matrix.
+- [Boot Sole Length (BSL) Guide & Brand Lookup](https://dincalculatorpro.com/bsl-guide/): Searchable Brand × Mondopoint BSL lookup across 10+ ski boot brands.
+- [GripWalk vs Alpine vs WTR Compatibility Checker](https://dincalculatorpro.com/gripwalk-vs-alpine-vs-wtr/): Adult (Type A) and Junior (Type C) sole-to-binding safety matrix.
+- [Skier Type Quiz](https://dincalculatorpro.com/skier-type-quiz/): 60-second classification for Type -I, I, II, III, and III+.
+- [Embeddable DIN Calculator Widget](https://dincalculatorpro.com/embed-guide/): Configurable iframe widget for ski shops and blogs.
+
+## Binding-Specific Adjustment Guides
+- [Binding Adjustment Guides Hub](https://dincalculatorpro.com/binding-adjustment-guides/)
+- [Marker Squire 11, Griffon 13 & Jester 16 Guide](https://dincalculatorpro.com/bindings/marker-squire-11/)
+- [Salomon & Atomic Strive / Warden MNC Guide](https://dincalculatorpro.com/bindings/salomon-strive-warden/)
+- [Look Pivot 12 / 14 / 15 GW Guide](https://dincalculatorpro.com/bindings/look-pivot/)
+- [Tyrolia Attack 11 / 14 / 17 GW Guide](https://dincalculatorpro.com/bindings/tyrolia-attack/)
+
+## Technical Guides & Blog
+- [Technical Guides Hub](https://dincalculatorpro.com/guides/)
+- [Workshop & Engineering Blog](https://dincalculatorpro.com/blog/)
+- [ISO 11088 Technician Exam & Conflict-Resolution Guide](https://dincalculatorpro.com/blog/iso-11088-technician-exam-guide/)
+- [Kids Ski DIN Chart](https://dincalculatorpro.com/kids-din-chart/)
+- [Methodology & Open-Source Engine](https://dincalculatorpro.com/methodology/)
+
+## Localized Tier-1 Editions
+- [German (Z-Wert Rechner)](https://dincalculatorpro.com/de/)
+- [French (Calculateur DIN)](https://dincalculatorpro.com/fr/)
+- [Italian (Calcolatore DIN)](https://dincalculatorpro.com/it/)
+
+## Safety Notice
+Digital DIN calculators provide estimated reference values only. Ski bindings must always be inspected and mechanically torque-tested on calibrated equipment (ASTM F1063 / ISO 11088) by a certified ski technician.

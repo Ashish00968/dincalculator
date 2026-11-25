@@ -1,0 +1,34 @@
+# DIN Calculator Pro — Full Technical Reference (ISO 11088:2023)
+
+## 1. Calculation Standard & Rules
+- **Active Standard:** ISO 11088:2023 (Edition 7, superseding withdrawn 2018/2011 editions).
+- **Table 1 (Baseline Skier Code A–M):**
+  - Evaluated from Weight (`kg` / `lbs`) and, for Weight Code H (`>= 42 kg` / `>= 92 lbs`) and above, Height (`cm` / `ft-in`).
+  - **Conflict-Resolution Rule:** When Weight Code and Height Code differ, ISO 11088 selects the code closer to the top of the chart (the lower, safer release code).
+- **Skier Type Modifiers:**
+  - `Type -I`: -1 row (permitted only for skiers > 17 kg / 38 lbs).
+  - `Type I`: 0 rows (baseline).
+  - `Type II`: +1 row.
+  - `Type III`: +2 rows.
+  - `Type III+`: +3 rows (manufacturer extension).
+- **Age Modifiers:**
+  - Age `<= 9` or `>= 50`: -1 row.
+  - **Pediatric Clamp:** Skiers weighing `<= 13 kg` (`29 lbs`) receive 0 ability and 0 age modifiers (locked to Code A).
+- **Code Clamping:** Final code clamped between `A` (index 0) and `P` (index 15).
+- **Table 2 (BSL Brackets):** `<=230`, `231-250`, `251-270`, `271-290`, `291-310`, `311-330`, `331-350`, `>=351` mm.
+- **Blank-Cell Tie-Break:** Nearest horizontal populated cell; if equidistant, strictly select the lower (safer) DIN value.
+
+## 2. Boot Sole & Binding Compatibility
+- **ISO 5355 Type A (Adult Alpine):** Safe in Alpine-only and GripWalk bindings; requires AFD calibration in MNC/Sole.ID; incompatible with Pin Tech and Junior Type C.
+- **ISO 23223 Type A (Adult GripWalk):** Safe in GripWalk bindings; requires AFD calibration in MNC/Sole.ID; **HAZARD** in fixed Alpine-only bindings.
+- **ISO 5355 Type C / ISO 23223 Type C (Junior):** Designed exclusively for Junior Type C / GW-C bindings; must not be paired with Adult Type A bindings.
+- **ISO 9523 (Touring):** Compatible with Pin Tech (with metal inserts) and properly raised MNC/Sole.ID bindings; **HAZARD** in Alpine-only and GripWalk-only bindings.
+
+## 3. Canonical URLs
+- Home / Calculator: `https://dincalculatorpro.com/`
+- DIN Chart: `https://dincalculatorpro.com/din-chart/`
+- Printable DIN Chart: `https://dincalculatorpro.com/printable-ski-din-chart/`
+- BSL Guide & Brand Lookup: `https://dincalculatorpro.com/bsl-guide/`
+- Compatibility Checker: `https://dincalculatorpro.com/gripwalk-vs-alpine-vs-wtr/`
+- Binding Guides Hub: `https://dincalculatorpro.com/binding-adjustment-guides/`
+- Methodology: `https://dincalculatorpro.com/methodology/`

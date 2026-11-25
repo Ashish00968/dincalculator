@@ -24,7 +24,7 @@ const pageDescription = t('page.terms.desc');
         {t('terms.h1')}
       </h1>
       <p class="text-xs text-mute font-mono">
-        {t('terms.lastUpdated')} {new Date().toLocaleDateString(lang === 'pl' ? 'pl-PL' : lang === 'de' ? 'de-DE' : lang === 'fr' ? 'fr-FR' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+        {t('terms.lastUpdated')} {new Date('2026-11-25T00:00:00Z').toLocaleDateString(lang === 'pl' ? 'pl-PL' : lang === 'de' ? 'de-DE' : lang === 'fr' ? 'fr-FR' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
       </p>
     </div>
 

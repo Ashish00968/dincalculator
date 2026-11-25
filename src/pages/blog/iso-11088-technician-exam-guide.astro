@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteUrl = 'https://dincalculatorpro.com';
+const canonicalUrl = `${siteUrl}/blog/iso-11088-technician-exam-guide/`;
+
+const extraSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'When do weight code and height code conflict under ISO 11088:2023?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Under ISO 11088 Table 1, when a skier weight corresponds to Code H (≥42 kg / ≥92 lbs) or higher and weight code differs from height code, you always select the code closer to the top of the chart (the lower, safer release code).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What correction factor is made for Skier Type I, Type II, and Type III?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Type I receives 0 row shift (baseline), Type II moves down +1 row (higher release force), and Type III moves down +2 rows. Type -I moves up -1 row (only permitted above 17 kg / 38 lbs).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What happens if the ISO 11088 matrix cell is blank?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Move horizontally along the final Skier Code row to the nearest populated cell. If two valid cells are equidistant, always choose the lower (safer) DIN value.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="ISO 11088 Technician Exam & Conflict-Resolution Guide"
+  description="Practice ISO 11088:2023 binding technician exam rules: weight vs height conflict resolution, Type I/II/III shifts, age 9 & 50+ discounts, and tie-breaks."
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+  extraSchemas={extraSchemas}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-ink">
+    <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumbs">
+      <a href="/" class="hover:text-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/blog/" class="hover:text-primary transition-colors">Blog</a>
+      <span>/</span>
+      <span class="text-ink">ISO 11088 Technician Guide</span>
+    </nav>
+
+    <header class="space-y-4 mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment border border-hairline text-ink text-xs font-semibold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span>Workshop Certification · ISO 11088:2023</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-tight">
+        ISO 11088 Technician Exam &amp; Conflict-Resolution Guide
+      </h1>
+      <p class="text-base sm:text-lg text-mute leading-relaxed">
+        Every binding certification test focuses on the edge cases where skiers and rental staff make mistakes: weight vs. height mismatches, ≤13 kg clamping, age 9 vs. 10, and blank matrix cells.
+      </p>
+      <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-4 text-xs text-mute font-mono">
+        <span>By DIN Calculator Pro Engineering Desk</span>
+        <span>•</span>
+        <time datetime="2026-11-25">November 25, 2026</time>
+        <span>•</span>
+        <span>7 min read</span>
+      </div>
+    </header>
+
+    <div class="p-6 rounded-2xl bg-parchment border border-hairline space-y-2 mb-10">
+      <div class="text-xs font-bold font-mono text-primary uppercase tracking-wider">Quick Certification Rule</div>
+      <p class="text-sm text-ink leading-relaxed">
+        <strong>Always choose the safer (higher-on-chart / lower-DIN) code when weight and height conflict.</strong> Apply Skier Type and Age shifts only after resolving the baseline code, and never apply modifiers to skiers weighing 13 kg (29 lbs) or less.
+      </p>
+    </div>
+
+    <div class="space-y-10 text-sm text-mute leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">1. Worked Example: 45 lbs, 4&apos;0&quot;, Age 9, Type I</h2>
+        <p>
+          A classic certification scenario: a child weighs <strong>45 lbs (20 kg)</strong>, is <strong>4&apos;0&quot; (122 cm)</strong> tall, age <strong>9</strong>, <strong>Skier Type I</strong>, with a <strong>245 mm</strong> boot sole length.
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-ink">
+          <li><strong>Baseline Weight Code:</strong> 45 lbs (39–47 lbs) maps to <strong>Code C</strong>. (Height is only evaluated at Code H / ≥92 lbs and above).</li>
+          <li><strong>Skier Type I Shift:</strong> 0 rows.</li>
+          <li><strong>Age &lt; 10 Shift:</strong> −1 row (Code C → <strong>Code B</strong>).</li>
+          <li><strong>BSL Bracket (245 mm):</strong> Falls in 231–250 mm (Column 2).</li>
+          <li><strong>Resulting Reference DIN:</strong> Code B × 231–250 mm = <strong>1.00</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">2. Weight vs. Height Conflict Resolution</h2>
+        <p>
+          For skiers at or above <strong>42 kg (92 lbs, Code H)</strong>, evaluate both the weight band and the height band in ISO 11088 Table 1. If they land on different letters, you must select the letter closer to the top of the chart (the lower index). For example, an 80 kg skier (Code L) who is 160 cm tall (Code I) starts at <strong>Code I</strong> before applying Skier Type or Age shifts.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">3. Blank-Cell Horizontal Slide &amp; Tie-Breaks</h2>
+        <p>
+          Some combinations of extreme Skier Code and very short or very long BSL land on an empty cell in ISO 11088 Table 2. Move horizontally along the same Skier Code row to the closest populated cell. If two populated cells are equidistant, ISO 11088 safety logic dictates choosing the <strong>lower (safer) DIN value</strong>.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">4. Age &amp; Small-Skier Safety Clamps</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Age ≤ 9 or ≥ 50:</strong> Shift up −1 row (lower release force).</li>
+          <li><strong>≤ 13 kg (29 lbs):</strong> No Skier Type and no Age modifier are permitted; skier stays at Code A.</li>
+          <li><strong>Type -I:</strong> Permitted only for skiers weighing more than 17 kg (38 lbs).</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="mt-12 p-6 rounded-2xl bg-parchment border border-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base font-bold text-ink">Test Your Scenarios Live</h3>
+        <p class="text-xs text-mute">Verify any weight, height, age, and BSL combination with step-by-step code breakdown.</p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="/" class="px-5 py-2.5 rounded-full bg-primary text-canvas font-semibold text-xs hover:opacity-90">Open Calculator</a>
+        <a href="/din-chart/" class="px-4 py-2.5 rounded-full bg-input border border-hairline text-ink font-semibold text-xs">View Full Chart</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

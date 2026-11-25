@@ -33,7 +33,7 @@ const aboutContent = {
     ],
     stats: [
       { value: "Ed. 7", label: "ISO 11088:2023" },
-      { value: "0", label: "Cookies oder Tracker" },
+      { value: "0", label: "Werbe-Tracker (Opt-in)" },
       { value: "12", label: "Geprüfte FAQs" },
       { value: "<1ms", label: "Berechnungszeit" }
     ],
@@ -68,7 +68,7 @@ const aboutContent = {
     ],
     stats: [
       { value: "Éd. 7", label: "ISO 11088:2023" },
-      { value: "0", label: "Cookie ou Traceur" },
+      { value: "0", label: "Traceurs Pub (Opt-in)" },
       { value: "12", label: "Réponses d'Experts" },
       { value: "<1ms", label: "Temps de Calcul" }
     ],
@@ -103,7 +103,7 @@ const aboutContent = {
     ],
     stats: [
       { value: "Ed. 7", label: "ISO 11088:2023" },
-      { value: "0", label: "Cookie o Tracker" },
+      { value: "0", label: "Tracker Pubblicitari" },
       { value: "12", label: "Risposte Tecniche" },
       { value: "<1ms", label: "Tempo di Calcolo" }
     ],
@@ -131,14 +131,14 @@ const aboutContent = {
     missionP3: 'We believe safety-critical reference tools should be transparent about how they work, and that every skier deserves access to the exact calculation steps that ski technicians use.',
     principlesH2: 'Our Principles',
     principles: [
-      { icon: "🔐", title: "Zero Data. Always.", desc: "We never collect, store, or transmit your personal data. All calculations run entirely in your browser." },
+      { icon: "🔐", title: "Zero Data. Always.", desc: "We never collect, store, or transmit your personal calculation data. All calculations run locally in your browser with Opt-in Analytics and 0 Ad Trackers." },
       { icon: "📐", title: "Strict ISO 11088:2023.", desc: "We implement the full ISO 11088:2023 (Edition 7) standard — not approximations or simplified charts." },
       { icon: "🆓", title: "Free Forever.", desc: "DIN Calculator Pro will always be free. No paywalls, no subscriptions, no ads." },
       { icon: "🌍", title: "Built for Everyone.", desc: "Full Imperial and Metric support with smart locale detection. Designed mobile-first." }
     ],
     stats: [
       { value: "Ed. 7", label: "ISO 11088:2023" },
-      { value: "0", label: "Cookies or Trackers" },
+      { value: "0", label: "Ad Trackers (Opt-in)" },
       { value: "12", label: "FAQ Answers" },
       { value: "<1ms", label: "Calculation Time" }
     ],
@@ -254,7 +254,7 @@ const c = (aboutContent as any)[lang] || aboutContent.en;
 
     <!-- CTA -->
     <div class="text-center pt-4">
-      <a href={getRouteFromUrl(new URL('/', siteUrl), lang)} class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-white font-semibold text-sm transition-all hover:opacity-90 hover:scale-[1.02] shadow-lg" style="box-shadow: 0 4px 24px -4px color-mix(in srgb, var(--theme-primary) 50%, transparent);">
+      <a href={getRouteFromUrl(new URL('/', siteUrl), lang)} class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-canvas font-semibold text-sm transition-all hover:opacity-90 hover:scale-[1.02] shadow-lg" style="box-shadow: 0 4px 24px -4px color-mix(in srgb, var(--theme-primary) 50%, transparent);">
         {t('cta.interactiveCalc')}
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
       </a>

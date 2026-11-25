@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteUrl = 'https://dincalculatorpro.com';
+const canonicalUrl = `${siteUrl}/blog/rental-counter-din-slip-verification/`;
+---
+
+<BaseLayout
+  title="How to Verify Your Rental Shop DIN Slip Before Skiing"
+  description="Learn how to read a ski rental shop setup slip: verify your stamped Boot Sole Length (BSL), Skier Type I/II/III, age modifier, and forward pressure."
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-ink">
+    <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumbs">
+      <a href="/" class="hover:text-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/blog/" class="hover:text-primary transition-colors">Blog</a>
+      <span>/</span>
+      <span class="text-ink">Rental DIN Slip Verification</span>
+    </nav>
+
+    <header class="space-y-4 mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment border border-hairline text-ink text-xs font-semibold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span>Rental Counter Safety · Skier Checklist</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-tight">
+        How to Verify Your Rental Shop DIN Slip Before Skiing
+      </h1>
+      <p class="text-base sm:text-lg text-mute leading-relaxed">
+        Rental counters process hundreds of skiers per hour. A 30-second check of your setup card against your boot heel stamp catches the most common counter typos before you reach the chairlift.
+      </p>
+      <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-4 text-xs text-mute font-mono">
+        <span>By DIN Calculator Pro Engineering Desk</span>
+        <span>•</span>
+        <time datetime="2026-11-04">November 4, 2026</time>
+        <span>•</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <div class="space-y-8 text-sm text-mute leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">1. Match the Stamped BSL, Not Your Shoe Size</h2>
+        <p>
+          Confirm the 3-digit millimeter number printed on your rental ticket matches the <a href="/bsl-guide/" class="text-primary underline">BSL stamped on the rental boot heel</a> (e.g., <code>305 mm</code>, not Mondopoint <code>26.5</code>).
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">2. Verify Skier Type (I, II, or III)</h2>
+        <p>
+          Honest self-classification prevents pre-release or over-retention. If you are unsure whether you are Type I, II, or III, run our <a href="/skier-type-quiz/" class="text-primary underline">60-second Skier Type Quiz</a> before stepping up to the rental counter.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">3. Bring a Printable Family Roster</h2>
+        <p>
+          You can use our <a href="/" class="text-primary underline">main DIN Calculator</a> to save multiple family skier profiles and print a clean Technician Setup Slip with your reference DIN, BSL, and Skier Code ready to hand to the shop tech.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

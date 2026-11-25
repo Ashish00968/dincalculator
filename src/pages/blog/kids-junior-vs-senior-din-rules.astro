@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteUrl = 'https://dincalculatorpro.com';
+const canonicalUrl = `${siteUrl}/blog/kids-junior-vs-senior-din-rules/`;
+---
+
+<BaseLayout
+  title="Kids (≤13 kg & Type C) vs. Senior 50+ DIN Rules"
+  description="How ISO 11088:2023 adjusts ski binding DIN for kids (under 13 kg, age under 10, Type C boots) and skiers age 50+ to protect growing bones and aging knees."
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-ink">
+    <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumbs">
+      <a href="/" class="hover:text-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/blog/" class="hover:text-primary transition-colors">Blog</a>
+      <span>/</span>
+      <span class="text-ink">Kids vs Senior DIN Rules</span>
+    </nav>
+
+    <header class="space-y-4 mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment border border-hairline text-ink text-xs font-semibold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span>Biomechanics &amp; Age Rules · ISO 11088:2023</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-tight">
+        Kids (≤13 kg &amp; Type C) vs. Senior 50+ DIN Rules Explained
+      </h1>
+      <p class="text-base sm:text-lg text-mute leading-relaxed">
+        Why children and skiers aged 50 and older receive an automatic −1 Skier Code reduction under ISO 11088:2023—and why Type C junior boot soles cannot be mixed with adult bindings.
+      </p>
+      <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-4 text-xs text-mute font-mono">
+        <span>By DIN Calculator Pro Engineering Desk</span>
+        <span>•</span>
+        <time datetime="2026-11-12">November 12, 2026</time>
+        <span>•</span>
+        <span>5 min read</span>
+      </div>
+    </header>
+
+    <div class="space-y-8 text-sm text-mute leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">1. Children Weighing 13 kg (29 lbs) or Less</h2>
+        <p>
+          In ISO 11088:2023, toddlers and light beginners weighing <strong>≤ 13 kg (29 lbs)</strong> are clamped to <strong>Skier Code A</strong>. Neither Skier Type shifts nor Age discounts apply—regardless of whether the child is skiing aggressively—to keep release torque within safe pediatric tibial limits.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">2. Age 9 and Under vs. Age 50 and Over</h2>
+        <p>
+          For skiers above 13 kg, ISO 11088 applies a <strong>−1 row shift</strong> (lower DIN) when age is <strong>9 or younger</strong> or <strong>50 or older</strong>. Turning 10 removes the youth reduction; turning 50 introduces the senior reduction to reflect bone mineral density and ligament elasticity tolerances.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">3. Junior Type C Boot Soles vs. Adult Type A</h2>
+        <p>
+          Youth boots under ~21.5 Mondopoint commonly use <strong>ISO 5355 Type C</strong> or <strong>GripWalk Junior (ISO 23223 Type C)</strong> lugs, which are narrower and thinner than adult Type A lugs. Never click a Type C junior boot into an adult-only binding—use our <a href="/gripwalk-vs-alpine-vs-wtr/" class="text-primary underline">sole compatibility checker</a> and <a href="/kids-din-chart/" class="text-primary underline">kids DIN chart</a> to verify both size and sole standard.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

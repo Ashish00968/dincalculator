@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteUrl = 'https://dincalculatorpro.com';
+const canonicalUrl = `${siteUrl}/blog/pre-season-binding-boot-teardown/`;
+---
+
+<BaseLayout
+  title="Pre-Season Ski Binding & Boot Safety Teardown"
+  description="Pre-season ski binding and boot inspection checklist: toe/heel lug wear, AFD glide plates, forward pressure springs, and GripWalk sole verification."
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-ink">
+    <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumbs">
+      <a href="/" class="hover:text-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/blog/" class="hover:text-primary transition-colors">Blog</a>
+      <span>/</span>
+      <span class="text-ink">Pre-Season Teardown</span>
+    </nav>
+
+    <header class="space-y-4 mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment border border-hairline text-ink text-xs font-semibold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span>Gear Maintenance · Pre-Season Checklist</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-tight">
+        Pre-Season Ski Binding &amp; Boot Safety Teardown
+      </h1>
+      <p class="text-base sm:text-lg text-mute leading-relaxed">
+        Before opening day, inspect the four mechanical contact points that actually determine whether your ski binding releases cleanly on snow.
+      </p>
+      <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-4 text-xs text-mute font-mono">
+        <span>By DIN Calculator Pro Engineering Desk</span>
+        <span>•</span>
+        <time datetime="2026-11-18">November 18, 2026</time>
+        <span>•</span>
+        <span>5 min read</span>
+      </div>
+    </header>
+
+    <div class="space-y-8 text-sm text-mute leading-relaxed">
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">1. Boot Toe &amp; Heel Lug Wear</h2>
+        <p>
+          Walking across gravel and asphalt ski lots rounds off the upper corners of your boot toe and heel lugs. If the flat vertical interface is beveled or the rubber GripWalk tread is worn down to the plastic carrier, boot-to-AFD height changes—causing either premature release or binding hang-up. Replace worn bolt-on sole pads before your shop torque test.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">2. Anti-Friction Device (AFD) &amp; Contamination</h2>
+        <p>
+          The AFD is the sliding Teflon or mechanical plate under the ball of the ski boot. Dried summer storage wax, road salt, or grit multiplies friction. Clean the AFD with a dry cloth, verify spring-loaded sliding plates snap back smoothly, and confirm your boot sole standard matches your binding toe (<a href="/gripwalk-vs-alpine-vs-wtr/" class="text-primary underline">check sole compatibility</a>).
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">3. Forward Pressure &amp; Storage Settings</h2>
+        <p>
+          Click your boots into each ski and inspect the <a href="/binding-adjustment-guides/" class="text-primary underline">model-specific forward pressure indicator</a>. Verify that both toe and heel DIN windows match your updated <a href="/" class="text-primary underline">ISO 11088:2023 reference DIN</a>—especially if your weight, age (crossing 10 or 50), or boot sole length changed over the summer.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-ink">4. Annual Shop Torque Test (ASTM F1063)</h2>
+        <p>
+          Visual windows cannot detect internal spring fatigue or corroded release cams. Have a certified technician run an ASTM F1063 mechanical torque test every season or whenever you change boots.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

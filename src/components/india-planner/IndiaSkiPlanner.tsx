@@ -88,7 +88,7 @@ export default function IndiaSkiPlanner() {
               onClick={() => setCurrency(curr)}
               class={`px-2.5 py-1 rounded-lg transition-all ${
                 currency === curr
-                  ? 'bg-primary text-white font-bold shadow-sm'
+                  ? 'bg-primary text-canvas font-bold shadow-sm'
                   : 'text-mute hover:text-ink hover:bg-parchment'
               }`}
             >
@@ -460,7 +460,7 @@ export default function IndiaSkiPlanner() {
               <button
                 type="button"
                 onClick={handleCopyBudget}
-                class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-white text-xs font-semibold hover:opacity-90 transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-canvas text-xs font-semibold hover:opacity-90 transition-all flex items-center justify-center gap-1.5 shadow-sm"
               >
                 {copied ? '✓ Copied to Clipboard!' : '📋 Copy Budget Receipt'}
               </button>

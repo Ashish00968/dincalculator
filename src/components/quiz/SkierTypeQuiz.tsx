@@ -169,7 +169,7 @@ export function SkierTypeQuiz() {
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <a
             href={`/#t=${resultType}`}
-            className="flex-1 py-3 px-6 rounded-full bg-primary text-white font-semibold text-sm shadow-lg hover:opacity-90 transition-all text-center"
+            className="flex-1 py-3 px-6 rounded-full bg-primary text-canvas font-semibold text-sm shadow-lg hover:opacity-90 transition-all text-center"
           >
             Apply Type {resultType} to Calculator →
           </a>

@@ -158,9 +158,13 @@ for (const [route, data] of pageData.entries()) {
     issues.push(`Multiple <h1> tags (${data.h1Count})`);
   }
 
-  // Check 4: Self-referencing canonical ending in '/'
+  // Check 4: Self-referencing canonical ending in '/' (omitted on error pages 404/500)
   const expectedCanonical = BASE_DOMAIN + route;
-  if (!data.canonical) {
+  if (data.isErrorPage) {
+    if (data.canonical) {
+      issues.push(`Error page should omit canonical tag, got ${data.canonical}`);
+    }
+  } else if (!data.canonical) {
     issues.push('Missing canonical tag');
   } else {
     if (!data.canonical.endsWith('/')) {

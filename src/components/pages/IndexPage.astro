@@ -128,7 +128,19 @@ const homeContent = {
     indiaBtnSnowboard: "Snowboard-Ratgeber →",
     indiaAuditBadge: "Vor Ort geprüfte Daten 2026–27",
     indiaAuditDesc: "Enthält offizielle JKCCC-Tarife, IISM/ABVIMAS-14-Tage-Kurse, geprüfte Skiverleihpreise und lokale Taxitarife.",
-    indiaSkierPassLabel: "Gulmarg Skifahrerpass:"
+    indiaSkierPassLabel: "Gulmarg Skifahrerpass:",
+    trustIso: "Basierend auf ISO 11088:2023",
+    trustPrivacy: "Datenschutz & Opt-In",
+    trustOpenSource: "Kostenlos & Open-Source",
+    dividerCalculator: "Rechner",
+    trustStripText: "Basierend auf <strong>ISO 11088:2023</strong> (Ausgabe 7) · Engine v2.0.0 · Unabhängiges Projekt",
+    trustStripMethodology: "Methodik & Grenzen →",
+    trustStripChangelog: "Änderungsprotokoll →",
+    codeKLabel: "Code K",
+    bslRangeShort: "BSL 291–310 mm",
+    dividerArchitecture: "Systemarchitektur & Normen",
+    dividerMethodology: "Methodik",
+    dividerFaq: "Häufige Fragen"
   },
   fr: {
     quickAnswerBadge: 'Réponse Rapide & Guide de Référence',
@@ -215,7 +227,19 @@ const homeContent = {
     indiaBtnSnowboard: "Guide Snowboard en Inde →",
     indiaAuditBadge: "Données vérifiées sur le terrain 2026–27",
     indiaAuditDesc: "Intègre les tarifs officiels de la télécabine JKCCC, les cours de 14 jours IISM/ABVIMAS, les prix de location audités et les tarifs des syndicats de taxis locaux.",
-    indiaSkierPassLabel: "Forfait skieur Gulmarg :"
+    indiaSkierPassLabel: "Forfait skieur Gulmarg :",
+    trustIso: "Basé sur ISO 11088:2023",
+    trustPrivacy: "Vie privée & Opt-In",
+    trustOpenSource: "Gratuit & Open-Source",
+    dividerCalculator: "Calculateur",
+    trustStripText: "Basé sur <strong>ISO 11088:2023</strong> (Édition 7) · Moteur v2.0.0 · Projet indépendant",
+    trustStripMethodology: "Méthodologie & Limites →",
+    trustStripChangelog: "Journal des versions →",
+    codeKLabel: "Code K",
+    bslRangeShort: "BSL 291–310 mm",
+    dividerArchitecture: "Architecture & Normes",
+    dividerMethodology: "Méthodologie",
+    dividerFaq: "FAQ"
   },
   it: {
     quickAnswerBadge: 'Guida Rapida & Riferimento Taratura',
@@ -302,7 +326,19 @@ const homeContent = {
     indiaBtnSnowboard: "Guida snowboard in India →",
     indiaAuditBadge: "Dati verificati sul posto 2026–27",
     indiaAuditDesc: "Comprende tariffe ufficiali della cabinovia JKCCC, corsi governativi IISM/ABVIMAS di 14 giorni, prezzi di noleggio controllati e tariffe taxi locali.",
-    indiaSkierPassLabel: "Skipass sciatore Gulmarg:"
+    indiaSkierPassLabel: "Skipass sciatore Gulmarg:",
+    trustIso: "Basato su ISO 11088:2023",
+    trustPrivacy: "Privacy & Opt-In",
+    trustOpenSource: "Gratuito & Open-Source",
+    dividerCalculator: "Calcolatore",
+    trustStripText: "Basato su <strong>ISO 11088:2023</strong> (Edizione 7) · Motore v2.0.0 · Progetto indipendente",
+    trustStripMethodology: "Metodologia & Limiti →",
+    trustStripChangelog: "Registro modifiche →",
+    codeKLabel: "Codice K",
+    bslRangeShort: "BSL 291–310 mm",
+    dividerArchitecture: "Architettura & Standard",
+    dividerMethodology: "Metodologia",
+    dividerFaq: "FAQ"
   },
   en: {
     quickAnswerBadge: 'Quick Answer & Reference Guide',
@@ -389,7 +425,19 @@ const homeContent = {
     indiaBtnSnowboard: "Snowboarding Guide →",
     indiaAuditBadge: "Ground-Audited 2026–27 Data",
     indiaAuditDesc: "Includes official JKCCC Gondola fares, IISM/ABVIMAS 14-day government courses, verified rental shop rates, and local taxi union tariffs.",
-    indiaSkierPassLabel: "Gulmarg Skier Pass:"
+    indiaSkierPassLabel: "Gulmarg Skier Pass:",
+    trustIso: "Based on ISO 11088:2023",
+    trustPrivacy: "Privacy-First & Opt-In",
+    trustOpenSource: "Free & Open-Source",
+    dividerCalculator: "Calculator",
+    trustStripText: "Based on <strong>ISO 11088:2023</strong> (Edition 7) · Engine v2.0.0 · Independent project",
+    trustStripMethodology: "Methodology & Limitations →",
+    trustStripChangelog: "Changelog →",
+    codeKLabel: "Code K",
+    bslRangeShort: "BSL 291–310 mm",
+    dividerArchitecture: "System Architecture & Standards",
+    dividerMethodology: "Methodology",
+    dividerFaq: "FAQ"
   }
 };
 
@@ -418,7 +466,7 @@ const c = (homeContent as any)[lang] || homeContent.en;
       </p>
 
       <div class="hidden sm:flex flex-wrap items-center justify-center gap-3 mb-5">
-        <a href="#calculator" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-semibold text-sm transition-all hover:opacity-90 hover:scale-[1.02] shadow-lg" style="box-shadow: 0 4px 24px -4px color-mix(in srgb, var(--theme-primary) 50%, transparent);">
+        <a href="#calculator" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-canvas font-semibold text-sm transition-all hover:opacity-90 hover:scale-[1.02] shadow-lg" style="box-shadow: 0 4px 24px -4px color-mix(in srgb, var(--theme-primary) 50%, transparent);">
           {t('cta.calcMyDin')}
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>
@@ -428,9 +476,9 @@ const c = (homeContent as any)[lang] || homeContent.en;
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] sm:text-xs text-mute">
-        <span class="flex items-center gap-1.5"><svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Based on ISO 11088:2023</span>
-        <span class="flex items-center gap-1.5"><svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Privacy-First & Opt-In</span>
-        <span class="flex items-center gap-1.5"><svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Free & Open-Source</span>
+        <span class="flex items-center gap-1.5"><svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>{c.trustIso}</span>
+        <span class="flex items-center gap-1.5"><svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>{c.trustPrivacy}</span>
+        <span class="flex items-center gap-1.5"><svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>{c.trustOpenSource}</span>
       </div>
     </div>
   </section>
@@ -442,7 +490,7 @@ const c = (homeContent as any)[lang] || homeContent.en;
     <!-- Divider label -->
     <div class="flex items-center gap-4 mb-3 sm:mb-8">
       <div class="h-px flex-1 bg-hairline"></div>
-      <span class="text-[11px] font-mono font-semibold text-mute uppercase tracking-widest px-3">Calculator</span>
+      <span class="text-[11px] font-mono font-semibold text-mute uppercase tracking-widest px-3">{c.dividerCalculator}</span>
       <div class="h-px flex-1 bg-hairline"></div>
     </div>
 
@@ -454,11 +502,11 @@ const c = (homeContent as any)[lang] || homeContent.en;
     <div class="mt-6 p-4 rounded-xl bg-parchment border border-hairline flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mute">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>Based on <strong>ISO 11088:2023</strong> (Edition 7) · Engine v2.0.0 · Independent project</span>
+        <span set:html={c.trustStripText} />
       </div>
       <div class="flex items-center gap-4">
-        <a href="/methodology/" class="text-primary hover:underline font-medium">Methodology & Limitations →</a>
-        <a href="/changelog/" class="text-primary hover:underline font-medium">Changelog →</a>
+        <a href="/methodology/" class="text-primary hover:underline font-medium">{c.trustStripMethodology}</a>
+        <a href="/changelog/" class="text-primary hover:underline font-medium">{c.trustStripChangelog}</a>
       </div>
     </div>
 
@@ -491,11 +539,11 @@ const c = (homeContent as any)[lang] || homeContent.en;
             </div>
             <div class="flex justify-between py-1 border-b border-hairline/60">
               <span class="text-mute">{c.step1}</span>
-              <span class="font-mono font-semibold text-ink">Code K</span>
+              <span class="font-mono font-semibold text-ink">{c.codeKLabel}</span>
             </div>
             <div class="flex justify-between py-1 border-b border-hairline/60">
               <span class="text-mute">{c.step2}</span>
-              <span class="font-mono font-semibold text-ink">Code K</span>
+              <span class="font-mono font-semibold text-ink">{c.codeKLabel}</span>
             </div>
             <div class="flex justify-between py-1 border-b border-hairline/60">
               <span class="text-mute">{c.step3}</span>
@@ -523,9 +571,9 @@ const c = (homeContent as any)[lang] || homeContent.en;
         <div class="lg:col-span-6 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-semibold text-ink">{c.tableTitle}</h3>
-            <span class="text-xs font-mono text-mute">BSL 291–310 mm</span>
+            <span class="text-xs font-mono text-mute">{c.bslRangeShort}</span>
           </div>
-          <div class="overflow-x-auto rounded-xl border border-hairline bg-parchment">
+          <div class="overflow-x-auto rounded-xl border border-hairline bg-parchment" tabindex="0">
             <table class="w-full text-xs text-left">
               <thead class="bg-input/70 border-b border-hairline text-mute font-mono">
                 <tr>
@@ -549,7 +597,7 @@ const c = (homeContent as any)[lang] || homeContent.en;
           </div>
           <div class="flex items-center justify-between text-[11px] text-mute">
             <span>{c.exploreMore}</span>
-            <a href="/din-chart/" class="text-primary hover:underline font-medium">{c.fullMatrixLink}</a>
+            <a href={getRouteFromUrl(new URL('/din-chart/', siteUrl), lang)} class="text-primary hover:underline font-medium">{c.fullMatrixLink}</a>
           </div>
         </div>
       </div>
@@ -576,7 +624,7 @@ const c = (homeContent as any)[lang] || homeContent.en;
             {c.indiaDesc}
           </p>
           <div class="flex flex-wrap gap-2 pt-1 text-xs">
-            <a href="/india-ski-trip-calculator/" class="px-4 py-2 rounded-full bg-primary text-white font-semibold hover:opacity-90 transition-all shadow-sm">
+            <a href="/india-ski-trip-calculator/" class="px-4 py-2 rounded-full bg-primary text-canvas font-semibold hover:opacity-90 transition-all shadow-sm">
               {c.indiaBtnCalc}
             </a>
             <a href="/gulmarg-gondola-ski-pass-calculator/" class="px-4 py-2 rounded-full border border-hairline bg-parchment text-ink font-medium hover:border-primary/40 transition-all">
@@ -614,7 +662,7 @@ const c = (homeContent as any)[lang] || homeContent.en;
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-4">
     <div class="flex items-center gap-4 mb-12">
       <div class="h-px flex-1 bg-hairline"></div>
-      <h2 class="text-[11px] font-mono font-semibold text-mute uppercase tracking-widest px-3">System Architecture & Standards</h2>
+      <h2 class="text-[11px] font-mono font-semibold text-mute uppercase tracking-widest px-3">{c.dividerArchitecture}</h2>
       <div class="h-px flex-1 bg-hairline"></div>
     </div>
 
@@ -640,7 +688,7 @@ const c = (homeContent as any)[lang] || homeContent.en;
   ══════════════════════════════════════════════ -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-hairline">
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="text-[11px] uppercase tracking-widest font-semibold text-mute mb-3 block font-mono">Methodology</span>
+      <span class="text-[11px] uppercase tracking-widest font-semibold text-mute mb-3 block font-mono">{c.dividerMethodology}</span>
       <h2 class="text-3xl sm:text-4xl font-bold text-ink tracking-tight">{c.methodologyH2}</h2>
       <p class="text-mute mt-4 text-sm sm:text-base">{c.methodologyDesc}</p>
     </div>
@@ -804,7 +852,7 @@ const c = (homeContent as any)[lang] || homeContent.en;
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-hairline">
     <div class="flex items-center gap-4 mb-12">
       <div class="h-px flex-1 bg-hairline"></div>
-      <span class="text-[11px] font-mono font-semibold text-mute uppercase tracking-widest px-3">FAQ</span>
+      <span class="text-[11px] font-mono font-semibold text-mute uppercase tracking-widest px-3">{c.dividerFaq}</span>
       <div class="h-px flex-1 bg-hairline"></div>
     </div>
     <FaqSection lang={lang} />

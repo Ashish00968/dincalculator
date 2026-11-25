@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSeoMetadata } from '../utils/seo';
+import { BootBindingCompatibility } from '../components/calculator/BootBindingCompatibility';
 
 const seo = getSeoMetadata('/gripwalk-vs-alpine-vs-wtr/', 'en');
 ---
@@ -53,6 +54,11 @@ const seo = getSeoMetadata('/gripwalk-vs-alpine-vs-wtr/', 'en');
       <p class="text-sm leading-relaxed text-ink">
         <strong>GripWalk boots (ISO 23223) CANNOT be safely used in traditional non-GripWalk alpine bindings.</strong> GripWalk boots feature rockered rubber soles that jam tightly inside standard alpine toe cups, preventing proper release and dramatically increasing injury risk. However, GripWalk bindings are backward-compatible and safely accept traditional flat Alpine boots (ISO 5355). Always check for matching certification logos on both boot and binding.
       </p>
+    </div>
+
+    {/* Interactive Sole Compatibility Tool */}
+    <div class="mb-14">
+      <BootBindingCompatibility client:load />
     </div>
 
     {/* Main Content */}

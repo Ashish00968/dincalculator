@@ -25,13 +25,13 @@ export function ThemeToggle() {
 
   if (!mounted) {
     // Avoid hydration mismatch by rendering a placeholder
-    return <div className="w-9 h-9 rounded-full bg-ink border border-hairline opacity-50" />;
+    return <div className="theme-toggle w-9 h-9 rounded-full bg-input border border-hairline opacity-50" />;
   }
 
   return (
     <button
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink border border-hairline text-mute hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="theme-toggle relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-input border border-hairline text-ink hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
     >
       {/* Sun icon (shows in dark mode) */}

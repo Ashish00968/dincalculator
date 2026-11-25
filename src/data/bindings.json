@@ -4,42 +4,62 @@
     "model": "Griffon 13 ID",
     "dinMin": 4.0,
     "dinMax": 13.0,
+    "soleCompatibility": ["alpine", "gripwalk", "touring"],
+    "bindingStandard": "mnc_id",
+    "afdType": "Adjustable Sole.ID AFD",
+    "guideUrl": "/bindings/marker-squire-11/",
     "sourceUrl": "https://markerbindings.com/en-us/p/griffon-13-id",
     "verifiedDate": "2026-09-28",
-    "notes": "All-mountain freeride binding compatible with Alpine and GripWalk boots."
+    "notes": "All-mountain freeride binding compatible with Alpine, GripWalk, and ISO 9523 touring soles via Sole.ID."
   },
   {
     "brand": "Marker",
     "model": "Squire 11",
     "dinMin": 3.0,
     "dinMax": 11.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Gliding AFD (GW)",
+    "guideUrl": "/bindings/marker-squire-11/",
     "sourceUrl": "https://markerbindings.com/en-us/p/squire-11",
     "verifiedDate": "2026-09-28",
-    "notes": "Lightweight intermediate binding."
+    "notes": "Lightweight intermediate binding with Triple Pivot Light toe and Hollow Linkage heel."
   },
   {
     "brand": "Marker",
     "model": "Jester 16 ID",
     "dinMin": 6.0,
     "dinMax": 16.0,
+    "soleCompatibility": ["alpine", "gripwalk", "touring"],
+    "bindingStandard": "mnc_id",
+    "afdType": "Adjustable Sole.ID AFD",
+    "guideUrl": "/bindings/marker-squire-11/",
     "sourceUrl": "https://markerbindings.com/en-us/p/jester-16-id",
     "verifiedDate": "2026-09-28",
-    "notes": "Expert freeride binding for heavy and aggressive skiers."
+    "notes": "Expert freeride binding for heavy and aggressive skiers with Sole.ID compatibility."
   },
   {
     "brand": "Look",
     "model": "Pivot 12 GW",
     "dinMin": 4.0,
     "dinMax": 12.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Self-adjusting GW AFD",
+    "guideUrl": "/bindings/look-pivot/",
     "sourceUrl": "https://www.look-bindings.com/en-us/product/pivot-12-gw",
     "verifiedDate": "2026-09-28",
-    "notes": "Turntable heel design offering 7 points of contact."
+    "notes": "Turntable heel design offering 7 points of contact and 28 mm elastic travel."
   },
   {
     "brand": "Look",
     "model": "Pivot 14 GW",
     "dinMin": 5.0,
     "dinMax": 14.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Self-adjusting GW AFD",
+    "guideUrl": "/bindings/look-pivot/",
     "sourceUrl": "https://www.look-bindings.com/en-us/product/pivot-14-gw",
     "verifiedDate": "2026-09-28",
     "notes": "Classic turntable heel with high elastic travel."
@@ -49,15 +69,23 @@
     "model": "Pivot 15 GW",
     "dinMin": 6.0,
     "dinMax": 15.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Self-adjusting GW AFD",
+    "guideUrl": "/bindings/look-pivot/",
     "sourceUrl": "https://www.look-bindings.com/en-us/product/pivot-15-gw",
     "verifiedDate": "2026-09-28",
-    "notes": "All-metal toe piece for demanding freeriders."
+    "notes": "All-metal Race toe piece for demanding freeriders."
   },
   {
     "brand": "Look",
     "model": "SPX 12 GW",
     "dinMin": 3.5,
     "dinMax": 12.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Self-adjusting GW AFD",
+    "guideUrl": "/bindings/look-pivot/",
     "sourceUrl": "https://www.look-bindings.com/en-us/product/spx-12-gw",
     "verifiedDate": "2026-09-28",
     "notes": "High performance alpine step-in binding."
@@ -67,24 +95,36 @@
     "model": "STH2 WTR 13",
     "dinMin": 5.0,
     "dinMax": 13.0,
+    "soleCompatibility": ["alpine", "wtr"],
+    "bindingStandard": "mnc_id",
+    "afdType": "Manual Height-Adjustable AFD",
+    "guideUrl": "/bindings/salomon-strive-warden/",
     "sourceUrl": "https://www.salomon.com",
     "verifiedDate": "2026-09-28",
-    "notes": "Driver toe piece with progressive transfer pads."
+    "notes": "Driver toe piece with progressive transfer pads (Alpine & WTR)."
   },
   {
     "brand": "Salomon",
     "model": "Strive 14 GW",
     "dinMin": 5.0,
     "dinMax": 14.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Sliding GW AFD",
+    "guideUrl": "/bindings/salomon-strive-warden/",
     "sourceUrl": "https://www.salomon.com/en-us/shop/product/strive-14-gw",
     "verifiedDate": "2026-09-28",
-    "notes": "Low center of gravity LD toe with GripWalk compatibility."
+    "notes": "Low center of gravity LDN toe with GripWalk compatibility."
   },
   {
     "brand": "Salomon",
     "model": "Strive 12 GW",
     "dinMin": 3.5,
     "dinMax": 12.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Sliding GW AFD",
+    "guideUrl": "/bindings/salomon-strive-warden/",
     "sourceUrl": "https://www.salomon.com/en-us/shop/product/strive-12-gw",
     "verifiedDate": "2026-09-28",
     "notes": "Lightweight all-mountain binding."
@@ -94,15 +134,23 @@
     "model": "Warden MNC 11",
     "dinMin": 3.5,
     "dinMax": 11.0,
+    "soleCompatibility": ["alpine", "gripwalk", "wtr", "touring"],
+    "bindingStandard": "mnc_id",
+    "afdType": "Adjustable Height MNC AFD",
+    "guideUrl": "/bindings/salomon-strive-warden/",
     "sourceUrl": "https://www.salomon.com/en-us/shop/product/warden-mnc-11",
     "verifiedDate": "2026-09-28",
-    "notes": "Multi-norm compatible (MNC) with touring, GripWalk, and alpine soles."
+    "notes": "Multi-norm compatible (MNC) with touring, GripWalk, WTR, and alpine soles."
   },
   {
     "brand": "Atomic",
     "model": "Strive 14 GW",
     "dinMin": 5.0,
     "dinMax": 14.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Sliding GW AFD",
+    "guideUrl": "/bindings/salomon-strive-warden/",
     "sourceUrl": "https://www.atomic.com/en-us/shop/product/strive-14-gw",
     "verifiedDate": "2026-09-28",
     "notes": "Low-profile chassis with automatic wing adjustment."
@@ -112,15 +160,23 @@
     "model": "Warden 11 MNC",
     "dinMin": 3.5,
     "dinMax": 11.0,
+    "soleCompatibility": ["alpine", "gripwalk", "wtr", "touring"],
+    "bindingStandard": "mnc_id",
+    "afdType": "Adjustable Height MNC AFD",
+    "guideUrl": "/bindings/salomon-strive-warden/",
     "sourceUrl": "https://www.atomic.com/en-us/shop/product/warden-11-mnc",
     "verifiedDate": "2026-09-28",
-    "notes": "MNC boot compatibility."
+    "notes": "MNC boot compatibility across Alpine, GripWalk, WTR, and ISO 9523."
   },
   {
     "brand": "Tyrolia",
     "model": "Attack 14 GW",
     "dinMin": 4.0,
     "dinMax": 14.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Mechanical FR PRO3 AFD",
+    "guideUrl": "/bindings/tyrolia-attack/",
     "sourceUrl": "https://www.tyrolia.com/en_US/attack-14-gw.html",
     "verifiedDate": "2026-09-28",
     "notes": "FR PRO3 toe with mechanical anti-friction slider."
@@ -130,6 +186,10 @@
     "model": "Attack 11 GW",
     "dinMin": 3.0,
     "dinMax": 11.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Mechanical FR PRO3 AFD",
+    "guideUrl": "/bindings/tyrolia-attack/",
     "sourceUrl": "https://www.tyrolia.com/en_US/attack-11-gw.html",
     "verifiedDate": "2026-09-28",
     "notes": "Lightweight all-mountain and freestyle binding."
@@ -139,6 +199,10 @@
     "model": "Attack 17 GW",
     "dinMin": 6.0,
     "dinMax": 17.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "gripwalk",
+    "afdType": "Mechanical FR PRO3 AFD",
+    "guideUrl": "/bindings/tyrolia-attack/",
     "sourceUrl": "https://www.tyrolia.com/en_US/attack-17-gw.html",
     "verifiedDate": "2026-09-28",
     "notes": "Race and high-retention freeride binding."
@@ -148,6 +212,10 @@
     "model": "Free 7 (Junior)",
     "dinMin": 2.0,
     "dinMax": 7.0,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "junior_c",
+    "afdType": "Junior Biotech / GW-C AFD",
+    "guideUrl": "/how-to-adjust-ski-bindings/",
     "sourceUrl": "https://markerbindings.com/en-us/p/free-7",
     "verifiedDate": "2026-09-28",
     "notes": "Junior all-mountain binding with Quick-Heel."
@@ -157,6 +225,10 @@
     "model": "4.5 (Kids)",
     "dinMin": 0.75,
     "dinMax": 4.5,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "junior_c",
+    "afdType": "Junior Biotech / GW-C AFD",
+    "guideUrl": "/how-to-adjust-ski-bindings/",
     "sourceUrl": "https://markerbindings.com/en-us/p/4-5",
     "verifiedDate": "2026-09-28",
     "notes": "Children's safety binding with biotech toe release."
@@ -166,6 +238,10 @@
     "model": "Team 4 (Kids)",
     "dinMin": 0.75,
     "dinMax": 4.5,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "junior_c",
+    "afdType": "Junior GW-C AFD",
+    "guideUrl": "/how-to-adjust-ski-bindings/",
     "sourceUrl": "https://www.look-bindings.com/en-us/product/team-4-gw",
     "verifiedDate": "2026-09-28",
     "notes": "Junior lightweight binding compatible with GripWalk Junior."
@@ -175,6 +251,10 @@
     "model": "L6 (Junior)",
     "dinMin": 2.0,
     "dinMax": 5.5,
+    "soleCompatibility": ["alpine", "gripwalk"],
+    "bindingStandard": "junior_c",
+    "afdType": "Automatic Junior GW-C AFD",
+    "guideUrl": "/how-to-adjust-ski-bindings/",
     "sourceUrl": "https://www.salomon.com",
     "verifiedDate": "2026-09-28",
     "notes": "Junior binding with automatic toe height adjustment."

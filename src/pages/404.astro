@@ -5,7 +5,7 @@ const pageTitle = "Page Not Found | DIN Calculator Pro";
 const pageDescription = "The page you're looking for doesn't exist. Navigate back to the DIN Calculator Pro ski binding calculator.";
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription}>
+<BaseLayout title={pageTitle} description={pageDescription} noCanonical={true}>
   <section class="relative overflow-hidden min-h-[70vh] flex items-center">
     <!-- Grid background -->
     <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]" style="background-image: linear-gradient(var(--theme-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--theme-hairline) 1px, transparent 1px); background-size: 48px 48px;"></div>
@@ -32,7 +32,7 @@ const pageDescription = "The page you're looking for doesn't exist. Navigate bac
 
       <!-- Actions -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-semibold text-sm transition-all hover:opacity-90 hover:scale-[1.02] shadow-lg" style="box-shadow: 0 4px 24px -4px color-mix(in srgb, var(--theme-primary) 50%, transparent);">
+        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-canvas font-semibold text-sm transition-all hover:opacity-90 hover:scale-[1.02] shadow-lg" style="box-shadow: 0 4px 24px -4px color-mix(in srgb, var(--theme-primary) 50%, transparent);">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
           Back to Calculator
         </a>

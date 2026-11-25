@@ -1,8 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSeoMetadata } from '../utils/seo';
+import { calculateDin, SKIER_CODE_BRACKETS } from '../engine/din-engine';
 
 const seo = getSeoMetadata('/din-setting-by-weight/', 'en');
+
+const representativeInputs = [
+  { codeIndex: 7, weightKg: 45, heightCm: 145 },
+  { codeIndex: 8, weightKg: 53, heightCm: 153 },
+  { codeIndex: 9, weightKg: 62, heightCm: 162 },
+  { codeIndex: 10, weightKg: 73, heightCm: 172 },
+  { codeIndex: 11, weightKg: 85, heightCm: 185 },
+  { codeIndex: 12, weightKg: 100, heightCm: 196 },
+];
+
+const weightRows = representativeInputs.map((item) => {
+  const bracket = SKIER_CODE_BRACKETS[item.codeIndex];
+  const type1 = calculateDin({ weightKg: item.weightKg, heightCm: item.heightCm, age: 30, skierType: 'I', bslMm: 305 }).din.toFixed(2);
+  const type2 = calculateDin({ weightKg: item.weightKg, heightCm: item.heightCm, age: 30, skierType: 'II', bslMm: 305 }).din.toFixed(2);
+  const type3 = calculateDin({ weightKg: item.weightKg, heightCm: item.heightCm, age: 30, skierType: 'III', bslMm: 305 }).din.toFixed(2);
+  return {
+    code: bracket.code,
+    bracketLabel: `${bracket.weightKg} kg (${bracket.weightLbs} lbs)`,
+    repKg: item.weightKg,
+    type1,
+    type2,
+    type3,
+  };
+});
 ---
 
 <BaseLayout
@@ -65,7 +90,7 @@ const seo = getSeoMetadata('/din-setting-by-weight/', 'en');
           Estimated DIN Range by Body Weight (Adults Age 10–49)
         </h2>
         <p class="text-sm text-mute leading-relaxed">
-          The table below illustrates representative DIN values computed by our ISO 11088:2023 engine across adult weight categories for standard boot sole lengths (290 mm to 310 mm):
+          The table below illustrates representative DIN values computed by our ISO 11088:2023 engine across adult weight categories for standard boot sole lengths (291 mm to 310 mm):
         </p>
 
         <div class="overflow-x-auto rounded-xl border border-hairline bg-canvas shadow-sm">
@@ -81,67 +106,21 @@ const seo = getSeoMetadata('/din-setting-by-weight/', 'en');
               </tr>
             </thead>
             <tbody class="divide-y divide-hairline">
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-ink">42–48 kg (92–107 lbs)</td>
-                <td class="p-3 text-mute">Code H</td>
-                <td class="p-3 font-bold text-ink">3.00</td>
-                <td class="p-3 font-bold text-primary">3.50</td>
-                <td class="p-3 font-bold text-ink">4.50</td>
-                <td class="p-3"><a href="/#w=45&u=metric" class="text-primary underline">Calculate 45 kg</a></td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-ink">49–57 kg (108–125 lbs)</td>
-                <td class="p-3 text-mute">Code I</td>
-                <td class="p-3 font-bold text-ink">3.50</td>
-                <td class="p-3 font-bold text-primary">4.50</td>
-                <td class="p-3 font-bold text-ink">5.50</td>
-                <td class="p-3"><a href="/#w=53&u=metric" class="text-primary underline">Calculate 53 kg</a></td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-ink">58–66 kg (126–147 lbs)</td>
-                <td class="p-3 text-mute">Code J</td>
-                <td class="p-3 font-bold text-ink">4.50</td>
-                <td class="p-3 font-bold text-primary">5.50</td>
-                <td class="p-3 font-bold text-ink">6.50</td>
-                <td class="p-3"><a href="/#w=62&u=metric" class="text-primary underline">Calculate 62 kg</a></td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-ink">67–78 kg (148–174 lbs)</td>
-                <td class="p-3 text-mute">Code K</td>
-                <td class="p-3 font-bold text-ink">5.50</td>
-                <td class="p-3 font-bold text-primary">6.50</td>
-                <td class="p-3 font-bold text-ink">7.50</td>
-                <td class="p-3"><a href="/#w=73&u=metric" class="text-primary underline">Calculate 73 kg</a></td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-ink">79–94 kg (175–209 lbs)</td>
-                <td class="p-3 text-mute">Code L</td>
-                <td class="p-3 font-bold text-ink">6.50</td>
-                <td class="p-3 font-bold text-primary">7.50</td>
-                <td class="p-3 font-bold text-ink">9.00</td>
-                <td class="p-3"><a href="/#w=85&u=metric" class="text-primary underline">Calculate 85 kg</a></td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-ink">95–107 kg (210–236 lbs)</td>
-                <td class="p-3 text-mute">Code M</td>
-                <td class="p-3 font-bold text-ink">7.50</td>
-                <td class="p-3 font-bold text-primary">8.50</td>
-                <td class="p-3 font-bold text-ink">10.00</td>
-                <td class="p-3"><a href="/#w=100&u=metric" class="text-primary underline">Calculate 100 kg</a></td>
-              </tr>
-              <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-ink">&gt; 107 kg (&gt; 236 lbs)</td>
-                <td class="p-3 text-mute">Code N / O</td>
-                <td class="p-3 font-bold text-ink">8.50</td>
-                <td class="p-3 font-bold text-primary">10.00</td>
-                <td class="p-3 font-bold text-ink">11.50+</td>
-                <td class="p-3"><a href="/#w=112&u=metric" class="text-primary underline">Calculate 112 kg</a></td>
-              </tr>
+              {weightRows.map((row) => (
+                <tr class="hover:bg-parchment/50">
+                  <td class="p-3 font-bold text-ink">{row.bracketLabel}</td>
+                  <td class="p-3 text-mute">Code {row.code}</td>
+                  <td class="p-3 font-bold text-ink">{row.type1}</td>
+                  <td class="p-3 font-bold text-primary">{row.type2}</td>
+                  <td class="p-3 font-bold text-ink">{row.type3}</td>
+                  <td class="p-3"><a href={`/#w=${row.repKg}&u=metric`} class="text-primary underline">Calculate {row.repKg} kg</a></td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
         <p class="text-xs text-mute italic">
-          *Values calculated based on standard 305 mm BSL. If your boot is shorter (e.g. 275 mm), DIN increases by ~0.5 to 1.0; if longer (e.g. 335 mm), DIN decreases by ~0.5 to 1.0.
+          *Values calculated for representative adults aged 10–49 at 305 mm BSL (matching height/weight brackets). ISO 11088:2023 weight brackets cap at Code M (≥ 95 kg / ≥ 210 lbs); Codes N–P are reached via Type II/III/III+ ability modifiers rather than a separate weight row above 107 kg. If your boot is shorter (e.g. 275 mm), DIN increases by ~0.5 to 1.0; if longer (e.g. 335 mm), DIN decreases by ~0.5 to 1.0.
         </p>
       </section>
 

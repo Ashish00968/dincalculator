@@ -15,20 +15,27 @@ import CalculatorApp from '../components/calculator/CalculatorApp';
     <meta name="theme-color" content="#090A0C" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
 
-    <!-- Inline Theme Script to avoid FOUC & support ?theme= parameter -->
+    <!-- Inline Theme & Lang Script to avoid FOUC & support ?theme= / ?lang= parameters -->
     <script is:inline>
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryLang = urlParams.get('lang');
+      if (queryLang === 'en' || queryLang === 'de' || queryLang === 'fr' || queryLang === 'it') {
+        document.documentElement.lang = queryLang;
+      }
+
       const theme = (() => {
-        const urlParams = new URLSearchParams(window.location.search);
-        const queryTheme = urlParams.get('theme');
-        if (queryTheme === 'light' || queryTheme === 'dark') {
-          return queryTheme;
-        }
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
-        }
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
+        try {
+          const queryTheme = urlParams.get('theme');
+          if (queryTheme === 'light' || queryTheme === 'dark') {
+            return queryTheme;
+          }
+          if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+            return localStorage.getItem('theme');
+          }
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
+          }
+        } catch (e) {}
         return 'light';
       })();
       if (theme === 'light') {
@@ -39,35 +46,51 @@ import CalculatorApp from '../components/calculator/CalculatorApp';
     </script>
   </head>
   <body class="bg-canvas text-ink p-4 sm:p-6 antialiased">
-    <main id="embed-container" class="max-w-4xl mx-auto space-y-4">
+    <main id="embed-container" class="max-w-5xl mx-auto space-y-3">
       <div class="flex items-center justify-between pb-3 border-b border-hairline">
         <a href="https://dincalculatorpro.com/" target="_blank" rel="noopener" class="flex items-center gap-2 group">
-          <img src="/logo-icon.webp" alt="" aria-hidden="true" width="24" height="24" class="rounded-md" />
+          <img src="/logo-icon.webp" alt="DIN Calculator Pro logo" width="24" height="24" class="rounded-md" />
           <h1 class="text-xs font-bold text-ink group-hover:text-primary transition-colors">DIN Calculator Pro</h1>
         </a>
-        <a 
-          href="https://dincalculatorpro.com/" 
-          target="_blank" 
-          rel="noopener" 
+        <a
+          href="https://dincalculatorpro.com/"
+          target="_blank"
+          rel="noopener"
           class="text-[11px] font-medium text-primary hover:underline"
         >
           Powered by DIN Calculator Pro ↗
         </a>
       </div>
 
-      <CalculatorApp client:load lang="en" />
+      <CalculatorApp client:load lang="en" isEmbed={true} defaultCompact={true} />
     </main>
 
-    <!-- Auto-resize postMessage communicator -->
+    <!-- Auto-resize postMessage communicator (Interface Contract #4: din-calc-resize) -->
     <script is:inline>
-      function notifyHeight() {
-        const height = document.documentElement.scrollHeight;
-        window.parent.postMessage({ type: 'din-calculator-resize', height }, '*');
+      let lastHeight = 0;
+      function notifyHeight(force) {
+        var container = document.getElementById('embed-container');
+        var height = Math.ceil(container ? container.getBoundingClientRect().height + 32 : document.body.scrollHeight);
+        if (height > 0 && (force || height !== lastHeight)) {
+          lastHeight = height;
+          window.parent.postMessage({ type: 'din-calc-resize', height: height }, '*');
+        }
       }
-      window.addEventListener('load', notifyHeight);
-      window.addEventListener('resize', notifyHeight);
-      const observer = new ResizeObserver(notifyHeight);
-      observer.observe(document.body);
+      window.addEventListener('DOMContentLoaded', function() { notifyHeight(true); });
+      window.addEventListener('load', function() { notifyHeight(true); });
+      window.addEventListener('resize', function() { notifyHeight(false); });
+      setTimeout(function() { notifyHeight(true); }, 250);
+      setTimeout(function() { notifyHeight(true); }, 750);
+      if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(function() { notifyHeight(false); });
+        resizeObserver.observe(document.body);
+        const container = document.getElementById('embed-container');
+        if (container) resizeObserver.observe(container);
+      }
+      if (typeof MutationObserver !== 'undefined') {
+        const mutationObserver = new MutationObserver(function() { notifyHeight(false); });
+        mutationObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
+      }
     </script>
   </body>
 </html>
