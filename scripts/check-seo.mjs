@@ -122,14 +122,40 @@ for (const file of htmlFiles) {
   });
 }
 
-// Read sitemap if present
+// Read every sitemap listed by the generated sitemap index.
 const sitemapUrls = new Set();
-const sitemapPath = path.join(DIST_DIR, 'sitemap-0.xml');
-if (fs.existsSync(sitemapPath)) {
-  const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
-  const locMatches = [...sitemapContent.matchAll(/<loc>([^<]+)<\/loc>/gi)];
-  for (const m of locMatches) {
-    sitemapUrls.add(m[1].trim());
+const indexPath = path.join(DIST_DIR, 'sitemap-index.xml');
+const locs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m => m[1].trim());
+if (!fs.existsSync(indexPath)) {
+  failures.push({ route: '/sitemap-index.xml', issues: ['Missing sitemap index'] });
+} else {
+  const children = locs(fs.readFileSync(indexPath, 'utf8'));
+  if (!children.length) failures.push({ route: '/sitemap-index.xml', issues: ['Empty sitemap index'] });
+  for (const child of children) {
+    try {
+      const url = new URL(child);
+      if (url.origin !== BASE_DOMAIN || !/^\/sitemap-\d+\.xml$/.test(url.pathname) || url.search || url.hash) throw new Error('Unexpected sitemap URL');
+      const xml = fs.readFileSync(path.join(DIST_DIR, url.pathname.slice(1)), 'utf8');
+      for (const loc of locs(xml)) sitemapUrls.add(loc);
+    } catch (error) {
+      failures.push({ route: '/sitemap-index.xml', issues: [`${child}: ${error.message}`] });
+    }
+  }
+}
+for (const loc of sitemapUrls) {
+  try {
+    const url = new URL(loc);
+    const page = pageData.get(url.pathname);
+    if (url.origin !== BASE_DOMAIN || url.search || url.hash || !page || page.isErrorPage || page.hasNoindex || page.canonical !== loc) {
+      failures.push({ route: loc, issues: ['Sitemap URL is not an existing, indexable, self-canonical page'] });
+    }
+  } catch {
+    failures.push({ route: loc, issues: ['Malformed sitemap URL'] });
+  }
+}
+for (const [route, data] of pageData) {
+  if (!data.isErrorPage && !data.hasNoindex && !sitemapUrls.has(BASE_DOMAIN + route)) {
+    failures.push({ route, issues: ['Indexable page missing from sitemap'] });
   }
 }
 
@@ -188,6 +214,21 @@ for (const [route, data] of pageData.entries()) {
   if (badLinks.length > 0) {
     const sample = badLinks.slice(0, 3).join(', ');
     issues.push(`Internal links without trailing slash (${badLinks.length}): ${sample}`);
+  }
+
+  // Check internal page targets, including absolute same-origin links.
+  for (const href of new Set(data.internalLinks)) {
+    try {
+      const target = new URL(href, BASE_DOMAIN + route);
+      if (target.origin !== BASE_DOMAIN) continue;
+      if (!pageData.has(target.pathname)) {
+        issues.push(`Internal link points to missing or noncanonical route: ${href}`);
+      } else if (pageData.get(target.pathname).isErrorPage) {
+        issues.push(`Internal link points to an error document: ${href}`);
+      }
+    } catch {
+      issues.push(`Malformed internal link: ${href}`);
+    }
   }
 
   // Check 7: Reciprocal hreflang
