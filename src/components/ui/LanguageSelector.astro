@@ -4,6 +4,10 @@ import { INDEXABLE_LOCALES } from '../../i18n/config';
 import { getLangFromUrl, getRouteFromUrl } from '../../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
+// Error documents have no translated equivalent; link to the locale home instead.
+const targetUrl = /^\/(?:404|500)(?:\.html)?\/?$/.test(Astro.url.pathname)
+  ? new URL('/', Astro.url)
+  : Astro.url;
 ---
 
 <div class="relative" id="lang-selector">
@@ -30,7 +34,7 @@ const lang = getLangFromUrl(Astro.url);
         const isTier1 = INDEXABLE_LOCALES.includes(code as typeof INDEXABLE_LOCALES[number]);
         return (
           <a
-            href={getRouteFromUrl(Astro.url, code as keyof typeof languages)}
+            href={getRouteFromUrl(targetUrl, code as keyof typeof languages)}
             rel={isTier1 ? undefined : 'nofollow'}
             class={`block px-3 py-2 text-sm rounded-lg transition-colors ${
               lang === code

@@ -1,6 +1,5 @@
-# Domain canonicalization: redirect www to non-www
-https://www.dincalculatorpro.com/*  https://dincalculatorpro.com/:splat  301
-http://www.dincalculatorpro.com/*   https://dincalculatorpro.com/:splat  301
+# Hostname canonicalization (www -> apex) belongs in Cloudflare Redirect Rules.
+# Pages _redirects supports path sources only; do not add absolute source URLs.
 
 # Sitemap canonical redirect
 /sitemap.xml   /sitemap-index.xml   301
@@ -31,5 +30,5 @@ http://www.dincalculatorpro.com/*   https://dincalculatorpro.com/:splat  301
 /fi/iso-11088-chart       /fi/din-chart/        301
 /fi/iso-11088-chart/      /fi/din-chart/        301
 
-# Fallback 404
-/*   /404.html   404
+# Cloudflare Pages serves the generated /404.html for unknown paths automatically.
+# A catch-all 404 rewrite is unsupported and must not be configured here.
