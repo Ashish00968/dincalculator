@@ -665,21 +665,21 @@ test.describe('Tier 2 — Boundary Value Analysis, Edge Cases & Error Handling (
     }
   });
 
-  test('T2-F6-5: Every standalone /blog/*/ article emits datePublished in Article JSON-LD and breadcrumbs', async ({ page }) => {
+  test('T2-F6-5: Every blog article emits a publication date and breadcrumb JSON-LD', async ({ page }) => {
     await preDismissConsent(page);
     await page.goto('/blog/');
     const blogHrefs = await page
-      .locator('main a[href^="/blog/"]')
+      .locator('main a[href^="/blog/"], main a[href^="/fr/blog/"]')
       .evaluateAll((els) =>
         Array.from(new Set(els.map((e) => e.getAttribute('href') || '')))
-          .filter((href) => href !== '/blog/' && href.startsWith('/blog/'))
+          .filter((href) => href !== '/blog/')
       );
-    expect(blogHrefs.length).toBeGreaterThanOrEqual(4);
+    expect(blogHrefs.length).toBeGreaterThanOrEqual(9);
 
     for (const href of blogHrefs) {
       await page.goto(href);
       const nodes = await parseJsonLdNodes(page);
-      const article = nodes.find((n) => n['@type'] === 'Article');
+      const article = nodes.find((n) => n['@type'] === 'Article' || n['@type'] === 'BlogPosting');
       expect(article, `Missing Article JSON-LD on ${href}`).toBeTruthy();
       expect(typeof article?.datePublished).toBe('string');
       expect(nodes.some((n) => n['@type'] === 'BreadcrumbList')).toBe(true);
