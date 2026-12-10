@@ -636,6 +636,11 @@ const c = (homeContent as any)[lang] || homeContent.en;
             <a href="/snowboarding-in-india-guide-costs/" class="px-4 py-2 rounded-full border border-hairline bg-parchment text-ink font-medium hover:border-primary/40 transition-all">
               {c.indiaBtnSnowboard}
             </a>
+            {lang === 'en' && (
+              <a href="/blog/skiing-indian-himalayas/" class="px-4 py-2 rounded-full border border-hairline bg-parchment text-ink font-medium hover:border-primary/40 transition-all">
+                Indian Himalayas ski guide
+              </a>
+            )}
           </div>
         </div>
 
@@ -655,6 +660,14 @@ const c = (homeContent as any)[lang] || homeContent.en;
       </div>
     </div>
   </section>
+
+  {lang === 'fr' && (
+    <p class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <a href="/fr/blog/premier-sejour-ski-alpes/" class="text-primary text-sm font-semibold underline underline-offset-2">
+        Préparer un premier séjour au ski dans les Alpes françaises
+      </a>
+    </p>
+  )}
 
   <!-- ══════════════════════════════════════════════
        FEATURE PILLARS — 3-up grid

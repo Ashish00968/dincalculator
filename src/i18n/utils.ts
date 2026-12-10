@@ -38,10 +38,10 @@ export function getRouteFromUrl(url: URL, lang: keyof typeof ui) {
   const cleanPath = pathParts.join('/');
 
   if (!MULTI_LANG_PATHS.has(cleanPath)) {
-    if (lang === defaultLang) {
-      return cleanPath ? `/${cleanPath}/` : '/';
+    if (lang === (currentLangFromUrl ?? defaultLang)) {
+      return `/${parts.join('/')}/`;
     }
-    return `/${lang}/`;
+    return lang === defaultLang ? '/' : `/${lang}/`;
   }
   
   if (lang === defaultLang) {

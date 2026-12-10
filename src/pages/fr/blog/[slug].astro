@@ -1,0 +1,14 @@
+---
+import SkiEditorialPage from '../../../components/pages/SkiEditorialPage.astro';
+import { skiEditorialArticles } from '../../../data/ski-editorial';
+
+export function getStaticPaths() {
+  return skiEditorialArticles
+    .filter((article) => article.language === 'fr')
+    .map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+const { article } = Astro.props;
+---
+
+<SkiEditorialPage article={article} />

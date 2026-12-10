@@ -173,19 +173,11 @@ test.describe('Tier 3 — Cross-Feature Pairwise Combinatorial Tests', () => {
     await page.goto('/blog/');
     await checkNoHorizontalOverflow(page);
 
-    const firstArticleHref = await page
-      .locator('main a[href^="/blog/"]')
-      .evaluateAll((els) =>
-        els
-          .map((e) => e.getAttribute('href') || '')
-          .find((h) => h !== '/blog/' && h.startsWith('/blog/'))
-      );
-    expect(firstArticleHref).toBeTruthy();
-
-    await page.goto(firstArticleHref!);
+    await page.getByRole('link', { name: 'Skiing in the Indian Himalayas: Where to Start' }).click();
+    await expect(page).toHaveURL(/\/blog\/skiing-indian-himalayas\/$/);
     await checkNoHorizontalOverflow(page);
     const articleNodes = await parseJsonLdNodes(page);
-    expect(articleNodes.some((n) => n['@type'] === 'Article')).toBe(true);
+    expect(articleNodes.some((n) => n['@type'] === 'BlogPosting')).toBe(true);
 
     await page.goto('/binding-adjustment-guides/');
     await checkNoHorizontalOverflow(page);
