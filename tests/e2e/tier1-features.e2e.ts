@@ -432,42 +432,61 @@ test.describe('Tier 1 — Core Feature Happy Paths & Contracts (F1–F7)', () =>
   // F6: Blog & Trust Pages (5 tests)
   // =========================================================================
 
-  test('T1-F6-1: /blog/ hub renders and links to 4 standalone /blog/*/ articles returning 200', async ({ page }) => {
+  test('T1-F6-1: /blog/ links to original and regional articles returning 200', async ({ page }) => {
     const res = await page.goto('/blog/');
     expect(res?.status()).toBe(200);
 
     const blogHrefs = await page
-      .locator('main a[href^="/blog/"]')
+      .locator('main a[href^="/blog/"], main a[href^="/fr/blog/"]')
       .evaluateAll((els) =>
         Array.from(new Set(els.map((e) => e.getAttribute('href') || '')))
-          .filter((href) => href !== '/blog/' && href.startsWith('/blog/'))
+          .filter((href) => href !== '/blog/')
       );
 
-    expect(blogHrefs.length).toBeGreaterThanOrEqual(4);
+    expect(blogHrefs).toEqual(expect.arrayContaining([
+      '/blog/skiing-indian-himalayas/',
+      '/blog/indian-ski-schools/',
+      '/blog/solang-valley-skiing/',
+      '/blog/first-ski-trip-us-canada/',
+      '/fr/blog/premier-sejour-ski-alpes/',
+    ]));
+    expect(blogHrefs.length).toBeGreaterThanOrEqual(9);
     for (const href of blogHrefs) {
       const articleRes = await page.request.get(href);
       expect(articleRes.status(), `Broken blog article link: ${href}`).toBe(200);
     }
   });
 
-  test('T1-F6-2: Standalone /blog/*/ articles render single H1, Article JSON-LD, and CTA links', async ({ page }) => {
+  test('T1-F6-2: Blog articles render single H1, article JSON-LD, and tool links', async ({ page }) => {
     await page.goto('/blog/');
     const blogHrefs = await page
-      .locator('main a[href^="/blog/"]')
+      .locator('main a[href^="/blog/"], main a[href^="/fr/blog/"]')
       .evaluateAll((els) =>
         Array.from(new Set(els.map((e) => e.getAttribute('href') || '')))
-          .filter((href) => href !== '/blog/' && href.startsWith('/blog/'))
+          .filter((href) => href !== '/blog/')
       );
 
-    expect(blogHrefs.length).toBeGreaterThanOrEqual(4);
-    for (const href of blogHrefs.slice(0, 4)) {
+    expect(blogHrefs.length).toBeGreaterThanOrEqual(9);
+    for (const href of blogHrefs) {
       const res = await page.goto(href);
       expect(res?.status()).toBe(200);
       await expect(page.locator('h1')).toHaveCount(1);
       const nodes = await parseJsonLdNodes(page);
-      expect(nodes.some((n) => n['@type'] === 'Article')).toBe(true);
-      await expect(page.locator('main a[href="/"], main a[href="/din-chart/"]').first()).toBeVisible();
+      expect(nodes.some((n) => n['@type'] === 'Article' || n['@type'] === 'BlogPosting')).toBe(true);
+      await expect(page.locator('main a[href="/"], main a[href="/fr/"], main a[href="/din-chart/"]').first()).toBeVisible();
     }
+  });
+
+  test('T1-F6: French ski guide links to French tools and fits a mobile viewport', async ({ page }) => {
+    const route = '/fr/blog/premier-sejour-ski-alpes/';
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(route);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.locator('main a[href="/fr/din-chart/"]')).toBeVisible();
+    await expect(page.locator('main a[href="/fr/bsl-guide/"]')).toBeVisible();
+    await expect(page.locator('#lang-selector-menu a[href="/"]')).toHaveCount(1);
+    await expect(page.locator(`#lang-selector-menu a[href="${route}"]`)).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   });
 
   test('T1-F6-3: /about/ & /contact/ render trust copy and submit contact form via mocked Web3Forms', async ({ page }) => {
