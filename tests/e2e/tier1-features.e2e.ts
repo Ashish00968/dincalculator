@@ -477,16 +477,18 @@ test.describe('Tier 1 — Core Feature Happy Paths & Contracts (F1–F7)', () =>
     }
   });
 
-  test('T1-F6: French ski guide links to French tools and fits a mobile viewport', async ({ page }) => {
+  test('T1-F6: Ski guide headings fit 320 px and the French guide links to French tools', async ({ page }) => {
     const route = '/fr/blog/premier-sejour-ski-alpes/';
-    await page.setViewportSize({ width: 375, height: 812 });
+    await page.setViewportSize({ width: 320, height: 812 });
+    await page.goto('/blog/skiing-indian-himalayas/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await page.goto(route);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.locator('main a[href="/fr/din-chart/"]')).toBeVisible();
     await expect(page.locator('main a[href="/fr/bsl-guide/"]')).toBeVisible();
     await expect(page.locator('#lang-selector-menu a[href="/"]')).toHaveCount(1);
     await expect(page.locator(`#lang-selector-menu a[href="${route}"]`)).toHaveCount(1);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
 
   test('T1-F6-3: /about/ & /contact/ render trust copy and submit contact form via mocked Web3Forms', async ({ page }) => {

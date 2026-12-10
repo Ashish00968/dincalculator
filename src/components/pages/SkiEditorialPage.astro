@@ -34,7 +34,7 @@ const schema = {
     </nav>
 
     <header class="space-y-4 mb-10">
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink">{article.title}</h1>
+      <h1 class="font-bold tracking-tight text-ink">{article.title}</h1>
       <p class="text-base sm:text-lg text-mute leading-relaxed">{article.description}</p>
       <p class="text-sm text-mute">
         DIN Calculator Pro <span aria-hidden="true">·</span> <time datetime={article.date}>{date}</time>
@@ -76,3 +76,10 @@ const schema = {
     </section>
   </article>
 </BaseLayout>
+
+<style>
+  h1 {
+    font-size: clamp(1.875rem, 6vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+</style>
