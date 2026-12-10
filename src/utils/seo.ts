@@ -27,8 +27,8 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
       description: 'Comprehensive technical ski binding and boot sole guides. Learn BSL measurement, skier classification, GripWalk compatibility, and torque safety standards.'
     },
     '/blog/': {
-      title: 'Ski Equipment & Industry Insights | DIN Pro Blog',
-      description: 'Technical insights, workshop testing teardowns, winter gear standards updates, and ski destination planning reports from the DIN Calculator Pro team.'
+      title: 'Ski Trip & Equipment Guides | DIN Calculator Pro Blog',
+      description: 'Plan ski trips in the Indian Himalayas, France, the U.S. and Canada. Find ski school checklists, rental advice, and ski binding workshop guides.'
     },
     '/india-ski-trip-calculator/': {
       title: 'India Ski Trip Cost Calculator 2026/27 | Gulmarg & Auli',

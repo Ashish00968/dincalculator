@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { skiEditorialArticles } from '../data/ski-editorial';
 import { getSeoMetadata } from '../utils/seo';
 
 const seo = getSeoMetadata('/blog/', 'en');
@@ -68,12 +69,29 @@ const blogPosts = [
         <span>Editorial & Equipment Insights</span>
       </div>
       <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-        Ski Technology & Workshop Blog
+        Ski Trip, Equipment & Workshop Blog
       </h1>
       <p class="text-base sm:text-lg text-mute leading-relaxed">
-        In-depth technical reporting, equipment standards analysis, and ski workshop mechanics written by alpine gear researchers.
+        Plan a ski trip, choose a lesson, and prepare for the rental counter with destination guides and ski equipment references.
       </p>
     </header>
+
+    <section class="mb-14 space-y-5" aria-labelledby="ski-trip-guides">
+      <h2 id="ski-trip-guides" class="text-2xl sm:text-3xl font-bold text-ink">Ski trip guides</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {skiEditorialArticles.map((article) => (
+          <article lang={article.language} class="p-5 sm:p-6 rounded-2xl bg-parchment border border-hairline space-y-3">
+            <p class="text-sm font-semibold text-mute">{article.category}</p>
+            <h3 class="text-lg font-bold text-ink leading-snug">
+              <a href={article.href} hreflang={article.language} class="text-primary underline underline-offset-2">
+                {article.title}
+              </a>
+            </h3>
+            <p class="text-sm text-mute leading-relaxed">{article.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
 
     <!-- Featured Post Spotlight -->
     <div class="mb-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-parchment to-canvas border border-hairline shadow-sm">
@@ -145,7 +163,7 @@ const blogPosts = [
     <div class="mt-16 p-6 rounded-2xl bg-canvas border border-hairline text-xs text-mute space-y-2">
       <h4 class="font-bold text-ink uppercase tracking-wider font-mono text-[11px]">Editorial & Scientific Policy</h4>
       <p class="leading-relaxed">
-        DIN Calculator Pro publishes technical articles based exclusively on published international standards (ISO 11088, ISO 9462, ISO 5355, ISO 23223, ASTM F939, ASTM F1063) and verified binding manufacturer technical manuals. We do not accept sponsored product placements or manufacture ungrounded gear recommendations.
+        Technical articles draw on published standards and manufacturer manuals. Destination guides cite the relevant tourism boards, resort operators and ski schools. Check current conditions and booking terms with the provider before travelling.
       </p>
     </div>
   </article>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { SkiEditorialArticle } from '../../data/ski-editorial';
+
+interface Props {
+  article: SkiEditorialArticle;
+}
+
+const { article } = Astro.props;
+const french = article.language === 'fr';
+const date = new Intl.DateTimeFormat(article.language, {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(new Date(article.date));
+const url = new URL(article.href, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: article.title,
+  description: article.description,
+  inLanguage: article.language,
+  datePublished: article.date,
+  mainEntityOfPage: url,
+  author: { '@type': 'Organization', name: 'DIN Calculator Pro', url: Astro.site?.href },
+};
+---
+
+<BaseLayout title={article.title} description={article.description} ogType="article" extraSchemas={[schema]}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-ink">
+    <nav class="flex flex-wrap gap-2 text-sm text-mute mb-8" aria-label={french ? 'Fil d’Ariane' : 'Breadcrumbs'}>
+      <a href={french ? '/fr/' : '/'} class="hover:text-primary underline">{french ? 'Accueil' : 'Home'}</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/" class="hover:text-primary underline" lang="en">Blog</a>
+    </nav>
+
+    <header class="space-y-4 mb-10">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink">{article.title}</h1>
+      <p class="text-base sm:text-lg text-mute leading-relaxed">{article.description}</p>
+      <p class="text-sm text-mute">
+        DIN Calculator Pro <span aria-hidden="true">·</span> <time datetime={article.date}>{date}</time>
+      </p>
+    </header>
+
+    <div class="space-y-9 text-base leading-relaxed">
+      {article.sections.map((section) => (
+        <section class="space-y-3">
+          <h2 class="text-xl sm:text-2xl font-bold">{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {section.links && (
+            <ul class="list-disc pl-5 space-y-1">
+              {section.links.map((link) => (
+                <li><a href={link.href} class="text-primary underline underline-offset-2">{link.label}</a></li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+
+    <section class="my-10 rounded-2xl border border-hairline bg-parchment p-5 sm:p-7 space-y-3">
+      <h2 class="text-xl font-bold">{french ? 'Outils utiles' : 'Tools for your trip'}</h2>
+      <ul class="space-y-1">
+        {article.tools.map((link) => (
+          <li><a href={link.href} class="inline-flex min-h-11 items-center text-primary font-semibold underline underline-offset-2">{link.label}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold">Sources</h2>
+      <ul class="list-disc pl-5 space-y-2">
+        {article.sources.map((link) => (
+          <li><a href={link.href} class="text-primary underline underline-offset-2">{link.label}</a></li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
