@@ -318,7 +318,7 @@ const c = chartContent[lang] || chartContent['en'];
         <span>•</span>
         <span>{c.reviewedBy}</span>
         <span>•</span>
-        <a href={getRouteFromUrl(new URL('/methodology/', siteUrl), lang)} class="underline hover:text-primary">{c.methodologyLink}</a>
+        <a href="/methodology/" hreflang="en" class="underline hover:text-primary">{c.methodologyLink}</a>
       </div>
 
       <div class="mt-8 flex flex-wrap justify-center gap-3">
@@ -361,7 +361,7 @@ const c = chartContent[lang] || chartContent['en'];
         <div class="space-y-1">
           <h2 class="text-base font-semibold text-ink">{c.changesTitle}</h2>
           <p class="text-sm text-mute leading-relaxed">
-            {c.changesDesc} <a href={getRouteFromUrl(new URL('/iso-11088-2023-changes/', siteUrl), lang)} class="text-primary underline font-medium">{c.changesLinkText}</a>.
+            {c.changesDesc} <a href="/iso-11088-2023-changes/" hreflang="en" class="text-primary underline font-medium">{c.changesLinkText}</a>.
           </p>
         </div>
       </div>
