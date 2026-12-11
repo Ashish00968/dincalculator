@@ -159,6 +159,19 @@ for (const [route, data] of pageData) {
   }
 }
 
+// Chart reference links must reach the source articles, not the locale homepage.
+for (const [route, data] of pageData) {
+  if (!route.endsWith('/din-chart/')) continue;
+  const content = fs.readFileSync(data.file, 'utf8');
+  const main = content.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+  const hrefs = new Set([...main.matchAll(/<a\s+[^>]*\bhref=["']([^"']+)["']/gi)].map(m => m[1]));
+  for (const href of ['/methodology/', '/iso-11088-2023-changes/']) {
+    if (!hrefs.has(href)) {
+      failures.push({ route, issues: [`Chart content is missing a direct reference link to ${href}`] });
+    }
+  }
+}
+
 // Pass 2: Validate rules per page
 for (const [route, data] of pageData.entries()) {
   const issues = [];

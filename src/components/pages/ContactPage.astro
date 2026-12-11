@@ -230,9 +230,13 @@ const contactContent: Record<string, ContactContent> = {
 };
 
 const c = contactContent[lang] || contactContent['en'];
+// EN and FR already have a scoped Cloudflare rule. Keep the same public
+// support address clickable on the other indexable contact pages.
+const keepDirectEmail = lang === 'de' || lang === 'it';
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
+  {keepDirectEmail && <Fragment set:html={'<!--email_off-->'} />}
   <!-- Hero -->
   <section class="relative overflow-hidden">
     <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]" style="background-image: linear-gradient(var(--theme-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--theme-hairline) 1px, transparent 1px); background-size: 48px 48px;"></div>
@@ -529,4 +533,5 @@ const c = contactContent[lang] || contactContent['en'];
       </div>
     </div>
   </div>
+  {keepDirectEmail && <Fragment set:html={'<!--/email_off-->'} />}
 </BaseLayout>
