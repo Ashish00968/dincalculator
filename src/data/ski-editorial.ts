@@ -169,7 +169,7 @@ export const skiEditorialArticles: SkiEditorialArticle[] = [
     href: '/blog/first-ski-trip-us-canada/',
     language: 'en',
     title: 'First Ski Trip in the U.S. or Canada: Compare the Costs',
-    description: 'Compare first ski trips in the U.S. and Canada using lift access, lessons, rentals and transfers. Bring the right units and boot details to the rental shop.',
+    description: 'Compare first ski trips in the U.S. and Canada across lift tickets, lessons, rentals and transfers, and prepare your boot details for the shop.',
     category: 'U.S. and Canada',
     date: publicationDate,
     sections: [
@@ -212,7 +212,7 @@ export const skiEditorialArticles: SkiEditorialArticle[] = [
     href: '/fr/blog/premier-sejour-ski-alpes/',
     language: 'fr',
     title: 'Premier séjour au ski dans les Alpes françaises',
-    description: 'Préparez un premier séjour au ski dans les Alpes françaises : comparez les cours, le forfait débutant, la location du matériel et le trajet jusqu’aux pistes.',
+    description: 'Préparez votre premier séjour au ski dans les Alpes françaises : comparez cours, forfait débutant, location du matériel et accès aux pistes.',
     category: 'France',
     date: publicationDate,
     sections: [

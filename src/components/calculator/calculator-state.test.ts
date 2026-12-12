@@ -112,6 +112,10 @@ describe('calculator-state helpers', () => {
       expect(ui.notes['note.bslClampedMin']).toContain('{clampedBsl}');
       expect(ui.notes['note.bslClampedMax']).toContain('{rawBsl}');
       expect(ui.notes['note.bslClampedMax']).toContain('{clampedBsl}');
+      expect(ui.notes['note.bslNonStandardUncoded']).toContain('{din}');
+      expect(ui.result.srSummaryUncoded).toContain('{din}');
+      expect(ui.result.shareTextUncoded).toContain('{din}');
+      expect(ui.matrix.footnote).toContain('B.1');
     }
   });
 });

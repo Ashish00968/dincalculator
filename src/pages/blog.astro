@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { skiEditorialArticles } from '../data/ski-editorial';
-import { getSeoMetadata } from '../utils/seo';
+import { buildItemListSchema, getSeoMetadata } from '../utils/seo';
 
+const siteUrl = 'https://dincalculatorpro.com';
 const seo = getSeoMetadata('/blog/', 'en');
 
 const blogPosts = [
@@ -51,9 +52,26 @@ const blogPosts = [
     badge: 'Skier Checklist'
   }
 ];
+
+const itemListSchema = buildItemListSchema(
+  'Ski Trip, Equipment & Workshop Blog',
+  `${siteUrl}/blog/`,
+  [
+    ...skiEditorialArticles.map((article) => ({
+      name: article.title,
+      url: article.href,
+      description: article.description,
+    })),
+    ...blogPosts.map((post) => ({
+      name: post.title,
+      url: post.href,
+      description: post.summary,
+    })),
+  ]
+);
 ---
 
-<BaseLayout title={seo.title} description={seo.description}>
+<BaseLayout title={seo.title} description={seo.description} extraSchemas={[itemListSchema]}>
   <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
     <!-- Breadcrumbs -->
     <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumbs">

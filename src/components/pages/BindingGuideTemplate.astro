@@ -25,6 +25,18 @@ const extraSchemas = [
   },
   {
     '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: guide.h1.split(':')[0].trim(),
+    brand: {
+      '@type': 'Brand',
+      name: guide.brand,
+    },
+    category: 'Alpine Ski Bindings',
+    description: guide.subtitle,
+    url: canonicalUrl,
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'HowTo',
     name: `How to Check Forward Pressure on ${guide.brand} Bindings`,
     description: guide.forwardPressureSummary,

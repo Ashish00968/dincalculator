@@ -55,7 +55,7 @@ export function formatMatrixCell(value: number | null): string {
 }
 
 /**
- * Returns expected formatted row values for a given Skier Code ('A'..'P').
+ * Returns expected formatted row values for a given Skier Code ('A'..'O' or '—').
  */
 export function getExpectedIsoRow(code: SkierTypeCode | string): string[] {
   const idx = SKIER_CODES.indexOf(code as (typeof SKIER_CODES)[number]);

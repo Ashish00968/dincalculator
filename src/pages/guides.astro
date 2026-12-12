@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSeoMetadata } from '../utils/seo';
+import { buildItemListSchema, getSeoMetadata } from '../utils/seo';
 
+const siteUrl = 'https://dincalculatorpro.com';
 const seo = getSeoMetadata('/guides/', 'en');
 
 const guideCategories = [
@@ -12,7 +13,7 @@ const guideCategories = [
       {
         href: '/din-chart/',
         title: 'Ski Binding DIN Setting Chart (ISO 11088:2023)',
-        desc: 'Interactive standard lookup matrix mapping Skier Codes A through P across boot sole length brackets.',
+        desc: 'Interactive standard lookup matrix mapping Skier Codes A through O across boot sole length brackets.',
         badge: 'Interactive Tool'
       },
       {
@@ -132,9 +133,21 @@ const guideCategories = [
     ]
   }
 ];
+
+const itemListSchema = buildItemListSchema(
+  'Ski Binding & Boot Technical Guides',
+  `${siteUrl}/guides/`,
+  guideCategories.flatMap((category) =>
+    category.guides.map((guide) => ({
+      name: guide.title,
+      url: guide.href,
+      description: guide.desc,
+    }))
+  )
+);
 ---
 
-<BaseLayout title={seo.title} description={seo.description}>
+<BaseLayout title={seo.title} description={seo.description} extraSchemas={[itemListSchema]}>
   <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
     <!-- Breadcrumbs -->
     <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumbs">

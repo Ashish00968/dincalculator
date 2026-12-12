@@ -1,7 +1,8 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { getBootBrands, getIsoBslBracketLabel, searchBootBsl } from '../../data/boot-bsl';
 import { getToolsUi } from '../../i18n/tools-ui';
 import { SearchIcon as Search, CheckIcon as Check, RulerIcon as Ruler } from '../ui/Icons';
+import { trackEvent } from '../../utils/analytics';
 
 interface BslLookupToolProps {
   lang?: string;
@@ -14,11 +15,36 @@ export function BslLookupTool({ lang = 'en', onSelectBsl, compact = false }: Bsl
   const brands = useMemo(() => getBootBrands(), []);
   const [selectedBrand, setSelectedBrand] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const hasSearchedRef = useRef(false);
 
   const results = useMemo(
     () => searchBootBsl({ brand: selectedBrand, query: searchTerm }),
     [selectedBrand, searchTerm]
   );
+
+  useEffect(() => {
+    if (!hasSearchedRef.current) return;
+    const hasQuery = searchTerm.trim().length >= 2;
+    const hasBrandFilter = selectedBrand !== 'all';
+    if (!hasQuery && !hasBrandFilter) return;
+
+    const actionType =
+      hasBrandFilter && hasQuery
+        ? 'brand_and_query'
+        : hasBrandFilter
+          ? 'brand_filter'
+          : 'query_search';
+
+    const timer = window.setTimeout(() => {
+      trackEvent('bsl_lookup_searched', {
+        locale: lang,
+        tool_name: 'bsl_lookup',
+        action_type: actionType,
+      });
+    }, 600);
+
+    return () => window.clearTimeout(timer);
+  }, [selectedBrand, searchTerm, lang]);
 
   return (
     <div className="space-y-3">
@@ -32,7 +58,10 @@ export function BslLookupTool({ lang = 'en', onSelectBsl, compact = false }: Bsl
           <select
             aria-label={t.brandLabel}
             value={selectedBrand}
-            onChange={(e) => setSelectedBrand((e.target as HTMLSelectElement).value)}
+            onChange={(e) => {
+              hasSearchedRef.current = true;
+              setSelectedBrand((e.target as HTMLSelectElement).value);
+            }}
             className="bg-input border border-hairline rounded-lg px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-primary cursor-pointer"
           >
             <option value="all">{t.allBrands}</option>
@@ -50,7 +79,10 @@ export function BslLookupTool({ lang = 'en', onSelectBsl, compact = false }: Bsl
               aria-label={t.searchPlaceholder}
               placeholder={t.searchPlaceholder}
               value={searchTerm}
-              onInput={(e) => setSearchTerm((e.target as HTMLInputElement).value)}
+              onInput={(e) => {
+                hasSearchedRef.current = true;
+                setSearchTerm((e.target as HTMLInputElement).value);
+              }}
               className="w-full bg-input border border-hairline rounded-lg pl-8 pr-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-primary font-mono"
             />
           </div>

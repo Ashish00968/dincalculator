@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatSkierCode } from '../../engine/din-engine';
 import type { DinResult, DinNote, SkierProfile } from '../../engine/types';
 import { Card, CardContent } from '../ui/Card';
 import { DinGauge } from './DinGauge';
@@ -18,6 +19,7 @@ import {
 } from '../ui/Icons';
 import { cn } from '../../utils/cn';
 import { getCalcUi, type CalcUiStrings } from '../../i18n/client-ui';
+import { trackEvent } from '../../utils/analytics';
 
 interface ResultDisplayProps {
   result: DinResult | null;
@@ -25,15 +27,20 @@ interface ResultDisplayProps {
   isExample?: boolean;
   lang?: string;
   isCompact?: boolean;
+  isEmbed?: boolean;
 }
 
 function renderNote(note: DinNote, t: CalcUiStrings): string {
-  const template = t.notes[note.key] || note.key;
+  const noteKey =
+    note.key === 'note.bslNonStandard' && note.params?.code === '—'
+      ? 'note.bslNonStandardUncoded'
+      : note.key;
+  const template = t.notes[noteKey] || t.notes[note.key] || note.key;
   if (!note.params) return template;
   return template.replace(/\{(\w+)\}/g, (_, k) => String(note.params![k] ?? ''));
 }
 
-export function ResultDisplay({ result, profile, isExample = false, lang = 'en', isCompact = false }: ResultDisplayProps) {
+export function ResultDisplay({ result, profile, isExample = false, lang = 'en', isCompact = false, isEmbed = false }: ResultDisplayProps) {
   const t = getCalcUi(lang);
   const [isBreakdownOpen, setIsBreakdownOpen] = useState(!isCompact);
   const [copied, setCopied] = useState(false);
@@ -68,10 +75,10 @@ export function ResultDisplay({ result, profile, isExample = false, lang = 'en',
   const handleCopy = async () => {
     const summary = `${t.result.copyHeader}
 ${t.result.copyRefDin}: ${din.toFixed(2)}
-${t.result.copyBaselineCode}: ${t.common.code} ${baselineCode}
+${t.result.copyBaselineCode}: ${formatSkierCode(baselineCode, t.common.code)}
 ${t.result.copyTypeMod}: ${skierTypeModifier > 0 ? '+' : ''}${skierTypeModifier}
 ${t.result.copyAgeMod}: ${ageModifier < 0 ? ageModifier : '0'}
-${t.result.copyFinalCode}: ${t.common.code} ${adjustedCode}
+${t.result.copyFinalCode}: ${formatSkierCode(adjustedCode, t.common.code)}
 ${t.result.copyBslBracket}: ${bslRangeLabel}
 ${t.result.copyStandard}
 ${t.result.copyNote}
@@ -84,6 +91,12 @@ ${t.result.copyUrl}`;
     }
     setCopied(true);
     setToastMessage(t.result.toastCopied);
+    if (!isEmbed) {
+      trackEvent('result_copied', {
+        locale: lang,
+        tool_name: 'din_calculator',
+      });
+    }
     setTimeout(() => {
       setCopied(false);
       setToastMessage(null);
@@ -92,7 +105,8 @@ ${t.result.copyUrl}`;
 
   const handleShare = async () => {
     const shareUrl = typeof window !== 'undefined' ? window.location.href : 'https://dincalculatorpro.com';
-    const shareText = t.result.shareText
+    const shareTemplate = adjustedCode === '—' ? t.result.shareTextUncoded : t.result.shareText;
+    const shareText = shareTemplate
       .replace('{din}', din.toFixed(2))
       .replace('{code}', adjustedCode)
       .replace('{bsl}', bslRangeLabel);
@@ -105,6 +119,12 @@ ${t.result.copyUrl}`;
           url: shareUrl,
         });
         setToastMessage(t.result.toastShared);
+        if (!isEmbed) {
+          trackEvent('result_shared', {
+            locale: lang,
+            action_type: 'web_share',
+          });
+        }
         setTimeout(() => setToastMessage(null), 2500);
         return;
       } catch {
@@ -117,11 +137,23 @@ ${t.result.copyUrl}`;
       // Ignore clipboard failure
     }
     setToastMessage(t.result.toastLinkCopied);
+    if (!isEmbed) {
+      trackEvent('result_shared', {
+        locale: lang,
+        action_type: 'copy_link',
+      });
+    }
     setTimeout(() => setToastMessage(null), 2500);
   };
 
   const handlePrint = () => {
     if (profile) {
+      if (!isEmbed) {
+        trackEvent('tech_slip_opened', {
+          locale: lang,
+          tool_name: 'technician_slip',
+        });
+      }
       setIsTechSlipOpen(true);
     } else {
       window.print();
@@ -130,7 +162,8 @@ ${t.result.copyUrl}`;
 
   const stepWord = (n: number) => (Math.abs(n) !== 1 ? t.result.steps : t.result.step);
 
-  const srSummary = t.result.srSummary
+  const srTemplate = adjustedCode === '—' ? t.result.srSummaryUncoded : t.result.srSummary;
+  const srSummary = srTemplate
     .replace('{din}', din.toFixed(2))
     .replace('{code}', adjustedCode)
     .replace('{bsl}', bslRangeLabel);
@@ -168,7 +201,7 @@ ${t.result.copyUrl}`;
           <div className={isCompact ? 'grid grid-cols-2 gap-2 pt-1.5 border-t border-hairline' : 'grid grid-cols-2 gap-3 pt-2 border-t border-hairline'}>
             <div className={isCompact ? 'p-2 rounded-xl bg-parchment border border-hairline text-center' : 'p-3 rounded-xl bg-parchment border border-hairline text-center'}>
               <span className="text-xs text-mute block mb-0.5">{t.result.finalCode}</span>
-              <span className="text-base font-semibold text-ink font-mono">{t.common.code} {adjustedCode}</span>
+              <span className="text-base font-semibold text-ink font-mono">{formatSkierCode(adjustedCode, t.common.code)}</span>
             </div>
             <div className={isCompact ? 'p-2 rounded-xl bg-parchment border border-hairline text-center' : 'p-3 rounded-xl bg-parchment border border-hairline text-center'}>
               <span className="text-xs text-mute block mb-0.5">{t.result.bslBracket}</span>
@@ -262,7 +295,7 @@ ${t.result.copyUrl}`;
                 {/* Node 1: Baseline Code */}
                 <div className="sm:col-span-2 p-2.5 rounded-lg bg-parchment border border-hairline text-center">
                   <div className="text-[10px] font-mono text-mute">{t.result.stepBaseline}</div>
-                  <div className="font-mono text-sm font-bold text-ink mt-0.5">{t.common.code} {baselineCode}</div>
+                  <div className="font-mono text-sm font-bold text-ink mt-0.5">{formatSkierCode(baselineCode, t.common.code)}</div>
                   <div className="text-[10px] text-mute truncate mt-0.5">{t.result.heightAndWeight}</div>
                 </div>
 
@@ -278,7 +311,7 @@ ${t.result.copyUrl}`;
                 {/* Node 2: Adjusted Code */}
                 <div className="sm:col-span-2 p-2.5 rounded-lg bg-parchment border border-hairline text-center">
                   <div className="text-[10px] font-mono text-mute">{t.result.stepAdjusted}</div>
-                  <div className="font-mono text-sm font-bold text-ink mt-0.5">{t.common.code} {adjustedCode}</div>
+                  <div className="font-mono text-sm font-bold text-ink mt-0.5">{formatSkierCode(adjustedCode, t.common.code)}</div>
                   <div className="text-[10px] text-mute truncate mt-0.5">
                     {ageModifier !== 0 ? `${t.result.ageShort} ${ageModifier}` : t.result.standardAge}
                   </div>
@@ -308,7 +341,7 @@ ${t.result.copyUrl}`;
                 <span className="w-5 h-5 rounded-full bg-parchment border border-hairline text-ink flex items-center justify-center shrink-0 font-mono text-[10px]">1</span>
                 <div>
                   <span className="text-ink font-medium">{t.result.baselineCode}</span>
-                  <p className="text-mute mt-0.5">{t.result.baselineDesc} <strong className="text-ink font-medium">{t.common.code} {baselineCode}</strong>.</p>
+                  <p className="text-mute mt-0.5">{t.result.baselineDesc} <strong className="text-ink font-medium">{formatSkierCode(baselineCode, t.common.code)}</strong>.</p>
                 </div>
               </div>
 
@@ -324,7 +357,7 @@ ${t.result.copyUrl}`;
                 <span className="w-5 h-5 rounded-full bg-parchment border border-hairline text-ink flex items-center justify-center shrink-0 font-mono text-[10px]">3</span>
                 <div>
                   <span className="text-ink font-medium">{t.result.ageModifier}</span>
-                  <p className="text-mute mt-0.5">{t.result.ageDesc} <strong className="text-ink font-medium">{ageModifier < 0 ? ageModifier : '0'} {stepWord(ageModifier)}</strong> → {t.result.finalCode2} <strong className="text-ink font-medium">{t.common.code} {adjustedCode}</strong>.</p>
+                  <p className="text-mute mt-0.5">{t.result.ageDesc} <strong className="text-ink font-medium">{ageModifier < 0 ? ageModifier : '0'} {stepWord(ageModifier)}</strong> → {t.result.finalCode2} <strong className="text-ink font-medium">{formatSkierCode(adjustedCode, t.common.code)}</strong>.</p>
                 </div>
               </div>
 
@@ -332,7 +365,7 @@ ${t.result.copyUrl}`;
                 <span className="w-5 h-5 rounded-full bg-parchment border border-hairline text-ink flex items-center justify-center shrink-0 font-mono text-[10px]">4</span>
                 <div>
                   <span className="text-ink font-medium">{t.result.matrixIntersection}</span>
-                  <p className="text-mute mt-0.5">{t.common.code} {adjustedCode} {t.result.matrixDesc} {bslRangeLabel} {t.result.matrixYields} <strong className="text-ink font-medium">{din.toFixed(2)} {t.common.din}</strong>.</p>
+                  <p className="text-mute mt-0.5">{formatSkierCode(adjustedCode, t.common.code)} {t.result.matrixDesc} {bslRangeLabel} {t.result.matrixYields} <strong className="text-ink font-medium">{din.toFixed(2)} {t.common.din}</strong>.</p>
                 </div>
               </div>
             </div>

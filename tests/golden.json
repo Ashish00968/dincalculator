@@ -11377,7 +11377,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 62,
@@ -11387,7 +11387,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 62,
@@ -11577,7 +11577,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 62,
@@ -11587,7 +11587,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 62,
@@ -11777,7 +11777,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 62,
@@ -11787,7 +11787,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 62,
@@ -11977,7 +11977,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 62,
@@ -11987,7 +11987,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 62,
@@ -12577,7 +12577,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 72,
@@ -12587,7 +12587,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 72,
@@ -12737,7 +12737,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -12747,7 +12747,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -12767,7 +12767,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -12777,7 +12777,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 72,
@@ -12787,7 +12787,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 72,
@@ -12797,7 +12797,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -12937,7 +12937,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -12947,7 +12947,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -12967,7 +12967,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -12977,7 +12977,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 72,
@@ -12987,7 +12987,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 72,
@@ -12997,7 +12997,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -13137,7 +13137,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -13147,7 +13147,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -13167,7 +13167,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 72,
@@ -13177,7 +13177,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 72,
@@ -13187,7 +13187,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 72,
@@ -13197,7 +13197,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -13777,7 +13777,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6
+    "expectedDin": 6.5
   },
   {
     "weightKg": 85,
@@ -13787,7 +13787,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6
+    "expectedDin": 6.5
   },
   {
     "weightKg": 85,
@@ -13937,7 +13937,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 85,
@@ -13947,7 +13947,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 85,
@@ -13967,7 +13967,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 85,
@@ -13977,7 +13977,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "N",
-    "expectedDin": 7.5
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -13987,7 +13987,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "N",
-    "expectedDin": 7.5
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -13997,7 +13997,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 85,
@@ -14097,7 +14097,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -14107,7 +14107,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -14127,7 +14127,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -14137,7 +14137,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 85,
@@ -14147,7 +14147,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 85,
@@ -14157,7 +14157,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -14167,7 +14167,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 85,
@@ -14177,7 +14177,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "O",
-    "expectedDin": 9
+    "expectedDin": 9.5
   },
   {
     "weightKg": 85,
@@ -14187,7 +14187,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "O",
-    "expectedDin": 9
+    "expectedDin": 9.5
   },
   {
     "weightKg": 85,
@@ -14197,7 +14197,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 85,
@@ -14297,7 +14297,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -14307,7 +14307,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -14327,7 +14327,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -14337,7 +14337,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 85,
@@ -14347,7 +14347,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 85,
@@ -14357,7 +14357,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 85,
@@ -14367,7 +14367,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 85,
@@ -14377,7 +14377,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "O",
-    "expectedDin": 9
+    "expectedDin": 9.5
   },
   {
     "weightKg": 85,
@@ -14387,7 +14387,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "O",
-    "expectedDin": 9
+    "expectedDin": 9.5
   },
   {
     "weightKg": 85,
@@ -14397,42 +14397,12 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 100,
     "heightCm": 140,
     "age": 7,
-    "skierType": "-I",
-    "bslMm": 260,
-    "expectedBaselineCode": "H",
-    "expectedAdjustedCode": "F",
-    "expectedDin": 2.5
-  },
-  {
-    "weightKg": 100,
-    "heightCm": 140,
-    "age": 28,
-    "skierType": "-I",
-    "bslMm": 285,
-    "expectedBaselineCode": "H",
-    "expectedAdjustedCode": "G",
-    "expectedDin": 2.75
-  },
-  {
-    "weightKg": 100,
-    "heightCm": 140,
-    "age": 45,
-    "skierType": "-I",
-    "bslMm": 285,
-    "expectedBaselineCode": "H",
-    "expectedAdjustedCode": "G",
-    "expectedDin": 2.75
-  },
-  {
-    "weightKg": 100,
-    "heightCm": 140,
-    "age": 62,
     "skierType": "-I",
     "bslMm": 260,
     "expectedBaselineCode": "H",
@@ -14442,6 +14412,36 @@
   {
     "weightKg": 100,
     "heightCm": 140,
+    "age": 28,
+    "skierType": "-I",
+    "bslMm": 285,
+    "expectedBaselineCode": "H",
+    "expectedAdjustedCode": "G",
+    "expectedDin": 2.75
+  },
+  {
+    "weightKg": 100,
+    "heightCm": 140,
+    "age": 45,
+    "skierType": "-I",
+    "bslMm": 285,
+    "expectedBaselineCode": "H",
+    "expectedAdjustedCode": "G",
+    "expectedDin": 2.75
+  },
+  {
+    "weightKg": 100,
+    "heightCm": 140,
+    "age": 62,
+    "skierType": "-I",
+    "bslMm": 260,
+    "expectedBaselineCode": "H",
+    "expectedAdjustedCode": "F",
+    "expectedDin": 2.5
+  },
+  {
+    "weightKg": 100,
+    "heightCm": 140,
     "age": 7,
     "skierType": "I",
     "bslMm": 285,
@@ -14977,7 +14977,7 @@
     "bslMm": 360,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 5.5
+    "expectedDin": 6
   },
   {
     "weightKg": 100,
@@ -14987,7 +14987,7 @@
     "bslMm": 360,
     "expectedBaselineCode": "J",
     "expectedAdjustedCode": "M",
-    "expectedDin": 5.5
+    "expectedDin": 6
   },
   {
     "weightKg": 100,
@@ -15137,7 +15137,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6
+    "expectedDin": 6.5
   },
   {
     "weightKg": 100,
@@ -15147,7 +15147,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6
+    "expectedDin": 6.5
   },
   {
     "weightKg": 100,
@@ -15167,7 +15167,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6
+    "expectedDin": 6.5
   },
   {
     "weightKg": 100,
@@ -15197,7 +15197,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "K",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6
+    "expectedDin": 6.5
   },
   {
     "weightKg": 100,
@@ -15297,7 +15297,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 100,
@@ -15307,7 +15307,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 100,
@@ -15327,7 +15327,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 100,
@@ -15337,7 +15337,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 7.5
+    "expectedDin": 8
   },
   {
     "weightKg": 100,
@@ -15347,7 +15347,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 7.5
+    "expectedDin": 8
   },
   {
     "weightKg": 100,
@@ -15357,7 +15357,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "M",
-    "expectedDin": 6.5
+    "expectedDin": 7
   },
   {
     "weightKg": 100,
@@ -15367,7 +15367,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 7.5
+    "expectedDin": 8
   },
   {
     "weightKg": 100,
@@ -15397,7 +15397,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "L",
     "expectedAdjustedCode": "N",
-    "expectedDin": 7.5
+    "expectedDin": 8
   },
   {
     "weightKg": 100,
@@ -15457,7 +15457,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 100,
@@ -15467,7 +15467,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 100,
@@ -15487,7 +15487,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 100,
@@ -15497,7 +15497,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 100,
@@ -15507,7 +15507,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 100,
@@ -15517,7 +15517,7 @@
     "bslMm": 305,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "M",
-    "expectedDin": 7
+    "expectedDin": 8
   },
   {
     "weightKg": 100,
@@ -15527,7 +15527,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 100,
@@ -15537,7 +15537,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "O",
-    "expectedDin": 9
+    "expectedDin": 9.5
   },
   {
     "weightKg": 100,
@@ -15547,7 +15547,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "O",
-    "expectedDin": 9
+    "expectedDin": 9.5
   },
   {
     "weightKg": 100,
@@ -15557,7 +15557,7 @@
     "bslMm": 320,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "N",
-    "expectedDin": 8
+    "expectedDin": 8.5
   },
   {
     "weightKg": 100,
@@ -15567,7 +15567,7 @@
     "bslMm": 340,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "O",
-    "expectedDin": 9
+    "expectedDin": 9.5
   },
   {
     "weightKg": 100,
@@ -15576,7 +15576,7 @@
     "skierType": "III+",
     "bslMm": 360,
     "expectedBaselineCode": "M",
-    "expectedAdjustedCode": "P",
+    "expectedAdjustedCode": "—",
     "expectedDin": 10.5
   },
   {
@@ -15586,7 +15586,7 @@
     "skierType": "III+",
     "bslMm": 360,
     "expectedBaselineCode": "M",
-    "expectedAdjustedCode": "P",
+    "expectedAdjustedCode": "—",
     "expectedDin": 10.5
   },
   {
@@ -15597,6 +15597,6 @@
     "bslMm": 340,
     "expectedBaselineCode": "M",
     "expectedAdjustedCode": "O",
-    "expectedDin": 9
+    "expectedDin": 9.5
   }
 ]

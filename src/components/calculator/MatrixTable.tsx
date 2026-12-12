@@ -6,6 +6,7 @@ import {
   BSL_RANGES,
   SKIER_CODE_BRACKETS,
   formatDinCell,
+  formatSkierCode,
   type SkierCodeBracket,
 } from '../../engine/din-engine';
 import type { DinResult } from '../../engine/types';
@@ -38,7 +39,7 @@ export function MatrixTable({ result, lang = 'en' }: MatrixTableProps) {
       case 'height_ft':
         return labelObj.heightFt;
       default:
-        return `${t.common.code} ${labelObj.code}`;
+        return formatSkierCode(labelObj.code, t.common.code);
     }
   };
 

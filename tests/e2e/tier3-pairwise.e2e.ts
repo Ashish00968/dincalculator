@@ -96,7 +96,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Combinatorial Tests', () => {
     await waitForSettledDin(page, 6.0, 'L');
   });
 
-  test('T3-3 (F1 x F6): SkierTypeQuiz Type III -> /#t=III deep link hydrates calculator to DIN 7.00', async ({ page }) => {
+  test('T3-3 (F1 x F6): SkierTypeQuiz Type III -> /#t=III deep link hydrates calculator to DIN 8.00', async ({ page }) => {
     await page.goto('/skier-type-quiz/');
 
     // Pick score that lands in Type III (5..7): e.g. 1, 1, 1, 2, 1 = 6 -> Type III
@@ -110,8 +110,8 @@ test.describe('Tier 3 — Cross-Feature Pairwise Combinatorial Tests', () => {
     await applyLink.click();
 
     await expect(page).toHaveURL(/\/#t=III/);
-    // Default adult profile (75 kg / 178 cm / age 30 / 305 mm) shifted to Type III (+2) => Code M => DIN 7.00
-    await waitForSettledDin(page, 7.0, 'M');
+    // Default adult profile (75 kg / 178 cm / age 30 / 305 mm) shifted to Type III (+2) => Code M => DIN 8.00
+    await waitForSettledDin(page, 8.0, 'M');
   });
 
   test('T3-4 (F2 x F3 x F4): /bsl-guide/ -> / calculator -> BindingChecker -> /bindings/salomon-strive-warden/', async ({ page }) => {
@@ -135,7 +135,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Combinatorial Tests', () => {
     await expect(page.locator('main')).toContainText(/Salomon|Strive/i);
   });
 
-  test('T3-5 (F1 x F5): /embed/ French Light Metric calculates DIN 6.50 Code M and emits din-calc-resize', async ({ page }) => {
+  test('T3-5 (F1 x F5): /embed/ French Light Metric calculates DIN 7.00 Code M and emits din-calc-resize', async ({ page }) => {
     await page.goto('/embed/?theme=light&units=metric&lang=fr&compact=1');
     await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
     await expect(page.locator('#calc-height-cm-input')).toBeVisible();
@@ -150,7 +150,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Combinatorial Tests', () => {
     });
     const expected = oracleMetric(85, 184, 30, 'II', 315);
     expect(expected.adjustedCode).toBe('M');
-    expect(expected.din).toBe(6.5);
+    expect(expected.din).toBe(7.0);
     await waitForSettledDin(page, expected.din, expected.adjustedCode);
   });
 

@@ -16,6 +16,8 @@ describe('ISO 11088 Static Matrix Parity', () => {
   test('SKIER_CODE_BRACKETS aligns 1:1 with SKIER_CODES and ISO_11088_MATRIX', () => {
     expect(SKIER_CODE_BRACKETS).toHaveLength(16);
     expect(ISO_11088_MATRIX).toHaveLength(16);
+    expect(SKIER_CODES[14]).toBe('O');
+    expect(SKIER_CODES[15]).toBe('—');
     SKIER_CODE_BRACKETS.forEach((bracket, idx) => {
       expect(bracket.code).toBe(SKIER_CODES[idx]);
       expect(ISO_11088_MATRIX[idx]).toHaveLength(BSL_RANGES.length);
@@ -44,7 +46,7 @@ describe('ISO 11088 Static Matrix Parity', () => {
     expect(getHeightCodeIndex(195)).toBe(12); // M
   });
 
-  test('ISO_11088_MATRIX non-null cells match calculateDin across Codes A–P', () => {
+  test('ISO_11088_MATRIX non-null cells match calculateDin across Codes A–O and uncoded row', () => {
     const repWeightsKg = [12, 16, 20, 24, 28, 33, 38, 45, 53, 62, 73, 85, 100];
     const repHeightsCm = [undefined, undefined, undefined, undefined, undefined, undefined, undefined, 145, 153, 162, 172, 185, 196];
     const repBsls = [220, 240, 260, 280, 305, 320, 340, 360];
@@ -66,7 +68,7 @@ describe('ISO 11088 Static Matrix Parity', () => {
       }
     }
 
-    // Codes N, O, P reached from baseline M via Type II (+1), III (+2), III+ (+3)
+    // Codes N, O, and uncoded row ('—') reached from baseline M via Type II (+1), III (+2), III+ (+3)
     const abilityByRow: Array<{ rowIdx: number; skierType: 'II' | 'III' | 'III+' }> = [
       { rowIdx: 13, skierType: 'II' },
       { rowIdx: 14, skierType: 'III' },
@@ -95,10 +97,10 @@ describe('ISO 11088 Static Matrix Parity', () => {
       { weightKg: 45, heightCm: 145, code: 'H', expected: [3.0, 3.5, 4.5] },
       { weightKg: 53, heightCm: 153, code: 'I', expected: [3.5, 4.5, 5.5] },
       { weightKg: 62, heightCm: 162, code: 'J', expected: [4.5, 5.5, 6.5] },
-      { weightKg: 73, heightCm: 172, code: 'K', expected: [5.5, 6.5, 7.0] },
-      { weightKg: 85, heightCm: 185, code: 'L', expected: [6.5, 7.0, 8.5] },
-      { weightKg: 100, heightCm: 196, code: 'M', expected: [7.0, 8.5, 10.0] },
-      { weightKg: 112, heightCm: 196, code: 'M', expected: [7.0, 8.5, 10.0] },
+      { weightKg: 73, heightCm: 172, code: 'K', expected: [5.5, 6.5, 8.0] },
+      { weightKg: 85, heightCm: 185, code: 'L', expected: [6.5, 8.0, 9.5] },
+      { weightKg: 100, heightCm: 196, code: 'M', expected: [8.0, 9.5, 11.0] },
+      { weightKg: 112, heightCm: 196, code: 'M', expected: [8.0, 9.5, 11.0] },
     ];
 
     for (const c of cases) {

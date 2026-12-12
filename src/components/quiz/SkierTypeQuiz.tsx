@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Card, CardContent } from '../ui/Card';
 import { CheckCircle2Icon, ChevronRightIcon, SparklesIcon } from '../ui/Icons';
 import type { SkierType } from '../../engine/types';
+import { trackEvent } from '../../utils/analytics';
 
 interface QuizQuestion {
   question: string;
@@ -65,10 +66,11 @@ const QUESTIONS: QuizQuestion[] = [
   }
 ];
 
-export function SkierTypeQuiz() {
+export function SkierTypeQuiz({ lang }: { lang?: string } = {}) {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [resultType, setResultType] = useState<SkierType | null>(null);
+  const locale = lang || (typeof document !== 'undefined' ? document.documentElement.lang : '') || 'en';
 
   const handleSelectOption = (points: number) => {
     const nextAnswers = [...answers, points];
@@ -92,6 +94,10 @@ export function SkierTypeQuiz() {
         calculatedType = 'III+';
       }
       setResultType(calculatedType);
+      trackEvent('skier_quiz_completed', {
+        locale,
+        tool_name: 'skier_type_quiz',
+      });
     }
   };
 

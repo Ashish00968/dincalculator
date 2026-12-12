@@ -14,8 +14,8 @@
 - **Age Modifiers:**
   - Age `<= 9` or `>= 50`: -1 row.
   - **Pediatric Clamp:** Skiers weighing `<= 13 kg` (`29 lbs`) receive 0 ability and 0 age modifiers (locked to Code A).
-- **Code Clamping:** Final code clamped between `A` (index 0) and `P` (index 15).
-- **Table 2 (BSL Brackets):** `<=230`, `231-250`, `251-270`, `271-290`, `291-310`, `311-330`, `331-350`, `>=351` mm.
+- **Code Clamping:** Final row clamped between `A` (index 0) and the uncoded bottom row `—` (index 15, MZ 105 Nm / MY 452 Nm, above Code O).
+- **Table B.1 (BSL Brackets):** `<=230`, `231-250`, `251-270`, `271-290`, `291-310`, `311-330`, `331-350`, `>=351` mm.
 - **Blank-Cell Tie-Break:** Nearest horizontal populated cell; if equidistant, strictly select the lower (safer) DIN value.
 
 ## 2. Boot Sole & Binding Compatibility

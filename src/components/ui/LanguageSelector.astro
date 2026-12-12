@@ -1,6 +1,5 @@
 ---
 import { languages } from '../../i18n/ui';
-import { INDEXABLE_LOCALES } from '../../i18n/config';
 import { getLangFromUrl, getRouteFromUrl } from '../../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -30,22 +29,18 @@ const targetUrl = /^\/(?:404|500)(?:\.html)?\/?$/.test(Astro.url.pathname)
     class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-canvas border border-hairline shadow-lg z-50"
   >
     <div class="p-2 space-y-1">
-      {Object.entries(languages).map(([code, label]) => {
-        const isTier1 = INDEXABLE_LOCALES.includes(code as typeof INDEXABLE_LOCALES[number]);
-        return (
-          <a
-            href={getRouteFromUrl(targetUrl, code as keyof typeof languages)}
-            rel={isTier1 ? undefined : 'nofollow'}
-            class={`block px-3 py-2 text-sm rounded-lg transition-colors ${
-              lang === code
-                ? 'bg-parchment text-primary font-medium'
-                : 'text-mute hover:bg-input hover:text-primary'
-            }`}
-          >
-            {label} <span class="text-xs uppercase opacity-60 ml-1">({code})</span>
-          </a>
-        );
-      })}
+      {Object.entries(languages).map(([code, label]) => (
+        <a
+          href={getRouteFromUrl(targetUrl, code as keyof typeof languages)}
+          class={`block px-3 py-2 text-sm rounded-lg transition-colors ${
+            lang === code
+              ? 'bg-parchment text-primary font-medium'
+              : 'text-mute hover:bg-input hover:text-primary'
+          }`}
+        >
+          {label} <span class="text-xs uppercase opacity-60 ml-1">({code})</span>
+        </a>
+      ))}
     </div>
   </div>
 </div>

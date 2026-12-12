@@ -4,7 +4,7 @@
 
 ## Core Tools & Interactive Calculators
 - [Ski DIN Calculator (ISO 11088:2023)](https://dincalculatorpro.com/): Instant client-side DIN calculation with Skier Code breakdown, family profiles, and printable technician slip.
-- [Full ISO 11088:2023 DIN Matrix Chart](https://dincalculatorpro.com/din-chart/): Interactive Skier Codes A–P across 8 continuous Boot Sole Length (BSL) brackets.
+- [Full ISO 11088:2023 DIN Matrix Chart](https://dincalculatorpro.com/din-chart/): Interactive Skier Codes A–O across 8 continuous Boot Sole Length (BSL) brackets.
 - [Printable Ski DIN Chart](https://dincalculatorpro.com/printable-ski-din-chart/): 1-page print-ready workshop reference matrix.
 - [Boot Sole Length (BSL) Guide & Brand Lookup](https://dincalculatorpro.com/bsl-guide/): Searchable Brand × Mondopoint BSL lookup across 10+ ski boot brands.
 - [GripWalk vs Alpine vs WTR Compatibility Checker](https://dincalculatorpro.com/gripwalk-vs-alpine-vs-wtr/): Adult (Type A) and Junior (Type C) sole-to-binding safety matrix.

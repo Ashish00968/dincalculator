@@ -3,10 +3,11 @@ import { InputForm } from './InputForm';
 import { ResultDisplay } from './ResultDisplay';
 import { FamilyManager } from './FamilyManager';
 import { BootBindingCompatibility } from './BootBindingCompatibility';
-import { calculateDin } from '../../engine/din-engine';
+import { calculateDin, formatSkierCode } from '../../engine/din-engine';
 import type { SkierProfile, UnitSystem, DinResult } from '../../engine/types';
 import { ShieldAlertIcon as ShieldAlert } from '../ui/Icons';
 import { getCalcUi } from '../../i18n/client-ui';
+import { trackEvent } from '../../utils/analytics';
 import {
   DEFAULT_IMPERIAL_PROFILE,
   convertProfileUnit,
@@ -182,6 +183,20 @@ export default function CalculatorApp({
     }
   }, [profile, unitSystem, hasUserModified]);
 
+  // Emit consent-gated, PII-free GA4 event after user modifies inputs
+  useEffect(() => {
+    if (!hasUserModified || isEmbed) return;
+
+    const timer = window.setTimeout(() => {
+      trackEvent('din_calculation_completed', {
+        unit_system: unitSystem,
+        locale: activeLang,
+      });
+    }, 800);
+
+    return () => window.clearTimeout(timer);
+  }, [result, unitSystem, activeLang, hasUserModified, isEmbed]);
+
   const showStickyMobileBar = Boolean(result && !isCompact && !isEmbed && !isConsentOpen);
 
   return (
@@ -217,6 +232,7 @@ export default function CalculatorApp({
             isExample={!hasUserModified}
             lang={activeLang}
             isCompact={isCompact}
+            isEmbed={isEmbed}
           />
         </div>
       </div>
@@ -263,7 +279,7 @@ export default function CalculatorApp({
               <span className="text-[10px] font-mono uppercase text-mute block">{t.sticky.referenceDin}</span>
               <div className="flex items-baseline gap-2">
                 <span className="text-xl font-bold font-mono text-primary">{result.din.toFixed(2)}</span>
-                <span className="text-xs text-mute font-mono">{t.common.code} {result.adjustedCode}</span>
+                <span className="text-xs text-mute font-mono">{formatSkierCode(result.adjustedCode, t.common.code)}</span>
               </div>
             </div>
             <button

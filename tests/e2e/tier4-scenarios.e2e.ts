@@ -308,7 +308,7 @@ test.describe('Tier 4 — Real-World End-to-End Skier Scenarios (Desktop & Mobil
     const frame = page.frameLocator('#widget');
     await expect(frame.locator('html')).not.toHaveClass(/\bdark\b/);
 
-    // Interactive calc inside iframe: 85 kg, 184 cm, age 30, Type III, BSL 315 mm -> Code N, DIN 8.00
+    // Interactive calc inside iframe: 85 kg, 184 cm, age 30, Type III, BSL 315 mm -> Code N, DIN 8.50
     await fillMetricProfile(frame, {
       weightKg: 85,
       heightCm: 184,
@@ -318,7 +318,7 @@ test.describe('Tier 4 — Real-World End-to-End Skier Scenarios (Desktop & Mobil
     });
     const expected = oracleMetric(85, 184, 30, 'III', 315);
     expect(expected.adjustedCode).toBe('N');
-    expect(expected.din).toBe(8.0);
+    expect(expected.din).toBe(8.5);
     await waitForSettledDin(frame, expected.din, expected.adjustedCode);
 
     // Toggle Calculation Trace inside iframe and confirm new din-calc-resize fires

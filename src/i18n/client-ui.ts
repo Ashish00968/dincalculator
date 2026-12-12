@@ -92,6 +92,7 @@ export interface CalcUiStrings {
     awaitingProfile: string;
     awaitingDesc: string;
     srSummary: string;
+    srSummaryUncoded: string;
     finalCode: string;
     bslBracket: string;
     copyCard: string;
@@ -99,6 +100,7 @@ export interface CalcUiStrings {
     share: string;
     shareTitle: string;
     shareText: string;
+    shareTextUncoded: string;
     printSheet: string;
     calcTrace: string;
     stepperTitle: string;
@@ -298,6 +300,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       awaitingProfile: 'Awaiting Skier Profile',
       awaitingDesc: 'Input your weight, height, age, skier type, and boot sole length to compute your ISO 11088 release setting.',
       srSummary: 'Estimated DIN reference setting is {din}, Final Skier Code {code}, Boot Sole Length bracket {bsl}.',
+      srSummaryUncoded: 'Estimated DIN reference setting is {din}, Uncoded ISO row (—), Boot Sole Length bracket {bsl}.',
       finalCode: 'Final Code',
       bslBracket: 'BSL Bracket',
       copyCard: 'Copy Card',
@@ -305,6 +308,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       share: 'Share',
       shareTitle: 'My DIN Setting (ISO 11088)',
       shareText: 'My estimated DIN setting is {din} (Code {code}) for boot sole length {bsl}.',
+      shareTextUncoded: 'My estimated DIN setting is {din} (Uncoded ISO row) for boot sole length {bsl}.',
       printSheet: 'Print Sheet',
       calcTrace: 'Calculation Trace',
       stepperTitle: 'Calculation Stepper',
@@ -350,6 +354,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       'note.ageJunior': 'Junior skier age ({age} yrs) applies a safety adjustment of 1 row up (-1 code letter).',
       'note.ageSenior': 'Skier age 50+ ({age} yrs) applies a safety adjustment of 1 row up (-1 code letter).',
       'note.bslNonStandard': 'BSL of {bslMm}mm falls on a non-standard column for Code {code}; adjusted horizontally to nearest valid ISO setting ({din}).',
+      'note.bslNonStandardUncoded': 'BSL of {bslMm}mm falls on a non-standard column for the uncoded ISO row; adjusted horizontally to nearest valid ISO setting ({din}).',
       'note.bslClampedMin': 'Entered BSL ({rawBsl} mm) is below the 200 mm minimum; clamped to {clampedBsl} mm for ISO 11088 lookup.',
       'note.bslClampedMax': 'Entered BSL ({rawBsl} mm) exceeds the 400 mm maximum; clamped to {clampedBsl} mm for ISO 11088 lookup.',
     },
@@ -421,7 +426,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       desc: 'Crosshair maps current adjusted skier code and BSL bracket onto standard lookup table.',
       skierCode: 'Skier Code',
       bracket: 'Physical Bracket',
-      footnote: 'Standard specification: ISO 11088:2023 Table 2 (Indicator settings by Skier Code and BSL)',
+      footnote: 'Standard specification: ISO 11088:2023 Table B.1 (Indicator settings by Skier Code and BSL)',
       viewCode: 'Code',
       viewWtKg: 'Wt (kg)',
       viewWtLbs: 'Wt (lbs)',
@@ -516,6 +521,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       awaitingProfile: 'Warte auf Fahrerprofil',
       awaitingDesc: 'Geben Sie Gewicht, Größe, Alter, Fahrertyp und Sohlenlänge ein, um Ihre ISO 11088 Einstellung zu berechnen.',
       srSummary: 'Geschätzter DIN-Richtwert ist {din}, finaler Fahrercode {code}, Sohlenlängen-Bereich {bsl}.',
+      srSummaryUncoded: 'Geschätzter DIN-Richtwert ist {din}, uncodierte ISO-Zeile (—), Sohlenlängen-Bereich {bsl}.',
       finalCode: 'Endcode',
       bslBracket: 'BSL-Bereich',
       copyCard: 'Karte kopieren',
@@ -523,6 +529,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       share: 'Teilen',
       shareTitle: 'Mein Z-Wert (ISO 11088)',
       shareText: 'Mein geschätzter Z-Wert ist {din} (Code {code}) für Sohlenlänge {bsl}.',
+      shareTextUncoded: 'Mein geschätzter Z-Wert ist {din} (uncodierte ISO-Zeile) für Sohlenlänge {bsl}.',
       printSheet: 'Drucken',
       calcTrace: 'Berechnungsprotokoll',
       stepperTitle: 'Rechenschritte',
@@ -568,6 +575,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       'note.ageJunior': 'Kinderalter ({age} Jahre) erfordert eine Sicherheitskorrektur um 1 Zeile nach oben (-1 Buchstabe).',
       'note.ageSenior': 'Alter 50+ ({age} Jahre) erfordert eine Sicherheitskorrektur um 1 Zeile nach oben (-1 Buchstabe).',
       'note.bslNonStandard': 'Sohlenlänge von {bslMm} mm liegt außerhalb der Standardspalte für Buchstabe {code}; horizontal auf den nächsten gültigen ISO-Wert ({din}) angepasst.',
+      'note.bslNonStandardUncoded': 'Sohlenlänge von {bslMm} mm liegt außerhalb der Standardspalte für die uncodierte ISO-Zeile; horizontal auf den nächsten gültigen ISO-Wert ({din}) angepasst.',
       'note.bslClampedMin': 'Eingegebene Sohlenlänge ({rawBsl} mm) liegt unter dem Minimum von 200 mm; auf {clampedBsl} mm für die ISO-11088-Berechnung begrenzt.',
       'note.bslClampedMax': 'Eingegebene Sohlenlänge ({rawBsl} mm) überschreitet das Maximum von 400 mm; auf {clampedBsl} mm für die ISO-11088-Berechnung begrenzt.',
     },
@@ -639,7 +647,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       desc: 'Das Fadenkreuz bildet den berechneten Fahrercode und die Sohlenlänge auf die ISO-Einstellmatrix ab.',
       skierCode: 'Fahrercode',
       bracket: 'Körpermaße',
-      footnote: 'Norm-Spezifikation: ISO 11088:2023 Tabelle 2 (Einstellwerte nach Fahrercode und Sohlenlänge)',
+      footnote: 'Norm-Spezifikation: ISO 11088:2023 Tabelle B.1 (Einstellwerte nach Fahrercode und Sohlenlänge)',
       viewCode: 'Code',
       viewWtKg: 'Gew. (kg)',
       viewWtLbs: 'Gew. (lbs)',
@@ -734,6 +742,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       awaitingProfile: 'En attente du profil skieur',
       awaitingDesc: 'Saisissez poids, taille, âge, type de skieur et longueur de semelle pour calculer votre réglage ISO 11088.',
       srSummary: 'Le réglage DIN de référence estimé est {din}, code skieur final {code}, plage de semelle {bsl}.',
+      srSummaryUncoded: 'Le réglage DIN de référence estimé est {din}, ligne ISO sans code (—), plage de semelle {bsl}.',
       finalCode: 'Code final',
       bslBracket: 'Plage BSL',
       copyCard: 'Copier la fiche',
@@ -741,6 +750,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       share: 'Partager',
       shareTitle: 'Mon réglage DIN (ISO 11088)',
       shareText: 'Mon réglage DIN estimé est {din} (Code {code}) pour une semelle de {bsl}.',
+      shareTextUncoded: 'Mon réglage DIN estimé est {din} (ligne ISO sans code) pour une semelle de {bsl}.',
       printSheet: 'Imprimer',
       calcTrace: 'Trace de calcul',
       stepperTitle: 'Étapes de calcul',
@@ -786,6 +796,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       'note.ageJunior': "L'âge junior ({age} ans) applique un ajustement de sécurité d'une ligne vers le haut (-1 lettre).",
       'note.ageSenior': "L'âge supérieur à 50 ans ({age} ans) applique un ajustement de sécurité d'une ligne vers le haut (-1 lettre).",
       'note.bslNonStandard': 'La longueur de semelle de {bslMm} mm correspond à une colonne non standard pour le code {code} ; ajustée horizontalement au réglage ISO valide le plus proche ({din}).',
+      'note.bslNonStandardUncoded': 'La longueur de semelle de {bslMm} mm correspond à une colonne non standard pour la ligne ISO sans code ; ajustée horizontalement au réglage ISO valide le plus proche ({din}).',
       'note.bslClampedMin': 'La longueur de semelle saisie ({rawBsl} mm) est inférieure au minimum de 200 mm ; limitée à {clampedBsl} mm pour la norme ISO 11088.',
       'note.bslClampedMax': 'La longueur de semelle saisie ({rawBsl} mm) dépasse le maximum de 400 mm ; limitée à {clampedBsl} mm pour la norme ISO 11088.',
     },
@@ -857,7 +868,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       desc: 'Le réticule croise le code skieur calculé et la plage de longueur de semelle sur la grille.',
       skierCode: 'Code skieur',
       bracket: 'Plage physique',
-      footnote: 'Spécification de la norme : Tableau 2 ISO 11088:2023 (Réglages selon code skieur et semelle)',
+      footnote: 'Spécification de la norme : Tableau B.1 ISO 11088:2023 (Réglages selon code skieur et semelle)',
       viewCode: 'Code',
       viewWtKg: 'Poids (kg)',
       viewWtLbs: 'Poids (lbs)',
@@ -952,6 +963,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       awaitingProfile: 'In attesa del profilo sciatore',
       awaitingDesc: 'Inserisci peso, altezza, età, tipo sciatore e lunghezza suola per calcolare il tuo valore DIN ISO 11088.',
       srSummary: 'Il valore DIN di riferimento stimato è {din}, codice sciatore finale {code}, fascia lunghezza suola {bsl}.',
+      srSummaryUncoded: 'Il valore DIN di riferimento stimato è {din}, riga ISO senza codice (—), fascia lunghezza suola {bsl}.',
       finalCode: 'Codice finale',
       bslBracket: 'Intervallo BSL',
       copyCard: 'Copia scheda',
@@ -959,6 +971,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       share: 'Condividi',
       shareTitle: 'Il mio valore DIN (ISO 11088)',
       shareText: 'La mia taratura DIN stimata è {din} (Codice {code}) per lunghezza suola {bsl}.',
+      shareTextUncoded: 'La mia taratura DIN stimata è {din} (riga ISO senza codice) per lunghezza suola {bsl}.',
       printSheet: 'Stampa',
       calcTrace: 'Traccia di calcolo',
       stepperTitle: 'Passaggi di calcolo',
@@ -1004,6 +1017,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       'note.ageJunior': "L'età junior ({age} anni) applica una correzione di sicurezza di 1 riga in su (-1 lettera).",
       'note.ageSenior': "L'età oltre i 50 anni ({age} anni) applica una correzione di sicurezza di 1 riga in su (-1 lettera).",
       'note.bslNonStandard': 'La lunghezza scafo di {bslMm} mm ricade in una colonna non standard per il codice {code}; corretta orizzontalmente all\'impostazione ISO valida più vicina ({din}).',
+      'note.bslNonStandardUncoded': 'La lunghezza scafo di {bslMm} mm ricade in una colonna non standard per la riga ISO senza codice; corretta orizzontalmente all\'impostazione ISO valida più vicina ({din}).',
       'note.bslClampedMin': 'La lunghezza scafo inserita ({rawBsl} mm) è inferiore al minimo di 200 mm; limitata a {clampedBsl} mm per la tabella ISO 11088.',
       'note.bslClampedMax': 'La lunghezza scafo inserita ({rawBsl} mm) supera il massimo di 400 mm; limitata a {clampedBsl} mm per la tabella ISO 11088.',
     },
@@ -1075,7 +1089,7 @@ export const CALC_UI: Record<CalcLocale, CalcUiStrings> = {
       desc: 'Il mirino incrocia il codice sciatore e la fascia di suola nella matrice ISO.',
       skierCode: 'Codice sciatore',
       bracket: 'Fascia corporea',
-      footnote: 'Specifica tecnica: Tabella 2 ISO 11088:2023 (Valori secondo codice sciatore e BSL)',
+      footnote: 'Specifica tecnica: Tabella B.1 ISO 11088:2023 (Valori secondo codice sciatore e BSL)',
       viewCode: 'Codice',
       viewWtKg: 'Peso (kg)',
       viewWtLbs: 'Peso (lbs)',

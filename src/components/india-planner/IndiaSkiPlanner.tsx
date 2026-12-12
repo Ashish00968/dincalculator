@@ -1,11 +1,12 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   RESORTS,
   calculateTripBudget,
 } from '../../data/indiaSkiData';
 import type { TripPlanInput, BudgetItem } from '../../data/indiaSkiData';
+import { trackEvent } from '../../utils/analytics';
 
-export default function IndiaSkiPlanner() {
+export default function IndiaSkiPlanner({ lang = 'en' }: { lang?: string } = {}) {
   const [resortId, setResortId] = useState<string>('gulmarg');
   const [discipline, setDiscipline] = useState<'ski' | 'snowboard'>('ski');
   const [skillTrack, setSkillTrack] = useState<'firstTimer' | 'intermediate' | 'advanced' | 'govtCourse'>('intermediate');
@@ -19,6 +20,7 @@ export default function IndiaSkiPlanner() {
   const [isIndianResident, setIsIndianResident] = useState<boolean>(true);
   const [currency, setCurrency] = useState<'INR' | 'USD' | 'EUR'>('INR');
   const [copied, setCopied] = useState<boolean>(false);
+  const [hasInteracted, setHasInteracted] = useState<boolean>(false);
 
   const budget = useMemo(() => {
     return calculateTripBudget({
@@ -51,6 +53,19 @@ export default function IndiaSkiPlanner() {
   ]);
 
   const activeResort = RESORTS[resortId] || RESORTS.gulmarg;
+
+  useEffect(() => {
+    if (!hasInteracted) return;
+    const timer = window.setTimeout(() => {
+      trackEvent('india_trip_calculated', {
+        resort_id: resortId,
+        currency,
+        tool_name: 'india_ski_planner',
+        locale: lang,
+      });
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [budget, hasInteracted, resortId, currency, lang]);
 
   const handleCopyBudget = () => {
     const textLines = [
@@ -85,7 +100,10 @@ export default function IndiaSkiPlanner() {
             <button
               key={curr}
               type="button"
-              onClick={() => setCurrency(curr)}
+              onClick={() => {
+                setHasInteracted(true);
+                setCurrency(curr);
+              }}
               class={`px-2.5 py-1 rounded-lg transition-all ${
                 currency === curr
                   ? 'bg-primary text-canvas font-bold shadow-sm'
@@ -116,7 +134,10 @@ export default function IndiaSkiPlanner() {
                 <button
                   key={r.id}
                   type="button"
-                  onClick={() => setResortId(r.id)}
+                  onClick={() => {
+                    setHasInteracted(true);
+                    setResortId(r.id);
+                  }}
                   class={`p-3 rounded-xl border text-left transition-all ${
                     resortId === r.id
                       ? 'border-primary bg-primary/10 text-primary ring-1 ring-primary/40'
@@ -153,7 +174,10 @@ export default function IndiaSkiPlanner() {
             <div class="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={() => setDiscipline('ski')}
+                onClick={() => {
+                  setHasInteracted(true);
+                  setDiscipline('ski');
+                }}
                 class={`p-3.5 rounded-xl border flex items-center justify-center gap-2.5 font-semibold text-sm transition-all ${
                   discipline === 'ski'
                     ? 'border-primary bg-primary/10 text-primary shadow-sm'
@@ -164,7 +188,10 @@ export default function IndiaSkiPlanner() {
               </button>
               <button
                 type="button"
-                onClick={() => setDiscipline('snowboard')}
+                onClick={() => {
+                  setHasInteracted(true);
+                  setDiscipline('snowboard');
+                }}
                 class={`p-3.5 rounded-xl border flex items-center justify-center gap-2.5 font-semibold text-sm transition-all ${
                   discipline === 'snowboard'
                     ? 'border-primary bg-primary/10 text-primary shadow-sm'
@@ -218,7 +245,10 @@ export default function IndiaSkiPlanner() {
                     name="skillTrack"
                     value={track.id}
                     checked={skillTrack === track.id}
-                    onChange={() => setSkillTrack(track.id as any)}
+                    onChange={() => {
+                      setHasInteracted(true);
+                      setSkillTrack(track.id as any);
+                    }}
                     class="mt-1 text-primary focus:ring-primary h-4 w-4"
                   />
                   <div>
@@ -247,7 +277,8 @@ export default function IndiaSkiPlanner() {
                     max="14"
                     value={daysOnSnow}
                     onChange={e => {
-                      const v = parseInt(e.target.value) || 1;
+                      const v = parseInt((e.target as HTMLInputElement).value) || 1;
+                      setHasInteracted(true);
                       setDaysOnSnow(v);
                       if (v > totalTripDays) setTotalTripDays(v + 1);
                     }}
@@ -266,7 +297,10 @@ export default function IndiaSkiPlanner() {
                     min={daysOnSnow}
                     max="21"
                     value={totalTripDays}
-                    onChange={e => setTotalTripDays(Math.max(daysOnSnow, parseInt(e.target.value) || daysOnSnow))}
+                    onChange={e => {
+                      setHasInteracted(true);
+                      setTotalTripDays(Math.max(daysOnSnow, parseInt((e.target as HTMLInputElement).value) || daysOnSnow));
+                    }}
                     class="w-full px-3 py-2 rounded-xl border border-hairline bg-input text-ink font-mono text-sm focus:border-primary focus:outline-none"
                   />
                   <span class="text-xs text-mute font-mono">days</span>
@@ -282,7 +316,10 @@ export default function IndiaSkiPlanner() {
                     min="1"
                     max="10"
                     value={groupSize}
-                    onChange={e => setGroupSize(Math.max(1, parseInt(e.target.value) || 1))}
+                    onChange={e => {
+                      setHasInteracted(true);
+                      setGroupSize(Math.max(1, parseInt((e.target as HTMLInputElement).value) || 1));
+                    }}
                     class="w-full px-3 py-2 rounded-xl border border-hairline bg-input text-ink font-mono text-sm focus:border-primary focus:outline-none"
                   />
                   <span class="text-xs text-mute font-mono">skiers</span>
@@ -296,7 +333,10 @@ export default function IndiaSkiPlanner() {
                 <label class="block text-xs text-mute mb-1 font-medium">Nationality / Residency</label>
                 <select
                   value={isIndianResident ? 'indian' : 'foreigner'}
-                  onChange={e => setIsIndianResident(e.target.value === 'indian')}
+                  onChange={e => {
+                    setHasInteracted(true);
+                    setIsIndianResident((e.target as HTMLSelectElement).value === 'indian');
+                  }}
                   class="w-full px-3 py-2 rounded-xl border border-hairline bg-input text-ink text-xs focus:border-primary focus:outline-none"
                 >
                   <option value="indian">Indian Resident (Standard JKCCC / IISM Tariff)</option>
@@ -308,7 +348,10 @@ export default function IndiaSkiPlanner() {
                 <label class="block text-xs text-mute mb-1 font-medium">Lodging Category</label>
                 <select
                   value={accommodationType}
-                  onChange={e => setAccommodationType(e.target.value as any)}
+                  onChange={e => {
+                    setHasInteracted(true);
+                    setAccommodationType((e.target as HTMLSelectElement).value as 'budget' | 'mid' | 'luxury');
+                  }}
                   class="w-full px-3 py-2 rounded-xl border border-hairline bg-input text-ink text-xs focus:border-primary focus:outline-none"
                 >
                   <option value="budget">Budget (₹1,800–₹2,500/night guest houses)</option>
@@ -331,7 +374,10 @@ export default function IndiaSkiPlanner() {
                 <input
                   type="checkbox"
                   checked={needClothingRental}
-                  onChange={e => setNeedClothingRental(e.target.checked)}
+                  onChange={e => {
+                    setHasInteracted(true);
+                    setNeedClothingRental((e.target as HTMLInputElement).checked);
+                  }}
                   class="text-primary focus:ring-primary h-4 w-4 rounded"
                 />
               </label>
@@ -342,7 +388,10 @@ export default function IndiaSkiPlanner() {
                   <input
                     type="checkbox"
                     checked={needTangmargTransfer}
-                    onChange={e => setNeedTangmargTransfer(e.target.checked)}
+                    onChange={e => {
+                      setHasInteracted(true);
+                      setNeedTangmargTransfer((e.target as HTMLInputElement).checked);
+                    }}
                     class="text-primary focus:ring-primary h-4 w-4 rounded"
                   />
                 </label>
@@ -353,7 +402,10 @@ export default function IndiaSkiPlanner() {
                 <input
                   type="checkbox"
                   checked={needPrivateInstructor}
-                  onChange={e => setNeedPrivateInstructor(e.target.checked)}
+                  onChange={e => {
+                    setHasInteracted(true);
+                    setNeedPrivateInstructor((e.target as HTMLInputElement).checked);
+                  }}
                   class="text-primary focus:ring-primary h-4 w-4 rounded"
                 />
               </label>

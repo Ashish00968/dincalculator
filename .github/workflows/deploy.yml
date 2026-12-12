@@ -32,3 +32,8 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=dincalculatorpro --branch=main
+
+      - name: Notify IndexNow
+        if: success()
+        continue-on-error: true
+        run: node scripts/submit-indexnow.mjs --from-dist

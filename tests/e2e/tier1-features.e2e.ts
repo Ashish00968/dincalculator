@@ -597,12 +597,13 @@ test.describe('Tier 1 — Core Feature Happy Paths & Contracts (F1–F7)', () =>
     }
   });
 
-  test('T1-F7-4: LanguageSelector links to Tier-2 noindex locales include rel="nofollow"', async ({ page }) => {
+  test('T1-F7-4: LanguageSelector links to Tier-2 locales do not carry rel="nofollow"', async ({ page }) => {
     await page.goto('/');
     const tier2Locales = ['es', 'ja', 'sv', 'no', 'nl', 'pl', 'cs', 'fi'];
     for (const code of tier2Locales) {
       const link = page.locator(`header a[href="/${code}/"]`).first();
-      await expect(link).toHaveAttribute('rel', /nofollow/i);
+      await expect(link).toHaveCount(1);
+      await expect(link).not.toHaveAttribute('rel', /nofollow/i);
     }
   });
 

@@ -69,7 +69,7 @@ test.describe('Tier 2 — Boundary Value Analysis, Edge Cases & Error Handling (
     });
     const expected = oracleMetric(120, 195, 30, 'I', 325);
     expect(expected.adjustedCode).toBe('M');
-    expect(expected.din).toBe(6.5);
+    expect(expected.din).toBe(7.0);
     await waitForSettledDin(page, expected.din, expected.adjustedCode);
 
     // Check /din-setting-by-weight/ parity & absence of fabricated >107 kg / Code N/O weight row
@@ -78,7 +78,7 @@ test.describe('Tier 2 — Boundary Value Analysis, Edge Cases & Error Handling (
     const tableText = await page.getByRole('table').first().innerText();
     expect(tableText).not.toContain('> 107 kg');
     expect(tableText).not.toContain('Code N / O');
-    // Check 67-78 kg (Code K) Type III at 305 mm = Code M (7.00), not 7.50
+    // Check 67-78 kg (Code K) Type III at 305 mm = Code M (8.00), not 7.50
     const codeKRow = page.getByRole('table').first().locator('tbody tr', { hasText: 'Code K' });
     await expect(codeKRow).toContainText(oracleMetric(73, 173, 30, 'III', 305).din.toFixed(2));
   });
@@ -163,7 +163,7 @@ test.describe('Tier 2 — Boundary Value Analysis, Edge Cases & Error Handling (
     expect(expA.din).toBe(3.5);
     await waitForSettledDin(page, expA.din, expA.adjustedCode);
 
-    // 100 kg (M), 195 cm (M), Type III+ (P), 360 mm (col 7 is null -> snaps left to 10.50)
+    // 100 kg (M), 195 cm (M), Type III+ (uncoded '—'), 360 mm (col 7 = 10.50)
     await fillMetricProfile(page, {
       weightKg: 100,
       heightCm: 195,
@@ -376,7 +376,7 @@ test.describe('Tier 2 — Boundary Value Analysis, Edge Cases & Error Handling (
       skierType: 'III+',
       bslMm: 305,
     });
-    await waitForSettledDin(page, 12.0, 'P');
+    await waitForSettledDin(page, 12.0, '—');
     await page.locator('#binding-model-select').selectOption('Marker Squire 11');
     await expect(page.locator('#calculator-result')).toContainText(/EXCEEDS/i);
   });

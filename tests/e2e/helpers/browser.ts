@@ -228,9 +228,15 @@ export async function waitForSettledDin(
   const liveRegion = resultRoot.locator('[aria-live="polite"]').first();
   await expect(liveRegion).toContainText(dinStr);
   if (expectedCode) {
-    await expect(liveRegion).toContainText(
-      new RegExp(`(?:Code(?:\\s+skieur\\s+final)?|Codice|Fahrercode)\\s+${escapeRegex(expectedCode)}\\b`, 'i')
-    );
+    if (expectedCode === '—') {
+      await expect(liveRegion).toContainText(
+        /(?:Uncoded ISO row|uncodierte ISO-Zeile|ligne ISO sans code|riga ISO senza codice)/i
+      );
+    } else {
+      await expect(liveRegion).toContainText(
+        new RegExp(`(?:Code(?:\\s+skieur\\s+final)?|Codice|Fahrercode)\\s+${escapeRegex(expectedCode)}\\b`, 'i')
+      );
+    }
   }
 
   // Wait for DinGauge's 200ms rAF animation to finish on the numeric span readout

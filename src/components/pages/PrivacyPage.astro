@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { useTranslations } from '../../i18n/utils';
+import { getSeoMetadata } from '../../utils/seo';
 import type { ui } from '../../i18n/ui';
 
 interface Props {
@@ -11,7 +12,9 @@ const { lang = (Astro.params.lang as keyof typeof ui) || 'en' } = Astro.props;
 const t = useTranslations(lang);
 
 const pageTitle = t('page.privacy.title');
-const pageDescription = t('page.privacy.desc');
+const rawPrivacyDesc = t('page.privacy.desc');
+const pageDescription =
+  rawPrivacyDesc.length <= 155 ? rawPrivacyDesc : getSeoMetadata('/privacy/', lang).description;
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>

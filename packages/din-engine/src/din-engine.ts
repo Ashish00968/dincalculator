@@ -1,7 +1,7 @@
 import type { SkierProfile, DinResult, BslRange, DinNote } from './types';
 import { ALGORITHM_STEPS, SKIER_TYPE_DESCRIPTIONS } from './rules';
 
-export const SKIER_CODES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P'] as const;
+export const SKIER_CODES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', '—'] as const;
 
 export interface SkierCodeBracket {
   code: (typeof SKIER_CODES)[number];
@@ -27,8 +27,13 @@ export const SKIER_CODE_BRACKETS: readonly SkierCodeBracket[] = [
   { code: 'M', weightKg: '≥ 95', weightLbs: '≥ 210', heightCm: '≥ 195', heightFt: '≥ 6\'5"' },
   { code: 'N', weightKg: '—', weightLbs: '—', heightCm: '—', heightFt: '—' },
   { code: 'O', weightKg: '—', weightLbs: '—', heightCm: '—', heightFt: '—' },
-  { code: 'P', weightKg: '—', weightLbs: '—', heightCm: '—', heightFt: '—' },
+  // ISO 11088:2023 Table B.1 bottom row (MZ = 105 Nm, MY = 452 Nm) has no skier code letter
+  { code: '—', weightKg: '—', weightLbs: '—', heightCm: '—', heightFt: '—' },
 ];
+
+export function formatSkierCode(code: string, codeLabel = 'Code'): string {
+  return !code || code === '—' ? '—' : `${codeLabel} ${code}`;
+}
 
 export function formatDinCell(val: number | null): string {
   return val === null ? '—' : val.toFixed(2);
@@ -46,7 +51,8 @@ export const BSL_RANGES: BslRange[] = [
 ];
 
 /**
- * ISO 11088:2023 DIN Lookup Matrix (Codes A through P x 8 BSL Ranges)
+ * ISO 11088:2023 Table B.1 DIN Lookup Matrix
+ * Skier Codes A through O plus uncoded bottom row (MZ = 105 Nm, MY = 452 Nm) x 8 BSL Ranges
  * null indicates blank cell (requires horizontal fallback to nearest value)
  */
 export const ISO_11088_MATRIX: (number | null)[][] = [
@@ -63,10 +69,10 @@ export const ISO_11088_MATRIX: (number | null)[][] = [
   [null, null, 5.50, 5.00, 4.50, 4.00, 3.50, 3.00], // J
   [null, null, 6.50, 6.00, 5.50, 5.00, 4.50, 4.00], // K
   [null, null, 7.50, 7.00, 6.50, 6.00, 5.50, 5.00], // L
-  [null, null, 8.50, 8.00, 7.00, 6.50, 6.00, 5.50], // M
-  [null, null, 10.0, 9.50, 8.50, 8.00, 7.50, null], // N
-  [null, null, 11.5, 11.0, 10.0, 9.50, 9.00, null], // O
-  [null, null, null, null, 12.0, 11.0, 10.5, null], // P
+  [null, null, null, 8.50, 8.00, 7.00, 6.50, 6.00], // M
+  [null, null, null, 10.0, 9.50, 8.50, 8.00, 7.50], // N
+  [null, null, null, 11.5, 11.0, 10.0, 9.50, 9.00], // O
+  [null, null, null, null, null, 12.0, 11.0, 10.5], // Uncoded (MZ = 105 Nm, MY = 452 Nm)
 ];
 
 /**
@@ -262,7 +268,7 @@ export function calculateDin(profile: SkierProfile): DinResult {
     }
   }
 
-  // Calculate final code index with clamping between A (0) and P (15)
+  // Calculate final code index with clamping between A (0) and uncoded bottom row (15)
   let finalIdx = baselineIdx + skierTypeMod + ageMod;
   if (finalIdx < 0) finalIdx = 0;
   if (finalIdx >= SKIER_CODES.length) finalIdx = SKIER_CODES.length - 1;
@@ -328,7 +334,7 @@ export function calculateDin(profile: SkierProfile): DinResult {
     {
       step: 4,
       title: ALGORITHM_STEPS[3].title,
-      description: `Final Adjusted Code ${adjustedCode} × BSL bracket "${bslRange.label}" → DIN ${din.toFixed(2)}`,
+      description: `${adjustedCode === '—' ? 'Final Uncoded Row (MZ 105 / MY 452 Nm)' : `Final Adjusted Code ${adjustedCode}`} × BSL bracket "${bslRange.label}" → DIN ${din.toFixed(2)}`,
       value: din.toFixed(2),
     },
   ];

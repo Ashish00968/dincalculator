@@ -259,7 +259,7 @@ export const GOVT_COURSES_2026_27 = [
     inclusions: 'Hostel stay, meals, equipment rental, coaching, certificate',
     eligibility: 'Medical fitness certificate mandatory.',
     seasonBatches: 'Multiple batches from Jan to March',
-    officialUrl: 'https://dmas.gov.in',
+    officialUrl: 'https://www.abvimas.org/',
   },
   {
     institute: 'GMVN Auli',
@@ -332,7 +332,7 @@ export function calculateTripBudget(input: TripPlanInput): TripBudgetOutput {
   if (input.skillTrack === 'govtCourse') {
     let courseFee = 16000;
     let instituteName = 'ABVIMAS / GMVN';
-    let officialUrl = 'https://dmas.gov.in';
+    let officialUrl = 'https://www.abvimas.org/';
 
     if (input.resortId === 'gulmarg') {
       courseFee = input.isIndianResident ? 20000 : 30000;

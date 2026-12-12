@@ -88,7 +88,7 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
     },
     '/embed-guide/': {
       title: 'Embed Ski DIN Calculator | Free Widget for Shops',
-      description: 'Embed the free ISO 11088:2023 ski binding DIN calculator on your ski shop, resort, or blog website. Lightweight, responsive, and seamless iframe integration.'
+      description: 'Embed the free ISO 11088:2023 ski binding DIN calculator on your ski shop, resort, or blog site with our lightweight, responsive iframe widget.'
     },
     '/kids-din-chart/': {
       title: 'Kids Ski DIN Chart (ISO 11088:2023) | Junior Settings',
@@ -96,15 +96,15 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
     },
     '/printable-ski-din-chart/': {
       title: 'Printable Ski DIN Chart (PDF & Workshop Matrix)',
-      description: 'Free printable ski binding DIN chart based on ISO 11088:2023. Download or print the 1-page workshop reference card with Skier Codes A-P and BSL brackets.'
+      description: 'Free printable ski binding DIN chart based on ISO 11088:2023. Download or print the 1-page workshop reference card with Skier Codes A-O and BSL brackets.'
     },
     '/iso-11088-2023-changes/': {
       title: 'ISO 11088:2023 Changes | Ski Binding Standard Guide',
-      description: 'Explore the key technical updates in ISO 11088:2023 Edition 7. Learn about GripWalk sole integration, workshop inspection tolerances, and safety changes.'
+      description: 'Explore the key technical updates in ISO 11088:2023 Edition 7, including GripWalk sole compatibility rules and updated boot-binding tables.'
     },
     '/din-vs-z-value/': {
       title: 'DIN vs Z-Value in Skiing: Release Units Explained',
-      description: 'Understand the difference between ski DIN, Z-Value, indicator scale numbers, and release torque in Nm. Learn the physical formulas behind ski binding safety.'
+      description: 'Understand ski DIN vs. Z-Value, indicator scale numbers, and release torque in Nm. Learn the physics and standards behind ski binding safety.'
     },
     '/how-to-adjust-ski-bindings/': {
       title: 'How Ski Bindings Work: Screws & Shop Calibration',
@@ -124,7 +124,7 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
     },
     '/binding-adjustment-guides/': {
       title: 'Ski Binding Adjustment Guides | Marker, Salomon & Look',
-      description: 'Model-specific ski binding forward pressure, AFD toe height, and DIN range guides for Marker Squire 11, Salomon Strive/Warden, Look Pivot, and Tyrolia Attack.'
+      description: 'Model-specific forward pressure, AFD toe height, and DIN range guides for Marker Squire 11, Salomon Strive/Warden, Look Pivot, and Tyrolia Attack.'
     },
     '/bindings/marker-squire-11/': {
       title: 'Marker Squire 11 & Griffon Forward Pressure & DIN Guide',
@@ -144,7 +144,7 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
     },
     '/blog/iso-11088-technician-exam-guide/': {
       title: 'ISO 11088 Technician Exam & Conflict-Resolution Guide',
-      description: 'Practice ISO 11088:2023 binding technician exam rules: weight vs height conflict resolution, Type I/II/III shifts, age 9 & 50+ discounts, and blank cells.'
+      description: 'Master ISO 11088:2023 technician exam rules: weight-height conflicts, Type I/II/III shifts, age 9 and 50+ reductions, and blank-cell tie-breaks.'
     },
     '/blog/pre-season-binding-boot-teardown/': {
       title: 'Pre-Season Ski Binding & Boot Safety Teardown',
@@ -230,7 +230,7 @@ export const SEO_DATA: Record<string, Record<string, { title: string; descriptio
   it: {
     '/': {
       title: 'Calcolatore DIN Attacchi Sci (ISO 11088:2023) | Gratuito',
-      description: 'Calcola con precisione la taratura DIN degli attacchi da sci secondo la norma ISO 11088:2023. Gratuito, immediato e con spiegazione passaggio per passaggio.'
+      description: 'Calcola con precisione la taratura DIN degli attacchi da sci secondo la norma ISO 11088:2023. Gratuito, immediato e con spiegazione passo passo.'
     },
     '/din-chart/': {
       title: 'Tabella DIN Attacchi Sci (ISO 11088:2023) | Per Peso e Scafo',
@@ -297,6 +297,39 @@ export function getSeoMetadata(pathname: string, lang: string): { title: string;
   };
 }
 
+const ORGANIZATION_LOGO = {
+  "@type": "ImageObject",
+  "url": `${BASE_URL}/android-chrome-512x512.png`,
+  "width": 512,
+  "height": 512
+};
+
+export interface ItemListEntry {
+  name: string;
+  url: string;
+  description?: string;
+}
+
+/**
+ * Generates a schema.org ItemList JSON-LD block for hub and directory pages.
+ */
+export function buildItemListSchema(name: string, pageUrl: string, items: ItemListEntry[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": name,
+    "url": pageUrl,
+    "numberOfItems": items.length,
+    "itemListElement": items.map((entry, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": entry.name,
+      "url": entry.url.startsWith('http') ? entry.url : `${BASE_URL}${entry.url}`,
+      ...(entry.description ? { "description": entry.description } : {})
+    }))
+  };
+}
+
 /**
  * Generates valid JSON-LD schemas
  */
@@ -313,12 +346,10 @@ export function getStructuredData(pathname: string, lang: string, title: string,
       "description": "Free ski binding DIN calculator based on ISO 11088:2023",
       "publisher": {
         "@type": "Organization",
+        "@id": `${BASE_URL}/#organization`,
         "name": "DIN Calculator Pro",
         "url": BASE_URL,
-        "logo": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}/logo-icon.webp`
-        }
+        "logo": ORGANIZATION_LOGO
       }
     },
     {
@@ -326,7 +357,18 @@ export function getStructuredData(pathname: string, lang: string, title: string,
       "@id": `${BASE_URL}/#organization`,
       "name": "DIN Calculator Pro",
       "url": BASE_URL,
-      "logo": `${BASE_URL}/logo-icon.webp`
+      "description": "Independent ski binding DIN calculation engine and ISO 11088:2023 technical reference built for skiers and certified workshop technicians.",
+      "logo": ORGANIZATION_LOGO,
+      "sameAs": [
+        "https://github.com/Ashish00968/dincalculator"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "technical support",
+        "email": "hello@dincalculatorpro.com",
+        "url": `${BASE_URL}/contact/`,
+        "availableLanguage": ["en", "de", "fr", "it"]
+      }
     }
   ];
 
@@ -596,11 +638,10 @@ export function getStructuredData(pathname: string, lang: string, title: string,
       },
       "publisher": {
         "@type": "Organization",
+        "@id": `${BASE_URL}/#organization`,
         "name": "DIN Calculator Pro",
-        "logo": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}/logo-icon.webp`
-        }
+        "url": BASE_URL,
+        "logo": ORGANIZATION_LOGO
       }
     });
   }

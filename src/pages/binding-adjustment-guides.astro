@@ -1,16 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BINDING_GUIDES } from '../data/binding-guides';
+import { buildItemListSchema, getSeoMetadata } from '../utils/seo';
 
 const siteUrl = 'https://dincalculatorpro.com';
 const canonicalUrl = `${siteUrl}/binding-adjustment-guides/`;
 const guides = Object.values(BINDING_GUIDES);
+const seo = getSeoMetadata('/binding-adjustment-guides/', 'en');
+
+const itemListSchema = buildItemListSchema(
+  'Ski Binding Adjustment Guides by Model',
+  canonicalUrl,
+  guides.map((g) => ({
+    name: g.h1,
+    url: g.url,
+    description: g.subtitle,
+  }))
+);
 ---
 
 <BaseLayout
-  title="Ski Binding Adjustment Guides | Marker, Salomon & Look"
-  description="Model-specific ski binding forward pressure, AFD toe height, and DIN range guides for Marker Squire 11, Salomon Strive/Warden, Look Pivot, and Tyrolia Attack."
+  title={seo.title}
+  description={seo.description}
   canonicalUrl={canonicalUrl}
+  extraSchemas={[itemListSchema]}
 >
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-ink">
     <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumbs">

@@ -1,11 +1,13 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { GULMARG_GONDOLA_RATES_2026_27 } from '../../data/indiaSkiData';
+import { trackEvent } from '../../utils/analytics';
 
-export default function GondolaBreakEvenCalculator() {
+export default function GondolaBreakEvenCalculator({ lang = 'en' }: { lang?: string } = {}) {
   const [phase, setPhase] = useState<'phase1' | 'phase2'>('phase2');
   const [skiDays, setSkiDays] = useState<number>(5);
   const [lapsPerDay, setLapsPerDay] = useState<number>(3);
   const [isIndian, setIsIndian] = useState<boolean>(true);
+  const [hasInteracted, setHasInteracted] = useState<boolean>(false);
 
   const rates = GULMARG_GONDOLA_RATES_2026_27;
 
@@ -60,6 +62,17 @@ export default function GondolaBreakEvenCalculator() {
     };
   }, [phase, skiDays, lapsPerDay, isIndian]);
 
+  useEffect(() => {
+    if (!hasInteracted) return;
+    const timer = window.setTimeout(() => {
+      trackEvent('gondola_breakeven_calculated', {
+        tool_name: 'gondola_breakeven',
+        locale: lang,
+      });
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [analysis, hasInteracted, lang]);
+
   return (
     <div class="space-y-6 p-6 rounded-2xl bg-canvas border border-hairline shadow-sm">
       <div class="border-b border-hairline pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -84,7 +97,10 @@ export default function GondolaBreakEvenCalculator() {
           <div class="grid grid-cols-2 gap-1 bg-parchment p-1 rounded-xl border border-hairline">
             <button
               type="button"
-              onClick={() => setPhase('phase1')}
+              onClick={() => {
+                setHasInteracted(true);
+                setPhase('phase1');
+              }}
               class={`py-1.5 px-2 rounded-lg text-xs font-semibold transition-all ${
                 phase === 'phase1' ? 'bg-primary text-canvas shadow-sm' : 'text-mute hover:text-ink'
               }`}
@@ -93,7 +109,10 @@ export default function GondolaBreakEvenCalculator() {
             </button>
             <button
               type="button"
-              onClick={() => setPhase('phase2')}
+              onClick={() => {
+                setHasInteracted(true);
+                setPhase('phase2');
+              }}
               class={`py-1.5 px-2 rounded-lg text-xs font-semibold transition-all ${
                 phase === 'phase2' ? 'bg-primary text-canvas shadow-sm' : 'text-mute hover:text-ink'
               }`}
@@ -111,7 +130,10 @@ export default function GondolaBreakEvenCalculator() {
             min="1"
             max="14"
             value={skiDays}
-            onChange={e => setSkiDays(Math.max(1, parseInt(e.target.value) || 1))}
+            onChange={e => {
+              setHasInteracted(true);
+              setSkiDays(Math.max(1, parseInt((e.target as HTMLInputElement).value) || 1));
+            }}
             class="w-full px-3 py-2 rounded-xl border border-hairline bg-input text-ink font-mono text-xs focus:border-primary focus:outline-none"
           />
         </div>
@@ -124,7 +146,10 @@ export default function GondolaBreakEvenCalculator() {
             min="1"
             max="8"
             value={lapsPerDay}
-            onChange={e => setLapsPerDay(Math.max(1, parseInt(e.target.value) || 1))}
+            onChange={e => {
+              setHasInteracted(true);
+              setLapsPerDay(Math.max(1, parseInt((e.target as HTMLInputElement).value) || 1));
+            }}
             class="w-full px-3 py-2 rounded-xl border border-hairline bg-input text-ink font-mono text-xs focus:border-primary focus:outline-none"
           />
         </div>
@@ -134,7 +159,10 @@ export default function GondolaBreakEvenCalculator() {
           <label class="block text-xs font-medium text-mute mb-1">Pass Category</label>
           <select
             value={isIndian ? 'indian' : 'foreigner'}
-            onChange={e => setIsIndian(e.target.value === 'indian')}
+            onChange={e => {
+              setHasInteracted(true);
+              setIsIndian((e.target as HTMLSelectElement).value === 'indian');
+            }}
             class="w-full px-3 py-2 rounded-xl border border-hairline bg-input text-ink text-xs focus:border-primary focus:outline-none"
           >
             <option value="indian">Indian Resident</option>

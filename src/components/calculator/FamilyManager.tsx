@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { SkierProfile, DinResult } from '../../engine/types';
-import { calculateDin } from '../../engine/din-engine';
+import { calculateDin, formatSkierCode } from '../../engine/din-engine';
 import {
   PrinterIcon as Printer,
   XIcon as X,
@@ -341,7 +341,7 @@ export function FamilyManager({ currentProfile, onLoadProfile, lang = 'en' }: Fa
                       <tr key={skier.id} className="hover:bg-canvas/50">
                         <td className="p-3 font-semibold text-ink">{skier.name}</td>
                         <td className="p-3 font-mono font-bold text-primary">{skier.result.din.toFixed(2)}</td>
-                        <td className="p-3 font-mono text-ink">{t.common.code} {skier.result.adjustedCode}</td>
+                        <td className="p-3 font-mono text-ink">{formatSkierCode(skier.result.adjustedCode, t.common.code)}</td>
                         <td className="p-3 text-ink">{t.common.type} {skier.profile.skierType}</td>
                         <td className="p-3 font-mono text-ink">{skier.profile.bslMm} {t.common.mm}</td>
                         <td className="p-3 text-mute">

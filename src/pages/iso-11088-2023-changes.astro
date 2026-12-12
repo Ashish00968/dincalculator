@@ -53,7 +53,7 @@ const seo = getSeoMetadata('/iso-11088-2023-changes/', 'en');
         Executive Summary
       </div>
       <p class="text-sm leading-relaxed text-ink">
-        The 7th Edition of ISO 11088 replaces the 2018 edition with three major advancements: <strong>formalized boot-binding interface classification (Table 1)</strong> explicitly standardizing GripWalk (ISO 23223) soles alongside traditional Alpine (ISO 5355), <strong>removal of former informative Annex A examples</strong> that caused widespread confusion among DIY skiers, and <strong>refined workshop inspection tolerances in Section 6.4</strong> for mechanical torque test benches.
+        The 7th Edition of ISO 11088 replaces the 2018 edition with two principal revisions: <strong>formalized boot-binding interface classification (Table 1)</strong> explicitly standardizing GripWalk (ISO 23223) soles alongside traditional Alpine (ISO 5355) and Touring (ISO 9523), and <strong>removal of former informative Annex A (Table A.1)</strong> examples that caused widespread confusion among DIY skiers, while maintaining normative mechanical inspection requirements.
       </p>
     </div>
 
@@ -87,15 +87,15 @@ const seo = getSeoMetadata('/iso-11088-2023-changes/', 'en');
                 <td class="p-3 text-ink">Prevents dangerous third-party misinterpretations and unauthorized chart alterations.</td>
               </tr>
               <tr class="hover:bg-parchment/50">
-                <td class="p-3 font-bold text-ink">Section 6.4 Inspection</td>
-                <td class="p-3 text-mute">Inspection tolerances focused primarily on static indicator window alignments.</td>
-                <td class="p-3 font-bold text-primary">Enhanced dynamic torque tolerance windows for workshop calibration test meters.</td>
-                <td class="p-3 text-ink">Stricter inspection standards for workshop torque calibration (Montana, Wintersteiger).</td>
+                <td class="p-3 font-bold text-ink">Mechanical Inspection</td>
+                <td class="p-3 text-mute">Normative workshop torque verification and functional inspection procedures.</td>
+                <td class="p-3 font-bold text-primary">Normative mechanical inspection requirements maintained unchanged in scope.</td>
+                <td class="p-3 text-ink">Certified ski shops continue calibrated workshop torque bench testing (e.g. Montana, Wintersteiger).</td>
               </tr>
               <tr class="hover:bg-parchment/50">
                 <td class="p-3 font-bold text-ink">Skier Code Logic</td>
-                <td class="p-3">Standard Table 2 (Codes A to P) matrix.</td>
-                <td class="p-3 font-bold text-ink">Preserved core Table 2 torque bands with identical mathematical continuity.</td>
+                <td class="p-3">Standard Skier Code release matrix (Codes A to O plus uncoded extreme row).</td>
+                <td class="p-3 font-bold text-ink">Preserved core Table B.1 torque bands with identical mathematical continuity.</td>
                 <td class="p-3 text-ink">Uncompromised backward compatibility with established DIN/Z-value indicator scales.</td>
               </tr>
             </tbody>
@@ -137,21 +137,21 @@ const seo = getSeoMetadata('/iso-11088-2023-changes/', 'en');
         <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-ink space-y-2">
           <div class="font-bold text-amber-600 uppercase tracking-wider">Safety Rationale</div>
           <p class="text-mute leading-relaxed">
-            By removing Table A.1 and emphasizing normative procedures, the ISO technical committee eliminated ambiguity: release settings are determined strictly through the standardized Table 2 matrix and verified on calibrated mechanical testing apparatus.
+            By removing Table A.1 and emphasizing normative procedures, the ISO technical committee eliminated ambiguity: release settings are determined strictly through the standardized Table B.1 matrix and verified on calibrated mechanical testing apparatus.
           </p>
         </div>
       </section>
 
-      {/* Deep Dive 3: Section 6.4 Inspection Procedures */}
+      {/* Deep Dive 3: Normative Workshop Inspection Procedures */}
       <section class="space-y-4">
         <h2 class="text-2xl font-bold text-ink">
-          3. Section 6.4 Workshop Inspection Procedures
+          3. Normative Workshop Inspection Procedures
         </h2>
         <p class="text-sm text-mute leading-relaxed">
-          ISO 11088:2023 tightens requirements for workshop verification testing. When a technician tests your bindings on an electronic inspection machine, the measured release torque must fall within an acceptable tolerance window around the reference value:
+          While Edition 7 focused its revisions on boot-binding interface classification and removing Annex A, normative mechanical inspection requirements remain in place. When a certified technician tests your bindings on a calibrated inspection bench, measured release torque must fall within the standard's permitted limits around the reference value:
         </p>
         <ul class="text-xs text-mute space-y-2 font-mono list-disc pl-5 leading-relaxed">
-          <li><strong>In-Tolerance:</strong> The measured torque matches the chart reference value within standard operational deviations (&plusmn;10% to &plusmn;15% depending on test class).</li>
+          <li><strong>In-Tolerance:</strong> The measured release torque matches the chart reference value within the standard's permitted inspection tolerance window.</li>
           <li><strong>Out-of-Tolerance:</strong> If measured torque deviates beyond allowable limits, the technician must adjust the visual scale to compensate or inspect for binding spring fatigue or boot sole wear.</li>
           <li><strong>Non-Compliance:</strong> If a binding fails repeated torque release tests or fails forward pressure symmetry, it must be retired from service immediately.</li>
         </ul>

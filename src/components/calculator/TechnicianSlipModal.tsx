@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { formatSkierCode } from '../../engine/din-engine';
 import type { DinResult, SkierProfile } from '../../engine/types';
 import {
   XIcon as X,
@@ -66,7 +67,7 @@ ${t.slip.copyCardTitle}
 ===========================================
 ${t.slip.copySkierTag}: ${skierName}
 ${t.slip.copyRefDin}: ${result.din.toFixed(2)}
-${t.slip.copyFinalCode}: ${t.common.code} ${result.adjustedCode}
+${t.slip.copyFinalCode}: ${formatSkierCode(result.adjustedCode, t.common.code)}
 ${t.slip.copyAbility}: ${t.common.type} ${profile.skierType}
 ${t.slip.copyBsl}: ${profile.bslMm} ${t.common.mm} (${result.bslRangeLabel})
 ${t.slip.copyWeight}: ${displayWeightKg} ${t.common.kg} (${displayWeightLbs} ${t.common.lbs})
@@ -162,7 +163,7 @@ ${t.slip.copyStandard}
                   {t.slip.finalCode}
                 </span>
                 <span className="text-3xl font-extrabold font-mono text-ink">
-                  {t.common.code} {result.adjustedCode}
+                  {formatSkierCode(result.adjustedCode, t.common.code)}
                 </span>
                 <span className="text-[10px] text-mute font-mono block mt-0.5">
                   {t.slip.tableInterval}

@@ -12,6 +12,9 @@
  *   # Submit with an existing key:
  *   node scripts/submit-indexnow.mjs --key=<YOUR_KEY>
  *
+ *   # Submit URLs read directly from dist/sitemap-0.xml (recommended post-deploy):
+ *   node scripts/submit-indexnow.mjs --from-dist
+ *
  *   # Submit using INDEXNOW_KEY environment variable:
  *   INDEXNOW_KEY=<YOUR_KEY> node scripts/submit-indexnow.mjs
  */
@@ -33,6 +36,7 @@ const SITEMAP_URL = `https://${HOST}/sitemap-0.xml`;
 const args = process.argv.slice(2);
 const flagKey = args.find(a => a.startsWith('--key='))?.split('=')[1];
 const shouldGenerate = args.includes('--generate-key');
+const fromDist = args.includes('--from-dist');
 
 // Look for existing key in public/*.txt (hex string filename between 8 and 128 chars)
 function findExistingKeyFile() {
@@ -81,19 +85,33 @@ if (!key) {
 }
 
 async function fetchSitemapUrls() {
+  if (fromDist) {
+    const distSitemap = path.join(rootDir, 'dist', 'sitemap-0.xml');
+    if (!fs.existsSync(distSitemap)) {
+      throw new Error(`--from-dist specified, but ${distSitemap} does not exist. Run "npm run build" first.`);
+    }
+    console.log(`Reading indexable URLs from ${distSitemap}...`);
+    const xml = fs.readFileSync(distSitemap, 'utf8');
+    const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
+    if (urls.length === 0) {
+      throw new Error(`No URLs found in ${distSitemap}.`);
+    }
+    return urls;
+  }
+
   console.log(`Fetching indexable URLs from ${SITEMAP_URL}...`);
   try {
     const res = await fetch(SITEMAP_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const xml = await res.text();
-    const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
     return urls;
   } catch (err) {
     console.warn(`Could not fetch live sitemap (${err.message}), falling back to dist/sitemap-0.xml...`);
     const distSitemap = path.join(rootDir, 'dist', 'sitemap-0.xml');
     if (fs.existsSync(distSitemap)) {
       const xml = fs.readFileSync(distSitemap, 'utf8');
-      return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+      return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
     }
     throw new Error('No sitemap found locally or remotely.');
   }

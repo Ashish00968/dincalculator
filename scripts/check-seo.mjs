@@ -89,16 +89,24 @@ for (const file of htmlFiles) {
     alternates.set(m[1].toLowerCase(), m[2]);
   }
 
-  // 8. internal links
-  const linkMatches = [...content.matchAll(/<a\s+[^>]*href=["']([^"']*)["']/gi)];
+  // 8. internal links & rel="nofollow" guard
+  const anchorMatches = [...content.matchAll(/<a\b([^>]*)>/gi)];
   const internalLinks = [];
-  for (const m of linkMatches) {
-    const href = m[1].trim();
+  const nofollowInternalLinks = [];
+  for (const m of anchorMatches) {
+    const attrs = m[1];
+    const hrefMatch = attrs.match(/\bhref=["']([^"']*)["']/i);
+    if (!hrefMatch) continue;
+    const href = hrefMatch[1].trim();
     if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) {
       continue;
     }
     if (href.startsWith('http://') || (href.startsWith('https://') && !href.startsWith(BASE_DOMAIN))) {
       continue; // External
+    }
+    const relMatch = attrs.match(/\brel=["']([^"']*)["']/i);
+    if (relMatch && /\bnofollow\b/i.test(relMatch[1])) {
+      nofollowInternalLinks.push(href);
     }
     // Static asset files are exempt from trailing slash requirement
     const isAsset = /\.(png|jpe?g|webp|svg|ico|webmanifest|xml|txt|pdf|css|js)$/i.test(href.split('?')[0]);
@@ -118,6 +126,7 @@ for (const file of htmlFiles) {
     hasNoindex,
     alternates,
     internalLinks,
+    nofollowInternalLinks,
     isErrorPage
   });
 }
@@ -186,8 +195,8 @@ for (const [route, data] of pageData.entries()) {
   // Check 2: Meta description
   if (!data.metaDesc) {
     issues.push('Missing meta description');
-  } else if (data.metaDesc.length < 110 || data.metaDesc.length > 165) {
-    issues.push(`Meta description length outside 110-165 chars (${data.metaDesc.length} chars)`);
+  } else if (data.metaDesc.length < 110 || data.metaDesc.length > 160) {
+    issues.push(`Meta description length outside 110-160 chars (${data.metaDesc.length} chars)`);
   }
 
   // Check 3: Exactly one <h1>
@@ -229,6 +238,12 @@ for (const [route, data] of pageData.entries()) {
     issues.push(`Internal links without trailing slash (${badLinks.length}): ${sample}`);
   }
 
+  // Check 6b: Internal links must never carry rel="nofollow"
+  if (data.nofollowInternalLinks.length > 0) {
+    const sample = data.nofollowInternalLinks.slice(0, 3).join(', ');
+    issues.push(`Internal links with rel="nofollow" (${data.nofollowInternalLinks.length}): ${sample}`);
+  }
+
   // Check internal page targets, including absolute same-origin links.
   for (const href of new Set(data.internalLinks)) {
     try {
@@ -261,7 +276,7 @@ for (const [route, data] of pageData.entries()) {
 
         // Find if targetPage has reciprocal link back to this page
         let reciprocal = false;
-        for (const [tLang, tHref] of targetPage.alternates.entries()) {
+        for (const [, tHref] of targetPage.alternates.entries()) {
           const tUrl = new URL(tHref);
           if (tUrl.pathname === route) {
             reciprocal = true;
